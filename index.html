@@ -190,7 +190,7 @@ const SUPABASE_KEY="sb_publishable_cx2X9ZXFrFwbNwvdwevp1g_b8bNInoQ";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const publicHome=document.getElementById('publicHome'),loginScreen=document.getElementById('loginScreen'),portalShell=document.getElementById('portalShell');
 const roleNames={super_admin:'Super Admin',institution_admin:'Admin',unit_leader:'Unit Leader',patrol_leader:'Patrol Leader / Sixer'};
-let currentProfile=null,slides=[],heroIndex=0,heroTimer=null;
+let currentProfile=null,slides=[],publicSlides=[],heroIndex=0,heroTimer=null;
 function showHome(){publicHome.hidden=false;loginScreen.hidden=true;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
 function showPortal(profile){currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;document.getElementById('signedInRole').textContent=roleNames[profile.role]||profile.role;
@@ -215,21 +215,21 @@ sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session
 async function loadPublicSlides(){
  const {data,error}=await sb.from('oyms_homepage_slides').select('*').eq('is_published',true).order('sort_order');
  if(error){console.warn('Homepage slides unavailable',error.message);return;}
- slides=data||[];renderHero();
+ publicSlides=data||[];heroIndex=0;renderHero();
 }
 function renderHero(){
  const hero=document.getElementById('homeHero'),dots=document.getElementById('heroDots');
  hero.querySelectorAll('.hero-media').forEach(n=>n.remove());dots.replaceChildren();
  const copy=hero.querySelector('.hero-copy');
- if(!slides.length){copy.hidden=false;if(heroTimer)clearInterval(heroTimer);return;}
- slides.forEach((slide,i)=>{const el=slide.media_type.startsWith('video/')?document.createElement('video'):document.createElement('img');el.className='hero-media';el.src=sb.storage.from('oyms-homepage-slides').getPublicUrl(slide.media_path).data.publicUrl;el.style.display=i===heroIndex?'block':'none';if(el.tagName==='VIDEO'){el.autoplay=true;el.muted=true;el.loop=true;el.playsInline=true;}hero.insertBefore(el,copy);
+ if(!publicSlides.length){copy.hidden=false;if(heroTimer)clearInterval(heroTimer);return;}
+ publicSlides.forEach((slide,i)=>{const el=slide.media_type.startsWith('video/')?document.createElement('video'):document.createElement('img');el.className='hero-media';el.src=sb.storage.from('oyms-homepage-slides').getPublicUrl(slide.media_path).data.publicUrl;el.style.display=i===heroIndex?'block':'none';if(el.tagName==='VIDEO'){el.autoplay=true;el.muted=true;el.loop=true;el.playsInline=true;}hero.insertBefore(el,copy);
  const d=document.createElement('button');d.type='button';d.className=i===heroIndex?'active':'';d.setAttribute('aria-label','Show slide '+(i+1));d.onclick=()=>{heroIndex=i;renderHero();};dots.append(d);
  });
  copy.hidden=false;copy.querySelector('small').textContent='THE BHARAT SCOUTS AND GUIDES';
- copy.querySelector('h1').textContent=slides[heroIndex]?.title||'Welcome to BSG OYMS 2.0';
- copy.querySelector('p').textContent=slides[heroIndex]?.caption||'A unified digital workspace for unit records, member services, activities and examinations.';
- const current=slides[heroIndex];if(current?.destination_url){copy.style.cursor='pointer';copy.onclick=()=>window.open(current.destination_url,'_blank','noopener');}else{copy.style.cursor='';copy.onclick=null;}
- if(heroTimer)clearInterval(heroTimer);if(slides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%slides.length;renderHero();},6500);
+ copy.querySelector('h1').textContent=publicSlides[heroIndex]?.title||'Welcome to BSG OYMS 2.0';
+ copy.querySelector('p').textContent=publicSlides[heroIndex]?.caption||'A unified digital workspace for unit records, member services, activities and examinations.';
+ const current=publicSlides[heroIndex];if(current?.destination_url){copy.style.cursor='pointer';copy.onclick=()=>window.open(current.destination_url,'_blank','noopener');}else{copy.style.cursor='';copy.onclick=null;}
+ if(heroTimer)clearInterval(heroTimer);if(publicSlides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%publicSlides.length;renderHero();},6500);
 }
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-page]')];
 function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));const active=pages.find(p=>p.id===id);document.getElementById('crumb').textContent=active?.querySelector('h1')?.textContent||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}
