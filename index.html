@@ -161,7 +161,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="field full"><button class="btn" type="submit">Preview Form Submission</button> <span class="help">Preview only — no personal information is sent or stored by this demonstration page.</span></div>
 </form></div></section>
 
-<section class="page" id="members"><div class="pagehead"><h1>Member Data & Verification</h1><p>Member records, category filters, UID entry, verification and final approval controls.</p></div><div class="toolbar"><button class="btn" data-open="sankalp">＋ New member entry</button><button class="btn light">Export report (planned)</button></div><div class="callout">Admin reviews photo, submitted forms, personal details and BSG UID. Member Verification supports category filtering and Edit Category (Super Admin only). Finally approved records are locked; unfreezing is required before edits.</div><div class="tablewrap"><table><thead><tr><th>Member</th><th>Category</th><th>Unit / Patrol</th><th>BSG UID</th><th>Verification</th><th>OYMS Status</th><th>Final Action</th></tr></thead><tbody><tr><td colspan="7" class="empty">No live member records connected yet. Connect the database to load records.</td></tr></tbody></table></div></section>
+<section class="page" id="members"><div class="pagehead"><h1>Member Data & Verification</h1><p>Member records, category filters, UID entry, verification and final approval controls.</p></div><div class="toolbar"><button class="btn" data-open="sankalp">＋ New member entry</button><button class="btn light">Export report (planned)</button></div><div class="callout">Admin reviews photo, submitted forms, personal details and BSG UID. Member Verification supports category filtering and Edit Category (Super Admin only). Finally approved records are locked; unfreezing is required before edits.</div><div class="tablewrap"><table><thead><tr><th>Member</th><th>Category</th><th>Unit / Patrol</th><th>BSG UID</th><th>Verification</th><th>OYMS Status</th><th>Final Action</th></tr></thead><tbody id="memberRecordsBody"><tr><td colspan="7" class="empty">Loading member records…</td></tr></tbody></table></div></section>
 
 <section class="page" id="leaders"><div class="pagehead"><h1>Patrol Leaders & Unit Leaders</h1><p>Separate leader profiles, submitted details and access status.</p></div><div class="callout">OYMS 2.0 leader records include the full submitted profile and photo where provided. Profile data must remain preserved if an account is removed.</div><div class="toolbar"><button class="btn">＋ Add leader (backend required)</button></div><div class="tablewrap"><table><thead><tr><th>Leader</th><th>Role title</th><th>Unit</th><th>Patrol / Six</th><th>Profile status</th><th>Account</th></tr></thead><tbody><tr><td colspan="6" class="empty">Leader records will appear after database connection.</td></tr></tbody></table></div></section>
 
@@ -218,7 +218,7 @@ function showPortal(profile){currentProfile=profile;publicHome.hidden=true;login
  const galleryNav=document.querySelector('[data-page="gallery"]');if(galleryNav)galleryNav.hidden=profile.role!=='super_admin';
  const memberMode=profile.role==='member';
  document.querySelectorAll('.sidebar .nav button,.sidebar .nav .navlabel').forEach(n=>n.hidden=memberMode);
- if(memberMode){showPage('memberDashboard');loadMemberDashboard();}else{showPage('dashboard');}
+ if(memberMode){showPage('memberDashboard');loadMemberDashboard();}else{showPage('dashboard');loadMemberRecords();}
 }
 document.getElementById('loginVersion').addEventListener('change',e=>{document.getElementById('loginVersionHelp').textContent=(e.target.value==='4.0'?'OYMS 4.0 Advanced Portal':'Sankalp 2.0 Classic Portal')+' · Shared OYMS account and database';});
 document.getElementById('goLogin').addEventListener('click',showLogin);
@@ -235,6 +235,24 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
  showPortal(profile);if(profile.role==='super_admin')await loadSlides();
  }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}finally{btn.disabled=false;btn.textContent='Sign In';}
 });
+async function loadMemberRecords(){
+ const body=document.getElementById('memberRecordsBody');if(!body||!currentProfile||currentProfile.role==='member')return;
+ body.innerHTML='<tr><td colspan="7" class="empty">Loading member records…</td></tr>';
+ const {data,error}=await sb.from('bsg_members').select('id,full_name,section,unit_id,patrol_id,bsg_uid,status,email,user_id').order('full_name');
+ if(error){body.innerHTML='<tr><td colspan="7" class="empty">Could not load records: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';return;}
+ body.replaceChildren();
+ if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='No member records are currently available in your authorised scope.';tr.append(td);body.append(tr);return;}
+ data.forEach(m=>{
+  const tr=document.createElement('tr');
+  const vals=[m.full_name||'—',m.section||'—',m.unit_id||'—',m.patrol_id||'—',m.bsg_uid||'—',m.status||'—'];
+  vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});
+  const action=document.createElement('td');
+  if(m.user_id){const tag=document.createElement('span');tag.className='tag';tag.textContent='Login linked';action.append(tag);}
+  else if(m.email){const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Create Login';btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='Sending…';const {data:result,error:invokeError}=await sb.functions.invoke('create-member-login',{body:{member_id:m.id}});if(invokeError||result?.error){alert(result?.error||invokeError?.message||'Could not create member login.');btn.disabled=false;btn.textContent='Create Login';return;}alert(result.message||'Invitation sent to '+m.email);loadMemberRecords();});action.append(btn);}
+  else{action.textContent='Add email first';}
+  tr.append(action);body.append(tr);
+ });
+}
 async function loadMemberDashboard(){
  const msg=document.getElementById('memberLoadMessage');msg.textContent='Loading your membership record…';
  const {data,error}=await sb.from('bsg_members').select('full_name,bsg_uid,section,rank,status,date_of_birth,email,contact_no').eq('user_id',currentProfile.user_id).single();
