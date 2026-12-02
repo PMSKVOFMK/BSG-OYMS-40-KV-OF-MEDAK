@@ -2,7 +2,7 @@
 
 Repository: `PMSKVOFMK/BSG-OYMS-40-KV-OF-MEDAK`
 
-The landing page brings the OYMS management areas together and links to the existing CBT application.
+The portal contains the public OYMS landing page, role-based application shell, and a link to the existing CBT application. The consolidated feature requirements are documented in [SANKALP-2.0-MODULE-SPECIFICATION.md](./SANKALP-2.0-MODULE-SPECIFICATION.md).
 
 ## Existing CBT application
 https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./
@@ -18,7 +18,8 @@ https://pmskvofmk.github.io/BSG-OYMS-40-KV-OF-MEDAK/
 ## Implementation status
 - [x] Combined OYMS landing page
 - [x] Link to existing CBT portal
-- [ ] Restore/rebuild the full OYMS 2.0 and 4.0 management modules
+- [x] Consolidate the Sankalp 2.0 module requirements and implementation order in `SANKALP-2.0-MODULE-SPECIFICATION.md`
+- [ ] Wire remaining OYMS module screens to tested database operations
 - [ ] Connect OYMS and CBT to a deliberately unified Supabase schema/auth model
 - [ ] Test role-based access and data migration before using real member records
 
