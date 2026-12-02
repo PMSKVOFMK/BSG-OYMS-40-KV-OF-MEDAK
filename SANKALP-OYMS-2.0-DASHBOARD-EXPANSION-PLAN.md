@@ -290,3 +290,69 @@ UIDAI's published Aadhaar Act and Sharing of Information Regulations describe pu
 - BSG's OYMS circular describes the role hierarchy and UID importance: https://www.bsgindia.org/images/circulars/Circular%20No.%20124%20-%20Modules%20for%20OYMS.pdf
 - UIDAI Aadhaar Act and sharing regulations: https://uidai.gov.in/en/aadhaar-act and https://uidai.gov.in/images/The_Aadhaar_Sharing_of_information_regulation_2016.pdf
 - BSG award-application workflow example includes leader review/approval and Excel download at approval levels: https://ksbsg.kerala.gov.in/wp-content/uploads/2026/04/Rash-Test-2025-Circular.pdf
+
+
+## 12. Public Circulars, official notices and Samagam-style presentation
+
+Create a dedicated **Public Circulars** page inspired by the public circular listing on the official Bharat Scouts and Guides website. This is a presentation/workflow reference; SANKALP is not an official BSG or KVS portal and must not imply endorsement.
+
+### Public circular listing — BSG-style fields
+The official BSG circular page presents circulars in a table with date, circular number, subject, download and view actions, with a separate Old Circulars archive. Reproduce the useful information architecture in an original SANKALP/Samagam-inspired interface:
+- Date issued
+- Circular number / reference number
+- Subject / title
+- Issuing authority / source (BSG NHQ, KVS, Hyderabad Region, school/unit or other verified source)
+- Category / section
+- Applicable audience / level
+- Publication date and, where relevant, effective date
+- Attachments count and file type
+- View circular and Download attachment actions
+- Current / Archived status
+- Optional deadline / action-required label only when explicitly stated in the source
+
+### Circular page controls
+- Search by circular number, subject keywords or issuing authority.
+- Filter by date range, year, category, source, section and current/archive status.
+- Sort newest first and allow pagination.
+- Separate tabs or filters for Latest Circulars, BSG Circulars, KVS/Samagam references, Hyderabad Region, Unit Notices and Old Circulars.
+- Show the original source and a clear “Open official source” link for externally published circulars.
+- Preserve original PDF/document as supplied; do not silently rewrite official wording or remove annexures.
+- Provide accessible PDF viewing, open-in-new-tab and download actions; show file size/type when known.
+- Support multiple attachments per circular, each with its own title and download.
+- Display source date and retrieval/last-checked date; flag broken or unavailable source links rather than inventing replacements.
+- Keep an archive; do not delete superseded circulars. Mark corrigenda, amendments and superseded notices with explicit relationships when verified.
+- Allow users to bookmark/favourite circulars and mark them read; read status is personal, not public.
+- Allow optional “Action required” task creation with deadline and responsible role, only when an authorised administrator enters the action and verifies the circular.
+- Admin can create internal notices separately from imported/public official circular records; visibly distinguish “Official source document” from “Internal SANKALP notice”.
+
+### Circular management for administrators
+- Super Admin / authorised Circular Manager can add a circular manually with source URL, number, date, subject, category, audience and attachments.
+- Prefer official source links and original PDFs. Do not scrape protected content, bypass access controls or automatically republish copyrighted manuals.
+- Verify the source domain and document before publishing; require a second review for a circular marked official.
+- Maintain version history, uploaded-by, reviewed-by, publication time, edit history and archive reason.
+- Avoid claiming an external circular is applicable to this unit unless an authorised leader has reviewed its applicability.
+- Public visitors may view approved public circular metadata and documents; private internal notices require login and role scope.
+- Include circular records in the Reports & Analytics export, with date filters, source, category, status and attachment metadata. Export only public or role-authorised records.
+
+### Verified BSG reference material reviewed for the portal design
+- Official BSG “All Circulars” page lists Date, Number, Subject, Download and View, with an Old Circulars archive: https://www.bsgindia.org/circular.php
+- BSG Old Circulars page contains historical circular entries and attachment links: https://www.bsgindia.org/old_circular.php
+- BSG homepage has a Latest Circulars area and an All Circulars link: https://www.bsgindia.org/
+- BSG Digital Resources includes Annual Census Return (Scout and Guide wings), Group Registration Form, camp registration, awards, training and assessment forms: https://documents.bsgindia.org/
+- BSG Schedule of Events distinguishes Youth Programmes and Adult Training Programmes and describes the April–March programme year: https://www.bsgindia.org/schedule_of_events.php
+- BSG Circular 51/2024 (13 March 2024) says BSG UID is mandatory for members from joining and for specified regional/national/international events and awards; model UID follow-up as a membership-data quality workflow, but verify current rules before treating old circulars as current policy.
+- BSG Circular 216/2025 (23 September 2025) describes Smart Jamboree ID Cards and checking names/BSG UID before printing; this supports profile spelling review and ID-card preview/verification before print.
+- BSG public materials include census submission, training courses, award applications, event registrations and membership/UID guidance. Add corresponding portal workflows as described in the modules above, but do not infer requirements beyond each circular/form.
+
+### Samagam-inspired visual design
+Use the KVS Samagam portal only as a visual/interaction reference, not as a source of school branding or a claim of official connection:
+- A clear dashboard header with compact identity area and role-aware navigation.
+- Dashboard cards for Announcements and Important Letters/Circulars, each with “View All”.
+- Purple-accented primary navigation and restrained complementary blue section headers; clear contrast and readable typography.
+- Card-based summaries, consistent tables, visible search/filter controls and responsive mobile layouts.
+- Separate public landing page and login experience; after login show the correct role dashboard.
+- Keep the SANKALP OYMS 2.0 identity and agreed tagline; do not use KVS logos or imply the portal is operated by KVS. Any BSG/KVS logos must only be used when their use is authorised and assets are verified.
+- Do not copy Samagam screens pixel-for-pixel; create an original, accessible design inspired by its information hierarchy.
+
+### Source distinction
+BSG circular pages and documents are the source for BSG-issued information. KVS Samagam pages/manuals are the source for the Samagam interface references. SANKALP feature suggestions are design adaptations, not official BSG/KVS requirements. Each imported circular must retain its original source link and issue date.
