@@ -145,7 +145,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <button data-page="orgStructure" data-superadmin-only hidden><span class="ico">⌂</span>Districts & Groups</button>
 <button data-page="activityLog" data-superadmin-only hidden><span class="ico">◷</span>Activity & Security Log</button>
 <button data-page="gallery" data-superadmin-only hidden><span class="ico">▧</span>Homepage Slides</button>
-<button data-page="settings" data-superadmin-only hidden><span class="ico">⚙</span>User & Role Management</button>
+<button data-page="settings" data-superadmin-only hidden><span class="ico">⚙</span>Roles & Access Plan</button>
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
 <button data-page="sankalp"><span class="ico">✎</span>Sankalp Member Form</button>
 <button data-page="members"><span class="ico">♙</span>Member Data</button>
@@ -183,7 +183,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="module"><div class="mi">◷</div><h3>Activity & Security Log</h3><p>Review sign-ins, role changes, approvals and system actions. The audit-events backend table is not yet configured.</p><button data-open="activityLog">Open activity log →</button></div>
 <div class="module"><div class="mi">▧</div><h3>Homepage Slides</h3><p>Upload, edit, reorder, publish and archive homepage banners.</p><button data-open="gallery">Manage slides →</button></div>
 <div class="module"><div class="mi">⌂</div><h3>Districts & Groups</h3><p>Configure District → Group → Unit → Patrol hierarchy. Database support is pending.</p><button data-open="orgStructure">View hierarchy →</button></div>
-<div class="module"><div class="mi">♙</div><h3>User & Role Management</h3><p>Manage administrator and leader accounts with scoped permissions.</p><button data-open="settings">Open access settings →</button></div>
+<div class="module"><div class="mi">♙</div><h3>Roles & Access Plan</h3><p>Review the planned administrator and leader hierarchy. Account provisioning for new levels requires backend work.</p><button data-open="settings">Review access model →</button></div>
 <div class="module"><div class="mi">⚙</div><h3>Portal Settings</h3><p>Central configuration, maintenance notices and release information.</p><button data-open="settings">Portal settings →</button></div>
 <div class="module"><div class="mi">▣</div><h3>CBT Connection</h3><p>CBT remains a separate service until secure authentication and results integration are tested.</p><a class="btn" href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">Open CBT ↗</a></div></div></section>
 <section class="page" id="orgStructure"><div class="pagehead"><h1>Organisation Structure</h1><p>Central configuration for District, Group, Unit and Patrol levels.</p></div><div class="callout">This is the approved hierarchy layout. District and Group records and their database permissions still need a reviewed migration before data entry is enabled.</div><div class="rolegrid"><div class="role"><b>01 · District Admin</b><span>District-level oversight and authorised Group administration.</span></div><div class="role"><b>02 · Group Admin / Group Leader</b><span>Manages assigned units and leaders within the Group.</span></div><div class="role"><b>03 · Unit Leader</b><span>Manages the assigned Troop / Company / Pack / Flock and member records.</span></div><div class="role"><b>04 · Patrol Leader / Sixer</b><span>Maintains assigned Patrol / Six member entries and updates.</span></div></div><div class="panel" style="margin-top:14px"><b>Member records</b><p class="muted">Members remain records managed by authorised leaders. No individual member login is offered in the normal portal flow.</p></div></section>
@@ -260,14 +260,14 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section class="page" id="circulars"><div class="pagehead"><h1>Circulars & Notices</h1><p>Official circular links, internal notices and announcements.</p></div><div class="callout">Super Admin controls circular creation, editing, publishing and archiving. Admin may upload approved media but does not create, edit, publish or archive circulars.</div><div class="panel"><a class="btn" href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener" style="text-decoration:none">BSG India Circulars ↗</a></div></section>
 
 <section class="page" id="gallery"><div class="pagehead"><h1>Gallery & Banners</h1><p>Super Admin slide controls for the portal homepage.</p></div>
-<div class="callout"><b>Super Admin controls:</b> Add media, edit captions and links, move slides up or down, publish or unpublish, and delete with confirmation. This page currently previews changes in this browser session only. Shared uploads and permanent publishing require cloud storage and database permissions.</div>
+<div class="callout"><b>Super Admin controls:</b> Slide upload, edit, ordering, publish / unpublish and deletion are wired to the OYMS Supabase table and Storage bucket. Actual access depends on Super Admin Row Level Security policies; role-by-role permission testing is still required before production use.</div>
 <div class="panel"><h3>Add a new slide</h3><form id="slideForm" class="formgrid">
 <div class="field"><label>Slide title *</label><input name="title" required maxlength="90" placeholder="Enter slide title"></div>
 <div class="field"><label>Caption / description</label><input name="caption" maxlength="180" placeholder="Short description"></div>
 <div class="field"><label>Slide image or video *</label><input name="media" type="file" required accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"><div class="help">Preview supports JPG, PNG, WebP, MP4 and WebM. Use compressed media for faster loading.</div></div>
 <div class="field"><label>Optional destination link</label><input name="link" type="url" placeholder="https://example.org"></div>
-<div class="field full"><button class="btn" type="submit">＋ Add slide to preview</button></div></form></div>
-<div class="sectionhead"><div><h2>Slide library</h2><p id="slideCount">0 slides in this session</p></div><button class="btn light" id="clearSlides" type="button">Clear preview slides</button></div>
+<div class="field full"><button class="btn" type="submit">＋ Upload slide as unpublished</button></div></form></div>
+<div class="sectionhead"><div><h2>Slide library</h2><p id="slideCount">0 slides in this session</p></div></div>
 <div id="slideList" class="slide-list"><div class="empty panel">No slides added in this browser session.</div></div>
 </section>
 
