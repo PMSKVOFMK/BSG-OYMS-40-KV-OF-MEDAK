@@ -669,3 +669,82 @@ The following defaults are recommended so development can proceed consistently. 
 9. **External websites:** external links may be used for official source documents and reference material. User, role, content, approval, report and system management must remain inside SANKALP.
 10. **Status transparency:** maintain a live implementation register in the repository so the owner can distinguish planned, built, connected, tested and deployed features.
 
+
+
+## 17. Profile, launch/update notices, ID cards, report cards and examiner access
+
+This section records the additional user-facing features requested for the portal. These are requirements until each item is implemented and tested.
+
+### 17.1 Member profile and profile photo
+- Provide a **My Profile** page for each signed-in member.
+- Allow the member (or an authorised leader, where configured) to upload or change a profile photo.
+- Profile photo is optional; do not block login, registration completion, ID-card generation or exam participation if no photo is provided.
+- Show an image preview and crop/fit option before saving. Accept only approved image formats and size limits; reject executable or unsupported files.
+- Store photos in private or appropriately access-controlled storage. Display them only to roles that need them.
+- Let members edit only permitted fields. Changes to verified identity, section, unit, BSG UID or other controlled fields must go through an authorised correction workflow and audit trail.
+- Provide a remove/replace option where policy permits, with a neutral placeholder avatar when no photo exists.
+- Do not use a profile photo as an identity-verification method.
+
+### 17.2 First-login launch popup and portal update announcements
+- Add a centrally managed **Launch / What's New** popup for important portal launches, major updates and new features.
+- Super Admin manages the popup inside SANKALP: create, edit, preview, publish, schedule, pin, expire and archive. No external content-management tool is required.
+- Support heading, short message, optional image/banner, update date, audience/role targeting and an optional internal “Learn more” destination.
+- **Show the launch popup on each user's first three successful logins** after that launch/update is published. Count successful authenticated logins per user and per announcement; do not count refreshes, page navigation or failed sign-ins.
+- After the third display, stop showing it automatically. The user may still open it from a persistent **What's New / Portal Updates** area.
+- Include a clear close/dismiss action. Do not block essential navigation or exam access.
+- For later updates, create a new announcement with its own display count and audience. Do not reset the count for an old announcement unless Super Admin intentionally republishes it as a new version.
+- Keep a small portal update/news area so users can revisit current and archived release notes.
+- Record publish/expiry dates and the target audience; never display draft or expired announcements to users.
+- If an update requires action (for example, review a changed policy), clearly state the action and deadline; do not silently force a user to accept unrelated promotional content.
+
+### 17.3 Member ID card
+- Provide an **ID Card** page in the member workspace, with view and download/print options.
+- Populate the card from verified profile data only: member name, section/category, unit, troop/company/pack/flock, patrol/six, internal member identifier and BSG UID only where authorised and verified.
+- Show the optional profile photo if supplied; otherwise use the approved neutral placeholder.
+- Include the SANKALP identity and a clear note that it is a locally generated portal ID, not a government identity document or replacement for an official BSG identity card.
+- Do not print full Aadhaar numbers, guardian contact details, private addresses or other unnecessary sensitive data.
+- Allow authorised administrators to configure the card layout and fields; record reissue/correction history.
+- Use a non-guessable verification reference or QR only if a secure verification page is implemented. A QR must not expose private member data publicly.
+
+### 17.4 Report card and marks/results view
+- Provide a **My Report Card / My Results** area for the member to view permitted assessment records.
+- Show exam/course name, assessment type, date, maximum marks, marks obtained, grade/status where configured, publication status and authorised examiner/assessor attribution where appropriate.
+- Keep draft, unverified and unpublished marks hidden from members. Display marks/results only after the authorised publication date/time or explicit publish action.
+- Provide a clear “Not yet published” state rather than showing provisional marks.
+- Support view, print and download of the published report card.
+- Corrections to published marks require an authorised correction/revision workflow with reason, actor, timestamp and version history; never silently overwrite the original result.
+- A report card is a SANKALP-generated record unless formally approved otherwise; do not imply that it is an official BSG/CBSE certificate or marksheet.
+
+### 17.5 Examiner accounts — created and managed by Admin, separate role, same portal login
+- Add **Examiner** as a distinct permission role. Examiner accounts are created/invited, assigned, suspended and reset by an authorised Admin/Super Admin through the SANKALP User & Role Management area.
+- Examiners do not self-register for privileged access. Their account must be approved and assigned to specific exams, courses, sections or candidate groups.
+- Examiners use the normal SANKALP sign-in page and the same authentication system; after sign-in, role-based routing opens the **Examiner Dashboard**. Do not build a separate external examiner login website.
+- The examiner account is separate in role and permission from an Admin account. An examiner must not gain Admin/Super Admin permissions simply because the account was created by Admin.
+- Examiner dashboard should include: assigned exams, candidate roster within assigned scope, attendance/verification where permitted, answer/evaluation queue, marks entry, save-draft, submit-for-review, returned corrections and publication status.
+- Examiners may enter or assess marks only for assigned assessments and candidates. They cannot publish final results unless a separate publish permission is explicitly granted.
+- Admin/Super Admin may review, approve, return or publish marks according to the configured workflow. Keep examiner attribution and full marks-change history.
+- Provide secure account status, last login, temporary credential/reset flow and session revocation. Never display or store plaintext passwords.
+- Apply server-side authorisation and database Row Level Security to every examiner read/write. Test that examiners cannot access other exam rosters, member profiles beyond permitted fields, role management, reports outside their scope or unpublished results belonging to other examiners.
+- Support multiple examiners per exam only when explicitly assigned; record who assessed each candidate or component.
+
+### 17.6 Role and navigation additions
+- Add **Examiner Dashboard** as a role-specific landing page.
+- Add **My Profile**, **My ID Card**, **My Report Card / Results** and **What's New / Portal Updates** to the member navigation where those features are enabled.
+- Add **Launch / Update Popup Manager** under Super Admin's Homepage / Content Management.
+- Add **Examiner Accounts & Assignments** under the Admin/Super Admin exam-management area.
+- Hide these menu items for roles that do not have the relevant permission; do not rely on hiding alone for security.
+
+### 17.7 Acceptance tests
+- A member can sign in without uploading a profile photo.
+- A member can upload/change a permitted photo and sees it only in authorised places.
+- A newly published launch popup appears on the user's first, second and third successful logins, then stops automatic display; the What's New area remains available.
+- A user who has not yet seen the popup three times continues from the correct count on another device/session.
+- Super Admin can preview, schedule, publish, target and expire a launch/update popup inside SANKALP.
+- A member can view/download their own ID card and published report card only.
+- Unpublished marks remain hidden from the member.
+- Admin can create an examiner account and assign it to a defined assessment without giving it Admin permissions.
+- Examiner signs in through the same SANKALP login page and lands on the Examiner Dashboard.
+- Examiner can assess only assigned candidates; attempted access outside scope is denied by the backend.
+- Marks changes, review, approval and publication are attributable and auditable.
+- Test all flows on Android and desktop before marking them deployed and complete.
+
