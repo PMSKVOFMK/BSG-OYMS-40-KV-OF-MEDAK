@@ -748,3 +748,97 @@ This section records the additional user-facing features requested for the porta
 - Marks changes, review, approval and publication are attributable and auditable.
 - Test all flows on Android and desktop before marking them deployed and complete.
 
+
+
+## 18. Additional safeguards and quality-of-life features — recommended
+
+These additions close practical gaps across member accounts, launch notices, ID cards, examinations and day-to-day administration. They are recommended requirements, not claims of current implementation.
+
+### 18.1 Notifications and reminders
+- Add an in-portal notification centre with unread/read states, category filters and a mark-all-read action.
+- Notify users about relevant account creation, profile correction status, upcoming assigned events, exam schedules, admit-card availability, result publication, course deadlines and returned submissions.
+- Let users control non-essential notification preferences. Essential account/security notices cannot be disabled.
+- Avoid putting marks, private profile data, guardian contact details or sensitive case information in push/email notification previews.
+- Keep notifications role- and scope-aware; a user must never receive a notification that reveals another member's private record.
+- Provide configurable reminder timing and prevent duplicate/repeated reminders.
+
+### 18.2 Account security and recovery
+- Provide a clear change-password flow, secure forgotten-password process, visible account status and sign-out from all sessions where supported.
+- Show a user's active/recent sessions with device/browser and last activity information where available; allow the user to revoke sessions.
+- Apply sensible inactivity timeouts, re-authentication for sensitive actions and rate limits on sign-in and recovery attempts.
+- Do not expose whether an arbitrary Login ID belongs to a real person in password-reset messages.
+- Keep a recovery procedure for Super Admin that does not depend on a single person's unavailable device or email; require documented verification and audit.
+- Record security events without logging passwords, tokens or unnecessary personal information.
+
+### 18.3 Profile privacy, photo consent and corrections
+- Provide a privacy/help note explaining which profile fields are visible to the member, assigned leaders, administrators and other members.
+- For minors, obtain and record the appropriate guardian/institutional permission before using a member's photograph in public-facing content; a profile photo for a private ID card must remain optional.
+- Separate private profile-photo use from permission to publish a photograph in a homepage banner, gallery or public notice. One permission must not imply the other.
+- Provide a correction-request route for verified fields and show request status and decision reason.
+- Keep an audit history of profile changes without unnecessarily retaining old photo files or sensitive values.
+
+### 18.4 ID card lifecycle
+- Include card issue date, current status and reissue history.
+- Allow an authorised member to report a lost/incorrect card and request reissue; invalidate the prior verification reference when a replacement is issued.
+- If a QR verification page is offered, show only minimum non-sensitive verification information and provide a way to revoke an exposed/old QR reference.
+- Make downloaded cards clearly printable and readable on mobile; avoid tiny text and unnecessary personal details.
+
+### 18.5 Examination and marks governance
+- Add exam configuration fields for assessment name/type, section/level, assigned candidates, schedule, duration, attempt rules, maximum marks, pass criteria, instructions, publication date and access end date where relevant.
+- Provide a candidate-facing exam instructions page and an accessible confirmation before starting.
+- Save permitted progress safely and handle interrupted sessions with a clear recovery policy; do not promise recovery unless it has been tested.
+- Separate examiner mark entry, reviewer moderation, final approval and result publication permissions.
+- Support a marks correction/appeal request window after publication, with a reason, supporting note where appropriate, reviewer decision and version history.
+- Provide moderation checks for missing marks, duplicate submissions, out-of-range values and inconsistent totals before publication.
+- Keep an exam event log for assignment, attendance/status, assessment submission, marks changes, review and publication; do not expose internal security signals to candidates.
+- Give candidates a clear result status: Not started, Submitted, Under evaluation, Returned/Correction required, Published or Absent/Not assessed, as applicable.
+- Define who can reopen an attempt or schedule a retest; record the reason and approval.
+
+### 18.6 Import, export and data quality
+- Provide a controlled CSV/Excel import preview with column mapping, validation errors, duplicate detection and a downloadable error report before committing records.
+- Imports must be transactional or provide a safe rollback/reconciliation path; never partially overwrite verified member data silently.
+- Exports must show the selected date range, organisation scope, included fields and record count before download.
+- Mask or omit sensitive fields by default; require a separate permission and recorded reason for restricted exports.
+- Add data-quality dashboards for duplicate member records, missing required fields, unassigned members, invalid dates and inconsistent unit/patrol mappings.
+- Provide archive and restore workflows for records; retain audit history according to a documented retention schedule.
+
+### 18.7 Accessibility and mobile usability
+- Ensure keyboard navigation, visible focus, labelled form controls, readable contrast, scalable text and meaningful error messages.
+- Do not rely on colour alone for status; use text and icons/labels as well.
+- Make tables usable on small screens through responsive cards or controlled horizontal scrolling.
+- Provide image alternatives for meaningful banners and icons; respect reduced-motion preferences for launch animations.
+- Keep essential actions reachable with touch-friendly controls and avoid time-limited popups that block access.
+
+### 18.8 Help, support and service notices
+- Add role-specific Help pages with short instructions for login, profile, ID card, marks, examiner tasks, member registration and common errors.
+- Provide an in-portal “Report a problem” form that captures the page/module, a user-written description and a non-sensitive diagnostic reference; warn users not to enter passwords, OTPs or full identity numbers.
+- Add a service-status/maintenance notice managed by Super Admin, with start/end time, affected modules and an update message.
+- Provide a safe read-only maintenance mode for planned work where feasible; preserve data and prevent incomplete writes during maintenance.
+- Keep a version history/release notes page linked to the launch popup and What's New area.
+
+### 18.9 Backup, restore and operational readiness
+- Show last successful backup, backup age, backup result and next scheduled backup where available.
+- Document who can initiate/approve a restore and require a second confirmation for production restore.
+- Test restore procedures periodically in a non-production environment; a backup is not considered verified until restoration has been tested.
+- Add a deployment checklist covering database migrations, environment variables, redirects, storage rules, rollback and post-deploy smoke tests.
+- Add monitoring for authentication failures, repeated permission denials, failed background jobs, storage errors and database connectivity without exposing secrets in the UI.
+- Keep OYMS and CBT backup/restore procedures separate while their databases remain separate.
+
+### 18.10 Additional acceptance tests
+- Notifications are private, correctly targeted, deduplicated and do not disclose sensitive content.
+- Password recovery and session revocation work without revealing whether an account exists.
+- Photo permission for private profile use is separate from public-photo permission.
+- Reissued ID cards invalidate old verification references where applicable.
+- Examiners cannot publish marks unless explicitly granted that permission; candidates cannot see unpublished marks.
+- Marks corrections and appeals preserve the original result and complete review history.
+- Import preview catches invalid/duplicate data before any database write.
+- Export preview shows scope and fields; restricted data remains masked/omitted by default.
+- Accessibility and responsive checks pass on Android and desktop.
+- Backup restoration is successfully tested before production release.
+
+### Security and usability references
+- OWASP Application Security Verification Standard (ASVS): https://owasp.org/www-project-application-security-verification-standard/
+- OWASP ASVS security logging and error handling: https://github.com/OWASP/ASVS/blob/master/5.0/en/0x25-V16-Security-Logging-and-Error-Handling.md
+- OWASP ASVS session management: https://github.com/OWASP/ASVS/blob/master/5.0/en/0x16-V7-Session-Management.md
+- OWASP Developer Guide — ASVS overview: https://devguide.owasp.org/en/03-requirements/05-asvs/
+
