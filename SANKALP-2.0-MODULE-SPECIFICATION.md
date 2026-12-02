@@ -169,3 +169,57 @@ Super Admin-managed slides (image/video), captions, links, order, publish/unpubl
 - BSG OYMS Circular 124/2021: membership registration and BSG UID importance, and official training links for State, District, Local Association, Group and Unit levels: https://www.bsgindia.org/images/circulars/Circular%20No.%20124%20-%20Modules%20for%20OYMS.pdf
 - BSG Circular 51/2024: BSG UID and progression/award timing context: https://www.bsgindia.org/upload/65f27d0de1cc2.pdf
 - BSG official website and circulars: https://www.bsgindia.org/
+
+
+## Latest dashboard and access clarification — 2 December 2026
+
+This section records the later decisions and supersedes conflicting earlier access statements above.
+
+### Login roles and dashboards
+
+1. **Super Admin Dashboard**
+   - Global portal settings, homepage slideshow, role/account administration, notices, final approvals, audit logs, backup/health overview and controlled record-unfreeze decisions.
+   - Full institution-wide control, subject to secure backend permissions.
+
+2. **Admin / Group Dashboard**
+   - Group-level member and unit oversight, leader assignments, verification queues, BSG UID follow-up, attendance oversight, monthly continuation, reports and approved corrections.
+   - Scope limited to the groups assigned to that administrator.
+
+3. **District Dashboard (additional level)**
+   - Retained as an additional role only where an authorised District Administrator is appointed.
+   - District-wise unit/member strength, pending verification, UID completion, monthly continuation, attendance summaries, progression summaries, events/notices and district reports.
+   - Read/management scope limited to the assigned district; no access to other districts or unrestricted sensitive personal data.
+
+4. **Unit Dashboard**
+   - Troop / Company / Pack / Flock Leader workspace.
+   - Manage assigned unit, unit profile, patrols/sixes, leader assignments, member submissions, member directory, attendance, monthly continuation, activities, progression review, notices and unit reports.
+   - Cannot access another unit's records.
+
+5. **Patrol / Sixer Dashboard**
+   - Patrol Leader / Sixer workspace.
+   - Manage assigned patrol/six only; enter member registration records, maintain URNs, submit monthly continuation and attendance, view correction requests and track submission status.
+   - Cannot view or edit other patrols/sixes.
+
+6. **Member Login — My Member Dashboard**
+   - Later user decision: members are to have an individual login. This supersedes the earlier leader-only login statement.
+   - Members can view their own profile and membership details, view/download their ID card, view/download issued certificates, see assigned CBT exams and admit cards, view results after publication, open LMS courses/resources, track learning progress and access eligible downloadable learning certificates.
+   - Members can edit only permitted profile fields; they cannot view other members' records or administrative screens.
+
+### Member dashboard sections
+
+- My Profile
+- My ID Card — view/download
+- My Certificates — view/download certificates already issued
+- My Examinations — assigned exams and admit cards
+- My Results — visible after the configured publication date
+- My LMS — course catalogue, lessons/resources and progress
+- My Learning Certificates — available when the configured completion conditions are met; the agreed default eligibility rule is CBT + LMS completion where applicable
+- Account Settings — password change and permitted profile corrections
+
+### Common role-dashboard modules
+
+Dashboard summary cards should be calculated only from the user's permitted scope. Relevant cards include member strength by section, active units/patrols, pending verification, BSG UID pending, attendance summaries, monthly continuation due, upcoming events and recent notices. Higher-level dashboards aggregate lower-level summaries; lower-level roles cannot browse upward or sideways beyond their assigned scope.
+
+### Important implementation status
+
+This is the agreed functional structure, not a claim that every dashboard or member feature is already implemented. The current repository still needs the dashboard routing, district role and permissions, member ID card/certificate/LMS pages, and secure data integrations to be built and tested. Existing OYMS and CBT databases must remain intact during this work.
