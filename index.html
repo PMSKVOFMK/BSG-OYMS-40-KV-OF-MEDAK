@@ -282,7 +282,10 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <script>
 const SUPABASE_URL="https://ohfbxmiwioqlxhqdaxgb.supabase.co";
 const SUPABASE_KEY="sb_publishable_cx2X9ZXFrFwbNwvdwevp1g_b8bNInoQ";
-const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+// One shared browser/PWA client: keep the signed-in session on this device and refresh it automatically.
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{
+ auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+});
 const publicHome=document.getElementById('publicHome'),loginScreen=document.getElementById('loginScreen'),portalShell=document.getElementById('portalShell');
 const roleNames={super_admin:'Super Admin',institution_admin:'Admin',unit_leader:'Unit Leader',patrol_leader:'Patrol Leader / Sixer',member:'Member'};
 let currentProfile=null,slides=[],publicSlides=[],heroIndex=0,heroTimer=null;
@@ -335,7 +338,19 @@ async function loadMemberDashboard(){
 }
 document.getElementById('memberSignOut').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 document.getElementById('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
-sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);}else if(p?.role==='member'){await sb.auth.signOut();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
+// Defer profile/database work until after the auth callback releases its internal lock.
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_IN'&&session&&!currentProfile){
+  setTimeout(async()=>{
+   if(currentProfile)return;
+   const {data:p,error}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();
+   if(error){console.warn('Could not restore the signed-in profile',error.message);return;}
+   if(p&&p.role!=='member'){showPortal(p);}
+   else if(p?.role==='member'){await sb.auth.signOut();}
+  },0);
+ }
+ if(event==='SIGNED_OUT'){currentProfile=null;showHome();}
+});
 async function loadPublicSlides(){
  const {data,error}=await sb.from('oyms_homepage_slides').select('*').eq('is_published',true).order('sort_order');
  if(error){console.warn('Homepage slides unavailable',error.message);return;}
@@ -401,7 +416,17 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){
+ await loadPublicSlides();
+ // Restore the existing device session before deciding whether to show login or the user's dashboard.
+ const {data:{session},error:sessionError}=await sb.auth.getSession();
+ if(sessionError){console.warn('Session restore failed',sessionError.message);showHome();return;}
+ if(!session){showHome();return;}
+ const {data:p,error:profileError}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();
+ if(profileError){console.warn('Could not load the signed-in profile',profileError.message);showHome();return;}
+ if(p&&p.role!=='member'){showPortal(p);}
+ else{await sb.auth.signOut();showHome();}
+}
 let deferredInstallPrompt=null;
 const installButton=document.getElementById('installAppBtn');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
