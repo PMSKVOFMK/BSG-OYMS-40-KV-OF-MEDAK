@@ -306,7 +306,7 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
  if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
  if(profile.role==='member'){await sb.auth.signOut();throw new Error('Individual member portal accounts are not enabled. Please contact your authorised leader.');}
  if(profile.role!==role){await sb.auth.signOut();throw new Error('The selected account type does not match this account.');}
- showPortal(profile);if(profile.role==='super_admin')await loadSlides();
+ showPortal(profile);
  }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}finally{btn.disabled=false;btn.textContent='Sign In';}
 });
 async function loadMemberRecords(){
@@ -335,7 +335,7 @@ async function loadMemberDashboard(){
 }
 document.getElementById('memberSignOut').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 document.getElementById('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
-sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);if(p.role==='super_admin')loadSlides();}else if(p?.role==='member'){await sb.auth.signOut();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
+sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);}else if(p?.role==='member'){await sb.auth.signOut();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
 async function loadPublicSlides(){
  const {data,error}=await sb.from('oyms_homepage_slides').select('*').eq('is_published',true).order('sort_order');
  if(error){console.warn('Homepage slides unavailable',error.message);return;}
@@ -401,7 +401,7 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);if(p.role==='super_admin')await loadSlides();}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA service worker registration failed',err)));}
 </script></body></html>
