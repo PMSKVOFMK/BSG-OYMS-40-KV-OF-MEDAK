@@ -412,3 +412,123 @@ Add a dedicated **Rashtrapati Application Preparation** module for Scouts, Guide
 
 ### Source distinction and caution
 The official BSG portal and BSG award pages are authoritative for current application instructions. The SANKALP mock is only a learning aid to help candidates prepare accurate information. Eligibility and required fields can change by section and application year; the latest official BSG circular and portal must always take precedence.
+
+
+## 14. Super Admin dashboard — primary signed-in landing page (priority)
+
+The first screen after a successful Super Admin login must be the **SANKALP OYMS 2.0 Super Admin Dashboard**. It must be a real, working dashboard, not a blank welcome page, a generic admin template, or a collection of external links. Keep all management screens and workflows inside the SANKALP portal. External official sources may be recorded as source references in the Circulars/Resources module, but the Super Admin's management actions must not redirect to external admin tools.
+
+### Samagam-inspired screen structure to reproduce in an original SANKALP design
+Use the actual KVS Samagam dashboard's information hierarchy as the reference: a clear Dashboard heading; a top navigation/role menu; an **Announcements** panel with a purple header and “View All”; and an **Important Letters / Circulars** panel with a blue header and “View All”. Keep the agreed SANKALP identity, purple accent, responsive layout and original wording. Do not copy KVS logos, government identity, exact branded artwork or imply KVS operation/endorsement.
+
+### A. Header and navigation
+- SANKALP OYMS 2.0 identity and agreed tagline, compact portal header.
+- Page title: **Super Admin Dashboard**.
+- Signed-in Super Admin display name and role; profile/security menu; last-login information.
+- Notifications icon with unread count and an accessible notification list.
+- Navigation/sidebar with Dashboard, User & Role Management, Organisation Structure, Membership, Units & Patrols, Progression & Awards, Rashtrapati Application Review, CBT Connection, LMS Management, Public Circulars, Internal Notices, Reports & Exports, Homepage/Slides Manager, Approvals & Corrections, Audit & Security, Backup & System Health, Settings, Help and Sign Out.
+- Group related links into clear sections; sidebar can collapse on mobile. Do not show modules as active until their routes and permissions are implemented.
+- Breadcrumbs for nested pages and a clear active-menu state.
+
+### B. First-row overview cards
+Show live, permission-safe counts with a label, count, small trend/period context where meaningful, and click-through to the filtered internal list:
+- Total registered members
+- Active members
+- Active groups / units
+- Active troops / companies / packs / flocks
+- Patrols / sixes
+- Active leader accounts
+- Pending approvals / verification tasks
+- Monthly census submissions pending
+- Rashtrapati preparation cases awaiting leader/admin review
+- CBT exams currently scheduled or awaiting configuration (read-only summary if CBT remains separately hosted)
+- LMS active courses / learners (when LMS is enabled)
+Do not invent counts or display sample numbers as real data. Show a useful empty state when no records exist and the last-refreshed time.
+
+### C. Main content panels — match Samagam's dashboard rhythm
+1. **Announcements** — purple title bar, pinned/high-priority internal announcements, date, audience, short preview, unread indicator and “View All”. Super Admin can create, edit, schedule, pin, expire and archive announcements inside SANKALP.
+2. **Important Letters / Circulars** — blue title bar, recently published/important verified circular records, circular number/date/source, short subject and internal View/Download actions; “View All” opens the SANKALP Circulars page. Keep official source attribution and distinguish official documents from internal notices.
+3. **Pending Action / Approval Queue** — requests awaiting Super Admin or delegated review, grouped by type and age: new leader/user requests, member verification, correction requests, record-unfreeze requests, progression/award recommendations, Rashtrapati mock applications, circular approvals and content review. Show only records the signed-in role is allowed to process.
+4. **Recent Activity** — concise audit-safe timeline of important actions (new accounts, role changes, approvals, imports, exports, settings changes and failed security events); never expose passwords, tokens, Aadhaar or sensitive safeguarding details.
+5. **Calendar & Upcoming Work** — upcoming events, application windows, census deadlines and configured CBT/LMS milestones. Only show a deadline if an authorised person has entered or verified it; mark source and year where relevant.
+6. **System Status** — database connectivity, authentication status, storage availability, latest verified backup time, scheduled-job health and recent failed jobs. Use simple Healthy / Attention / Unavailable states with a safe explanation; never display secrets, raw connection strings or sensitive infrastructure details.
+
+### D. Super Admin quick actions
+Provide clearly labelled internal actions:
+- Create Admin / Group Admin account
+- Create or invite a District Administrator (only if enabled)
+- Create Unit Leader account
+- Create / manage role and permissions
+- Add or archive a group/unit and configure its hierarchy
+- Review member registration / duplicate queue
+- Assign or correct BSG UID (authorised workflow only)
+- Manage troop/company/pack/flock and patrol/six structure
+- Review progression evidence and award recommendations
+- Review Rashtrapati mock application and return it for correction / recommend onward
+- Create announcement / internal notice
+- Add and verify a public circular record
+- Manage homepage slideshow/banner content
+- Open report centre and generate permitted exports
+- View audit log and backup status
+All actions must open an in-portal page, modal or secure workflow. Require confirmation for high-impact changes and log the actor, timestamp, target and outcome.
+
+### E. User and role management — Super Admin control centre
+- Search/filter accounts by name, Login ID, role, organisation level, unit, status and last sign-in.
+- Create, edit, suspend, reactivate and revoke sessions for accounts, subject to safeguards.
+- Assign only approved roles; prevent privilege escalation and prevent a user from granting themselves higher access.
+- Display the hierarchy and scope of each role before saving.
+- Support role labels and selectable unit titles without changing the underlying permission model.
+- Show account status (Invited, Active, Suspended, Password Reset Required) and last successful login.
+- Temporary credentials must be securely generated and delivered through an approved process; never display or store plaintext passwords after creation.
+- Require first-login password change for temporary credentials; provide secure password reset and session revocation.
+- MFA for Super Admin and other privileged administrators where supported.
+- Require re-authentication for sensitive actions such as changing Super Admin roles, exporting restricted data, changing security settings or disabling another administrator.
+- Keep a full role/permission change history and notify affected administrators of material changes.
+
+### F. Organisation configuration
+- Maintain the hierarchy used by SANKALP: organisation → district/region (if configured) → group/local association (if configured) → unit → troop/company/pack/flock → patrol/six.
+- Allow the portal owner to configure which levels are active for this deployment; do not force unused levels into the UI.
+- Configure section names, Scout/Guide/Rover/Ranger categories, unit title options, Scout/academic year and reporting year.
+- Manage transfers, vacancies, leader appointments and archived units with history; do not erase historical records when structure changes.
+- Keep all data partitioned by the correct organisational scope.
+
+### G. Settings and content management
+- Portal name, tagline, favicon/theme settings and footer disclaimer.
+- Public homepage content, slideshow/banner scheduling and image validation.
+- Internal announcements and notices, audience targeting, pinning, expiry and archive.
+- Circular categories, source labels, document upload limits and review requirement.
+- Configurable role labels and module availability.
+- Notification preferences and templates, with no sensitive personal data in notification content.
+- Data retention, export permissions, account/session policies and audit settings.
+- Changes to global settings require confirmation and audit history; preview before publishing visual/content changes.
+
+### H. Super Admin reports
+- Portal overview, membership, role/account inventory, unit/patrol structure, pending approvals, progression/award readiness, Rashtrapati preparation workflow, CBT/LMS summaries, circular publication, exports and security/audit summaries.
+- Date range and organisation filters; export only fields and rows within the Super Admin's granted scope.
+- Keep Aadhaar masked/omitted and safeguarding cases excluded from general reports.
+- Report downloads must be generated in-app, access-controlled, short-lived and recorded in the export log.
+
+### I. Security and operational guardrails
+- Super Admin is a powerful role, not a bypass around security policy. Apply RLS/server-side authorisation to every read and write.
+- Use separate permissions for view/create/edit/approve/publish/export/archive/delete; default to no access.
+- Require a second authorised approver for especially sensitive operations where configured (for example privileged role changes, restricted export or irreversible bulk action).
+- Do not allow one click to permanently delete members, units, award records or audit history; use archive/restore with logged approvals.
+- Keep safeguarding case details in their separate restricted system area and never surface case names or details on the general dashboard.
+- Never show full Aadhaar, passwords, authentication tokens, secret keys or private storage URLs on the dashboard.
+- Provide loading, empty, error, permission-denied and offline states; do not display cached counts as live without a visible stale-data warning.
+- Provide responsive and accessible operation on Android mobile and desktop, with keyboard navigation, readable contrast and labelled controls.
+
+### J. Acceptance checklist before calling Super Admin dashboard complete
+- Super Admin can log in and land directly on this dashboard.
+- Every visible card shows a real database-backed count or a clear “Not configured / No data yet” state.
+- Every quick action opens the correct in-portal workflow and checks server-side permissions.
+- Announcements and Important Letters/Circulars panels follow the agreed Samagam-inspired layout and open the SANKALP internal listing.
+- User/role creation, role change, suspension and session revocation work and are audited.
+- Dashboard data and all actions are protected by tested RLS/authorisation, including negative tests for lower roles.
+- No external admin tool is required to manage SANKALP; no KVS branding or claim of official connection appears.
+- Test on Android and desktop; verify responsive layout, loading/error/empty states and no broken links.
+- Do not mark the dashboard “complete” until the acceptance checklist passes in the deployed environment.
+
+### Reference reviewed
+- Official KVS Samagam public landing page and login show the portal identity and login pattern: https://app.kvs.gov.in/ and https://app.kvs.gov.in/login
+- KVS Samagam user manual (November 2026) illustrates the dashboard's Announcements panel (purple header), Important Letters/Circulars panel (blue header), and role assignment/dashboard management navigation. It is a visual information-architecture reference only; SANKALP must remain independent and must not use KVS identity or claim affiliation.
