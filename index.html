@@ -25,6 +25,19 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 .home-brand{display:flex;align-items:center;gap:12px}.home-crest{width:44px;height:44px;border:1px solid #ffffff66;border-radius:13px;display:grid;place-items:center;font-size:24px}
 .home-brand b{display:block;font-size:15px;letter-spacing:.5px}.home-brand small{color:#e0d1f2;font-size:10px}
 .home-login{border:0;background:#fff;color:#40117d;padding:11px 18px;border-radius:9px;font-weight:900}
+.public-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:9px 14px;background:#4b168d;box-shadow:0 5px 18px #1d073322}
+.public-nav a{color:#fff;text-decoration:none;font-size:11px;font-weight:800;padding:10px 13px;border-radius:7px;white-space:nowrap}
+.public-nav a:hover,.public-nav a:focus{background:#ffffff24}
+.home-section{width:min(1100px,calc(100% - 32px));margin:32px auto}
+.home-section-head{text-align:center;margin-bottom:17px}
+.home-section-head h2{color:#3b176b;margin:5px 0;font-size:23px}
+.home-section-head p{color:#766c83;font-size:12px;line-height:1.7}
+.home-section-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.home-info-card{background:#fff;border:1px solid #e7deef;border-radius:14px;padding:19px}
+.home-info-card b{display:block;color:#3d1b68;margin-bottom:7px}
+.home-info-card p{font-size:11px;line-height:1.65;color:#766c83;margin:0}
+.home-gallery-note{background:#fff;border:1px solid #e7deef;border-radius:13px;padding:17px;text-align:center;color:#766c83;font-size:12px}
+@media(max-width:700px){.public-nav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}.home-section-grid{grid-template-columns:1fr}}
 .home-hero{margin:22px auto 0;width:min(1200px,calc(100% - 32px));min-height:310px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(120deg,#2d0d5e,#6b32a7);color:#fff;display:grid;place-items:center;text-align:center}
 .home-hero img,.home-hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .home-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c073dcc,#32106488)}
@@ -39,13 +52,59 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <body>
 <section id="publicHome" class="public-home">
  <header class="home-head">
-  <div class="home-brand"><div class="home-crest">⚜</div><div><b>BSG OYMS 2.0</b><small>Organisation & Youth Management System</small></div></div>
+  <div class="home-brand"><div class="home-crest">⚜</div><div><b>SANKALP OYMS 2.0</b><small>Organisation & Youth Management System</small></div></div>
   <button class="home-login" id="goLogin">PORTAL LOGIN ↗</button>
  </header>
+ <nav class="public-nav" aria-label="Main navigation">
+  <a href="#publicHome">Home</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#activities">Activities</a><a href="#events">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
+ </nav>
  <div class="home-hero" id="homeHero">
-  <div class="hero-copy"><small>THE BHARAT SCOUTS AND GUIDES</small><h1>Welcome to BSG OYMS 2.0</h1><p>A unified digital workspace for unit records, member services, activities and computer-based examinations.</p></div>
+  <div class="hero-copy"><small>THE BHARAT SCOUTS AND GUIDES</small><h1>Welcome to Sankalp OYMS 2.0</h1><p>A unified digital workspace for unit records, member services, activities and computer-based examinations.</p></div>
   <div class="hero-dots" id="heroDots"></div>
  </div>
+ <section class="home-section" id="aboutBsg">
+  <div class="home-section-head"><h2>About The Bharat Scouts and Guides</h2><p>Learning by doing, service to the community, teamwork and responsible citizenship.</p></div>
+  <div class="home-section-grid">
+   <article class="home-info-card"><b>Our Movement</b><p>A youth movement that encourages character, practical skills, leadership and service.</p></article>
+   <article class="home-info-card"><b>Our Purpose</b><p>Helping young people develop confidence, cooperation, self-reliance and a spirit of service.</p></article>
+   <article class="home-info-card"><b>Sankalp OYMS 2.0</b><p>A coordinated digital workspace for authorised unit records, member services and activities.</p></article>
+  </div>
+ </section>
+ <section class="home-section" id="scoutSections">
+  <div class="home-section-head"><h2>Scouts, Guides and Younger Sections</h2><p>Explore the different sections of the movement.</p></div>
+  <div class="home-section-grid">
+   <article class="home-info-card"><b>Cubs</b><p>Discovery, friendship, games and learning through fun activities.</p></article>
+   <article class="home-info-card"><b>Bulbuls</b><p>Creative exploration, confidence and early life skills.</p></article>
+   <article class="home-info-card"><b>Scouts</b><p>Outdoor skills, teamwork, adventure and community service.</p></article>
+   <article class="home-info-card"><b>Guides</b><p>Leadership, practical skills, confidence and service.</p></article>
+   <article class="home-info-card"><b>Patrol System</b><p>Small-team leadership, shared responsibility and cooperation.</p></article>
+   <article class="home-info-card"><b>Progression</b><p>Learning milestones and personal development through the programme.</p></article>
+  </div>
+ </section>
+ <section class="home-section" id="activities">
+  <div class="home-section-head"><h2>Activities and Service</h2><p>Meetings, camps, skills, community projects and celebrations.</p></div>
+  <div class="home-section-grid">
+   <article class="home-info-card"><b>Unit Activities</b><p>Organise and record unit and patrol activities.</p></article>
+   <article class="home-info-card"><b>Community Service</b><p>Encourage helpful action and responsible participation.</p></article>
+   <article class="home-info-card"><b>Skills and Camps</b><p>Build practical skills through guided learning and outdoor experiences.</p></article>
+  </div>
+ </section>
+ <section class="home-section" id="events">
+  <div class="home-section-head"><h2>Events and Announcements</h2><p>Important programme updates and upcoming activities will be shared here.</p></div>
+  <div class="home-gallery-note">Please check the Notices section and official BSG circulars for confirmed event information.</div>
+ </section>
+ <section class="home-section" id="homeGallery">
+  <div class="home-section-head"><h2>Photo Gallery</h2><p>Featured photographs are displayed in the homepage slideshow. More gallery features can be managed by the Super Admin.</p></div>
+  <div class="home-gallery-note">Use the slideshow above to view published photographs and updates.</div>
+ </section>
+ <section class="home-section" id="homeNotices">
+  <div class="home-section-head"><h2>Notices and Circulars</h2><p>Official announcements and circulars from The Bharat Scouts and Guides.</p></div>
+  <div class="home-section-grid">
+   <article class="home-info-card"><b>BSG Circulars</b><p>View official circulars and instructions.</p><a href="https://www.bsgindia.org/circular.php">Open BSG Circulars ↗</a></article>
+   <article class="home-info-card"><b>BSG India</b><p>Visit the official national organisation website.</p><a href="https://www.bsgindia.org/">Open BSG India ↗</a></article>
+   <article class="home-info-card"><b>CBT Examination</b><p>Open the linked computer-based examination portal.</p><a href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./">Open CBT ↗</a></article>
+  </div>
+ </section>
  <section class="home-services">
   <h2>Portal Services</h2>
   <div class="service-grid">
