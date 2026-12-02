@@ -23,6 +23,57 @@ Role names should be configurable by section. No public self-registration and no
 
 ## Sankalp registration workflow
 
+## Sankalp registration form — exact field order confirmed by user
+
+The form is entered by the Patrol Leader. The Patrol Leader's own record is entered first and is assigned the first URN in that patrol.
+
+### 1. Existing identifiers
+- Existing BSG UID number (separate from URN; allow **Not Known / Pending** until supplied).
+- Existing seven-digit Login ID (allow **Not Known / Pending**; Patrol Leader may enter it if already known, otherwise Troop/Company Leader or Admin assigns it).
+- URN number: first record in each patrol is the Patrol Leader, ending in **S-01**. Subsequent records increment **S-02**, **S-03**, etc. If patrol name is part of the naming convention, format as **PANTHER-S-01**, **PANTHER-S-02**. Keep the short form **S-01** where the unit does not use a patrol-name prefix. Prevent duplicates within the unit and never reuse a retired URN.
+- Member type: prefill from the leader/member role already selected (for example, a Patrol Leader's member type is automatically set to Scout); show the applicable existing type and do not ask the user to re-enter it unnecessarily.
+
+### 2. Personal details
+- First Name — required.
+- Middle Name — optional.
+- Last Name — required.
+- Nickname — optional.
+- Date of Birth — required.
+- Gender — required.
+- Blood Group — user requests required; restrict visibility to authorised roles because it is sensitive personal information.
+
+### 3. Parent / guardian details
+- Father's Full Name — required.
+- Father's Occupation — optional.
+- Mother's Full Name — required.
+- Mother's Occupation — optional.
+
+### 4. Address details
+- Residential Address — user requests this section.
+- Town / Village — required.
+- District — required.
+- State — required.
+- PIN Code — required and format-validated.
+
+### 5. Contact details
+- Primary Contact Number — required.
+- WhatsApp Number — required.
+- Alternative Contact Number — optional.
+- Emergency Contact Number — required.
+- Emergency Contact Person Relationship — required.
+- Email ID — optional unless the administrator establishes a valid need; display the instruction **“Please double-check the email ID. Ask the parent/guardian to verify it once again.”**
+- Do not add a separate contact-verification step.
+
+### 6. Aadhaar privacy safeguard
+The user requested Aadhaar Number as a compulsory field. Because this form may contain children's data, do not make Aadhaar mandatory or collect/store the full Aadhaar number in this portal without a documented legal/official requirement, parent/guardian notice and an approved secure handling process. For the initial implementation, omit the field or make it optional with restricted access only after the organisation approves the purpose. Never display Aadhaar in directory views, reports, exports or ordinary leader screens.
+
+### 7. Form scope
+The user explicitly requested only the fields above for this form. Do not add photo, class, progression, joining date, investiture date, document upload, or contact-verification fields to this particular registration form. Those can remain separate modules if later required.
+
+### 8. Member login issuance
+Every member receives an individual seven-digit Login ID. The Patrol Leader enters it if known; otherwise it remains pending for the Troop/Company Leader or Admin to issue. Every member's BSG UID is also recorded separately. After an authorised leader/admin issues both identifiers, the initial password may be the BSG UID, with a mandatory password change at first login. Store only a secure password hash; never store the UID as plaintext password material.
+
+
 ### A. Leader profile
 Collect the leader's name, contact details, section, unit, patrol/six, role/designation, joining date, and optional photograph. Collect only personal data genuinely needed for administration. Aadhaar should not be collected in this local portal unless a documented official requirement and approved secure process are provided. Blood group should be optional and access-restricted if there is a genuine safety reason.
 
