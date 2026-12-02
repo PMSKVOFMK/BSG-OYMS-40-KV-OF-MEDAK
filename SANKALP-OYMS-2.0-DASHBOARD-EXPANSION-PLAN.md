@@ -532,3 +532,140 @@ All actions must open an in-portal page, modal or secure workflow. Require confi
 ### Reference reviewed
 - Official KVS Samagam public landing page and login show the portal identity and login pattern: https://app.kvs.gov.in/ and https://app.kvs.gov.in/login
 - KVS Samagam user manual (November 2026) illustrates the dashboard's Announcements panel (purple header), Important Letters/Circulars panel (blue header), and role assignment/dashboard management navigation. It is a visual information-architecture reference only; SANKALP must remain independent and must not use KVS identity or claim affiliation.
+
+
+## 15. Master navigation and implementation register — use this as the build checklist
+
+This section reorganises the requirements above into a practical, segregated build plan. It is an index and delivery control, not a claim that the features already exist.
+
+### 15.1 Global portal areas
+
+Keep these as separate top-level areas in the SANKALP interface:
+
+1. **Public Website** — Home, About/Help, Public Circulars, public resources and Sign In. Do not expose private member information or admin controls here.
+2. **My Workspace** — personal profile, ID card, certificates, assigned activities, personal progression and permitted requests. Show only when the relevant member role is enabled.
+3. **Operations** — membership, groups/units, troops/companies/packs/flocks, patrols/sixes, attendance, monthly census and transfers.
+4. **Programme & Awards** — youth programme, progression, badges, evidence, adult training and Rashtrapati practice/review workflow.
+5. **Learning & Assessment** — CBT connection and LMS. Keep the CBT database separate until a documented, tested integration is approved.
+6. **Communication & Documents** — announcements, internal notices, public circulars, document centre, guardian communication and read receipts.
+7. **Reports & Governance** — reports, exports, approvals, audit, safeguarding (restricted), backup and system health.
+8. **Portal Administration** — user/role management, organisation configuration, homepage/slides, global settings and module availability. This area is Super Admin-only unless an individual permission is explicitly delegated.
+
+### 15.2 Role-to-dashboard separation
+
+Each role must land on its own dashboard after login. Do not show one universal dashboard with links that users cannot access.
+
+- **Super Admin:** full portal overview and configuration, all permitted organisation scopes, user/role control, approvals, audit, content management, system health and backup status.
+- **Admin / Group Admin:** group-scoped operations, unit oversight, leader appointments, verification, census, progression, events, reports and group communications.
+- **District Administrator (optional):** district-scoped oversight only; this role is hidden if the district level is not enabled.
+- **Unit Leader:** own unit, sections, troops/companies/packs/flocks, patrols/sixes, member records, attendance, census, activities, progression and unit reports.
+- **Patrol Leader / Sixer:** assigned patrol/six only; draft member details, attendance, continuation and activity submissions. No access to unrelated units or sensitive administrative fields.
+- **Member:** own profile, ID card, certificates, progression, assigned learning/exams and own requests only.
+- **LMS Manager / Instructor:** only assigned LMS courses, cohorts and assessment responsibilities; these are permissions that may be added to an existing account, not a reason to create unnecessary duplicate accounts.
+
+A user may hold more than one authorised responsibility only through an explicit, audited role assignment. The system must calculate effective access from the permission model and organisation scope, not from a text label.
+
+### 15.3 Build priority and release gates
+
+**Phase 0 — inspect and protect**
+- Inventory the current repository, routes, components, Supabase tables, Edge Functions, authentication flow and existing RLS policies.
+- Back up the OYMS and CBT databases separately and record restore instructions.
+- Identify existing working features, placeholders, duplicate screens and broken links.
+- Do not make schema changes until the current data model and dependencies are understood.
+
+**Phase 1 — sign-in and secure role foundation**
+- Resolve and test login, logout, session expiry, password reset and account suspension.
+- Implement role-based landing pages and server-enforced organisation scope.
+- Verify that a lower role cannot read or change higher-scope data by changing URLs or API requests.
+- Complete Super Admin account recovery and privileged-account protections before broad rollout.
+
+**Phase 2 — Super Admin dashboard and portal controls**
+- Build the Section 14 dashboard as the first landing page for Super Admin.
+- Connect every count and queue to real data, or show “Not configured” / “No data yet”.
+- Complete user/role management, organisation configuration, announcements, circulars and homepage/slideshow manager.
+- Keep all management functions inside SANKALP.
+
+**Phase 3 — core unit operations**
+- Membership and member directory.
+- Groups/units and troop/company/pack/flock/patrol/six structure.
+- Leader appointments, transfers and BSG UID workflow.
+- Monthly census, attendance, approvals and correction history.
+
+**Phase 4 — programme and administration**
+- Progression and badge evidence.
+- Youth programme, activities, events and camps.
+- Adult volunteer/training records.
+- Document centre, notices, calendar and reports/exports.
+
+**Phase 5 — specialist workflows**
+- Rashtrapati practice application and local review, using versioned official-source references.
+- Restricted safeguarding workflow only after the authorised responsible-adult process is confirmed.
+- CBT connection using a separate, least-privilege integration; no casual database merge.
+- LMS after the core role, course and certificate rules are approved.
+
+**Release gate for every phase**
+- Feature works end-to-end on the deployed site.
+- Database reads/writes are real and permission-checked.
+- Positive and negative role tests pass.
+- Loading, empty, validation, offline and error states are handled.
+- Android mobile and desktop layouts are checked.
+- No unrelated working feature or historical record is broken.
+- A backup/rollback path exists for any database or deployment change.
+
+### 15.4 Standard module specification card
+
+Before implementation, each module must have a short specification recorded with these fields:
+
+- **Module name and purpose**
+- **User roles allowed to view**
+- **Roles allowed to create, edit, approve, publish, export and archive**
+- **Organisation scope** (global, district, group, unit, troop or patrol)
+- **Main screens and navigation location**
+- **Data fields and validation rules**
+- **Workflow statuses and who can move each status**
+- **Notifications and recipients**
+- **Audit events**
+- **Reports/exports and excluded sensitive fields**
+- **Dependencies on other modules**
+- **Acceptance tests**
+- **Implementation status:** Not started / UI shell only / Backend connected / Role-tested / Deployed and verified
+
+Never label a module “complete” merely because a menu item, mock screen or preview exists.
+
+### 15.5 Shared usability requirements
+
+- Provide a consistent header, sidebar, breadcrumb, page title and clear active navigation state.
+- Add global search only for records the signed-in user is authorised to discover.
+- Use filters, sorting, pagination and saved filter defaults for large lists.
+- Provide a clear record detail page with history and permitted actions; avoid overcrowded forms.
+- Use confirmation and a preview for bulk changes, imports, exports, archive and publish actions.
+- Provide draft/save, validation summary and review-before-submit for multi-step forms.
+- Use consistent status labels and explain what the next responsible role must do.
+- Support readable layouts, large touch targets and responsive tables/cards on Android.
+- Keep public, member, leader and administrator interfaces visually distinct while retaining one coherent SANKALP design system.
+- Do not show disabled or unfinished modules as if they are operational. Mark future modules “Coming later” or hide them until enabled.
+
+### 15.6 Data and integration boundaries
+
+- OYMS is the primary operational data store for SANKALP membership and unit operations.
+- CBT remains a separate application/database unless a later integration is explicitly designed, backed up, approved and tested.
+- LMS may be built inside SANKALP in a later phase; its user/course records must still use the shared identity and permission model.
+- Use a stable internal person identifier for cross-module linking. Do not use email, phone, BSG UID or a display name as the sole database join key.
+- Keep source-of-truth ownership clear for every synchronised field. Record sync direction, schedule/trigger, conflict handling, retry and audit behaviour before enabling sync.
+- Do not expose database credentials, service-role keys or private storage paths in browser code.
+
+## 16. Change control and decisions to confirm before implementation
+
+The following defaults are recommended so development can proceed consistently. If an official or institutional instruction conflicts, record the decision and update this document before building the affected workflow.
+
+1. **Portal identity:** SANKALP OYMS 2.0 remains an independent portal. Do not use KVS/BSG/WOSM branding in a way that suggests official ownership or endorsement.
+2. **Public visibility:** public pages show general portal information and approved public circulars only. School/unit and personal details remain behind login unless specifically approved for public display.
+3. **Role structure:** retain Super Admin, Admin/Group Admin, optional District Administrator, Unit Leader, Patrol Leader/Sixer and Member. Keep unit title wording configurable without changing permissions.
+4. **Account policy:** individual member accounts are enabled only if the owner chooses to roll them out; otherwise the member workspace remains unavailable. Never create duplicate accounts simply to represent a second responsibility.
+5. **Sensitive records:** Aadhaar-related requests follow Section 9; no full Aadhaar number or image in routine profiles, dashboard cards or standard exports. Safeguarding cases remain restricted.
+6. **Official awards:** the Rashtrapati area is a practice and local-review workflow only. Current BSG rules and official submission remain authoritative.
+7. **CBT/LMS:** CBT remains separately hosted initially. LMS is a later phase; certificate eligibility is enforced only according to the configured course rule.
+8. **Destructive actions:** archive/restore by default; permanent deletion is exceptional, permission-gated and audited.
+9. **External websites:** external links may be used for official source documents and reference material. User, role, content, approval, report and system management must remain inside SANKALP.
+10. **Status transparency:** maintain a live implementation register in the repository so the owner can distinguish planned, built, connected, tested and deployed features.
+
