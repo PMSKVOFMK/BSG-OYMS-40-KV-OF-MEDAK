@@ -129,3 +129,76 @@ This plan expands the existing dashboard using ideas verified from World Scoutin
 
 ## 7. Implementation status
 This document is a requirements/research plan. It does not mean these modules have been implemented or connected to the database. Existing repository pages include a number of module shells and previews; they must be wired to secure backend actions and tested individually.
+
+
+## 8. LMS and digital learning design — WOSM-inspired, locally managed
+
+The portal should include its own LMS area rather than merely linking away to external platforms. Use publicly described WOSM learning concepts as design inspiration, while writing original local course content and respecting third-party copyright.
+
+### Learning sources reviewed
+- **WOSM Learning Zone:** a centralised online learning platform and resource library connected with WOSM's member-support ecosystem. WOSM describes e-learning courses and resources for member organisations. https://scoutship.scout.org/learning-zone/ and https://www.scout.org/what-we-do/member-organizations/wosm-services
+- **Scoutship:** WOSM's digital resource for adult volunteers, with learning paths and downloadable resources. It is useful as a model for adult-leader learning paths and searchable resources, not a replacement for our own course delivery system. https://scoutship.scout.org/ and https://scoutship.scout.org/frequently-asked-questions/
+- **ScoutPass:** WOSM describes this as a platform for earning, collecting and sharing digital badges and recognising progress along a learning journey. Adapt the idea of a personal badge/achievement wallet; do not imply SANKALP credentials are official ScoutPass badges. https://www.scout.org/scoutpass
+- **BSG Digital Resources:** BSG provides a digital resource/document portal and lists its official portals. Use it as a source of approved reference links and documents; do not copy restricted material. https://documents.bsgindia.org/
+
+### Proposed SANKALP LMS modules
+1. Learning Home: continue learning, assigned courses, deadlines, announcements and progress.
+2. Course Catalogue: age/section-appropriate youth courses and separate adult-volunteer courses.
+3. Learning Paths: Cubs/Bulbuls, Scouts/Guides, Rovers/Rangers and Adult Leaders, with role-specific sequencing.
+4. Course Units: video, original text, PDF/resource links, activities, reflection prompts and knowledge checks.
+5. Assignments & Assessments: submission, assessor feedback, attempts and completion criteria.
+6. Live/Offline Learning Records: instructor-led training attendance and manually recorded approved learning.
+7. Progress Tracker: not started, in progress, submitted for review, completed, needs revision.
+8. Certificates: downloadable local completion certificates only after the configured completion requirements are met.
+9. Digital Achievement Wallet: local badges/achievements with evidence and approval history, clearly labelled as SANKALP-issued.
+10. Adult Leader Learning: Scoutship-inspired learning paths, leader induction, role development, training attendance and refresher reminders.
+11. Resource Library: searchable manuals, circulars, approved links and downloadable learning materials.
+12. Course Administration: authorised LMS managers create courses, lessons, cohorts, assignments, due dates, quizzes and completion rules.
+13. Learner Support: course FAQs, accessibility notes, report-content issue and help request.
+14. Analytics: enrolment, course progress, completion, overdue learning and assessment outcomes, aggregated by authorised scope.
+
+### LMS roles
+- Super Admin: global LMS settings, LMS manager appointment and audit.
+- LMS Manager / Admin: create/publish courses, enrol cohorts, review progress and issue local certificates.
+- Instructor / Assessor: manage assigned courses, mark work and provide feedback.
+- Unit Leader: assign approved courses and monitor their unit's progress.
+- Patrol Leader / Sixer: view only assigned learning tasks and submission status where authorised.
+- Member: access own courses, learning progress, submissions, achievements and certificates.
+
+### LMS completion safeguards
+- Course completion rules must be explicit and visible before enrolment.
+- Do not award official BSG/WOSM qualifications or claim external accreditation unless a recognised authority has formally approved the course and assessment.
+- Keep youth and adult learning pathways distinct.
+- Safeguarding learning should be available as an approved course, while sensitive safeguarding case records remain in the separate restricted workflow.
+- Store evidence privately; use least-privilege access and audit all assessment and certificate actions.
+- External WOSM/Scoutship links may be provided as references. Do not scrape, reproduce, or automatically import restricted course content or assume single sign-on/API integration.
+
+## 9. One-time Aadhaar correction request and manual OYMS update workflow
+
+This is a controlled correction-and-follow-up workflow, not an automatic update to the official BSG OYMS system.
+
+### Member-facing steps
+1. Member/authorised leader submits one Aadhaar-related correction request through the portal, with only the minimum necessary correction metadata.
+2. After submission, the request is locked against repeated submissions. If a genuine mistake must be corrected, the member asks an authorised administrator to reopen it; every reopen is audited.
+3. The request appears in the designated Super Admin / authorised OYMS operator's queue.
+4. The operator manually checks the supporting information through the institution-approved process and performs the corresponding update in the official OYMS system outside SANKALP.
+5. While awaiting the manual official-system update, the member sees **In Progress**.
+6. After the operator confirms the official OYMS update has been completed, the operator marks the request **Done** and records completion date and a non-sensitive reference/note.
+7. The member sees **Done** and the completion date. The member must not be able to mark their own request complete.
+
+### Status values
+- Draft (not submitted)
+- Submitted (locked; awaiting operator review)
+- In Progress (being checked / official OYMS update pending)
+- Needs Information (returned to member/leader with a reason; reopening/resubmission controlled and audited)
+- Done (operator confirms the official OYMS update is complete)
+- Rejected / Unable to Process (reason recorded; operator/admin decision)
+
+### Data protection requirements
+- Do not store or display the full Aadhaar number in ordinary member profiles, lists, reports, logs or notifications.
+- Prefer not to store Aadhaar images or full-number copies in SANKALP. If an authorised official process genuinely requires evidence, use an approved secure channel and restrict access to specifically authorised personnel.
+- Show only masked references where absolutely necessary. Do not include Aadhaar values in email, push notifications, audit-log descriptions or exported reports.
+- Record who submitted, who handled, timestamps, status changes and the completion confirmation without duplicating sensitive identity data.
+- The portal tracks the manual workflow only; it does not claim to connect to, verify against, or update the official OYMS database automatically.
+- Collect/process Aadhaar information only where the institution has confirmed a lawful, necessary and approved basis, with appropriate notice and guardian involvement for minors.
+
