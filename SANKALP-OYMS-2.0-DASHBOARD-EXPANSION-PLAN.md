@@ -228,3 +228,65 @@ The Reports & Analytics area must include date-aware filters and downloadable re
 - Record who exported, when, which report, date range and filters; avoid logging sensitive row contents.
 - Show a preview and row count before download; large exports should be generated securely and made available through short-lived authorised downloads.
 - Do not describe an export as complete until the file has actually been generated successfully.
+
+
+## 11. Expanded reporting and export catalogue
+
+Exports must be available contextually from the relevant module as well as from a central Reports & Analytics centre. A report builder should let authorised users choose a report, permitted columns, filters, grouping and sort order, preview the result, and download Excel or PDF.
+
+### Additional reports to add
+- **Membership changes:** new registrations, reactivations, transfers in/out, left/withdrawn, archived, pending and rejected registrations; compare two date periods.
+- **Membership snapshots and census:** month-end and Scout-year snapshots, section-wise/age-band totals where appropriate, unit/patrol strength, historical growth/decline and census submission status.
+- **Data quality:** possible duplicate members, missing mandatory fields, invalid formats, unassigned members, duplicate Login IDs/URNs/BSG UIDs, incomplete profiles and records awaiting verification. Show record references, not sensitive values.
+- **Leader and appointment register:** current appointments, appointment history, vacancies, expiry/renewal reminders and training status.
+- **Patrol/Six register:** patrol-wise strength, leader, member list, attendance, activity participation and movement history.
+- **Attendance analytics:** session-wise and member-wise attendance, absent/late/excused summaries, attendance percentage over a selected period and unmarked sessions.
+- **Events and camps:** registrations, consent checklist completion, participant list, attendance, cancellations, post-event completion and feedback summary. Keep health/emergency details out of standard exports.
+- **Progression and awards:** requirement status, evidence awaiting review, badges earned/pending, assessor decisions and award recommendation readiness. Do not export confidential evidence links by default.
+- **Adult training:** course nominations, attendance, completion, assessment status, refresher due dates and leader training matrix.
+- **Communications:** notices published, audience, delivery/read status and consent-request response totals; do not export private contact data unless separately authorised.
+- **Documents and forms:** document issue/expiry, acknowledgement status, form submission and approval queue.
+- **CBT:** exam roster, admit-card issue, attendance, attempt status, retest list, marks and pass/fail summary only after configured result publication.
+- **LMS:** course enrolment, progress by lesson, assignment submission, review status, completion, overdue learners, badges and certificates issued.
+- **Aadhaar correction queue:** request count by status, age of pending requests, handler, completion date and non-sensitive reference only.
+- **Audit and security:** sign-in/activity summaries, permission changes, approvals, failed actions, exports and sensitive-record access. Restrict to authorised administrators; never export passwords, tokens, secrets or raw authentication data.
+- **Operational dashboard:** pending tasks by role/unit, overdue approvals, census completion, upcoming events, training renewals and unresolved support tickets.
+- **Custom report builder:** saved report definitions, permitted field selection, filters, grouping, sorting, totals and reusable templates. Saved reports must re-check current permissions whenever opened or exported.
+
+### Export usability
+- Excel workbook: separate, clearly named sheets for summary and detail where useful; frozen header row, filters, readable date formats, totals and a data dictionary/legend sheet for status codes.
+- PDF: report cover/header, organisation/unit scope, date range, filter summary, generated timestamp, page numbering, repeat table headers, totals and signature/approval area only where the workflow requires it.
+- CSV: optional machine-readable export for authorised data workflows.
+- Print view: printer-friendly layout without requiring a file download.
+- Export current filtered view, selected rows, or all rows within the user's permitted scope; clearly label which option was chosen.
+- Column chooser: default to minimum necessary fields; sensitive columns are hidden unless the user has a separate permission and a justified workflow.
+- Large exports: background generation, progress indicator, expiry time and secure download link.
+- Scheduled reports: optional recurring monthly/quarterly reports for approved recipients, with a preview and permission re-check at delivery time.
+- Report comparison: compare current month/Scout year with previous month/year and show count changes.
+- Export history: status, file format, report, date range, requester, completion/expiry and download event.
+- Failed exports must show a useful error and must not produce partial files labelled as complete.
+
+### Aadhaar field and export rule — restricted exception only
+The ordinary Member Directory, Excel/PDF reports, combined exports and scheduled reports must continue to mask or omit Aadhaar. Do not include a full Aadhaar number in any general-purpose workbook, PDF, CSV, email, dashboard, print view, audit description or notification.
+
+If, after written institutional/legal review, the organisation confirms a specific lawful purpose and an approved process that permits an Aadhaar number to be handled and disclosed for that purpose, provide a separate **Restricted Aadhaar Export** workflow only for the minimum records and fields necessary. This is not a general bulk-export permission and must remain disabled until that review is documented.
+
+Required controls for any approved restricted workflow:
+- Verify the purpose, authority, applicable UIDAI requirements and required consent/guardian consent before enabling it; do not assume that a school/unit role alone authorises collection or disclosure.
+- Require a separately granted, least-privilege permission; Super Admin status by itself must not bypass the documented approval.
+- Prefer masked Aadhaar by default. If full-number output is specifically permitted and genuinely necessary, require a second authorised approval and explicit confirmation of the recipient and purpose.
+- Encrypt the export in transit and at rest; use a short-lived, access-controlled download; do not email the file or place it in a public/shared bucket.
+- Limit the export to selected records and necessary columns; no unrestricted “export all Aadhaar” button.
+- Log requester, approver, stated purpose, selected record count, time, file expiry and download event, but never log the Aadhaar values themselves.
+- Apply retention/deletion rules to generated files and temporary copies; provide an auditable deletion/expiry outcome.
+- Never export or store core biometric information. Never publish or display Aadhaar numbers publicly.
+- If no approved basis or secure implementation exists, block full-number export and offer masked values or a non-sensitive request/reference report instead.
+
+UIDAI's published Aadhaar Act and Sharing of Information Regulations describe purpose limits, consent in applicable collection/authentication contexts, restrictions on further disclosure, and security/confidentiality requirements. The portal's implementation must be reviewed against the current law and the organisation's exact role and purpose before enabling any full-number export: https://uidai.gov.in/en/aadhaar-act and https://uidai.gov.in/images/The_Aadhaar_Sharing_of_information_regulation_2016.pdf
+
+### Research references for reporting patterns
+- WOSM NSO Data Portal census guidance describes membership census trends, historical submissions and export for record keeping, with access limited to authorised appointees: https://support.scout.org/en-US/kb/article/279/organisation-membership-census-on-the-data-portal
+- BSG Digital Resources includes annual census returns, group registration, camp registration and training/assessment forms: https://documents.bsgindia.org/
+- BSG's OYMS circular describes the role hierarchy and UID importance: https://www.bsgindia.org/images/circulars/Circular%20No.%20124%20-%20Modules%20for%20OYMS.pdf
+- UIDAI Aadhaar Act and sharing regulations: https://uidai.gov.in/en/aadhaar-act and https://uidai.gov.in/images/The_Aadhaar_Sharing_of_information_regulation_2016.pdf
+- BSG award-application workflow example includes leader review/approval and Excel download at approval levels: https://ksbsg.kerala.gov.in/wp-content/uploads/2026/04/Rash-Test-2025-Circular.pdf
