@@ -126,12 +126,9 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 </section>
 <section id="loginScreen" class="login-screen" hidden>
  <div class="login-card">
-  <div style="font-size:27px;color:#35106f">⚜</div><h1>Portal Login</h1><p>Choose your portal version, then sign in with the account issued by the administrator.</p>
-  <label for="loginVersion">Portal version</label>
-  <select id="loginVersion"><option value="2.0">Sankalp 2.0 — Classic Portal</option><option value="4.0">OYMS 4.0 — Advanced Portal</option></select>
+  <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <label for="loginRole">Login type</label>
   <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="unit_leader">Troop / Company / Pack / Flock Leader</option><option value="patrol_leader">Patrol Leader / Sixer</option><option value="member">Member Login — View My Profile</option></select>
-  <div class="help" id="loginVersionHelp">Sankalp 2.0 access · Shared OYMS account and database</div>
   <label for="loginEmail">Login ID / Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your registered login email">
   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
   <div class="login-actions"><button id="signInBtn">Sign In</button><button class="back" id="backHome">Back</button></div>
@@ -279,13 +276,11 @@ function showPortal(profile){currentProfile=profile;publicHome.hidden=true;login
  document.querySelectorAll('.sidebar .nav button,.sidebar .nav .navlabel').forEach(n=>n.hidden=memberMode);
  if(memberMode){showPage('memberDashboard');loadMemberDashboard();}else{showPage('dashboard');loadMemberRecords();}
 }
-document.getElementById('loginVersion').addEventListener('change',e=>{document.getElementById('loginVersionHelp').textContent=(e.target.value==='4.0'?'OYMS 4.0 Advanced Portal':'Sankalp 2.0 Classic Portal')+' · Shared OYMS account and database';});
 document.getElementById('goLogin').addEventListener('click',showLogin);
 document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
- const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value,role=document.getElementById('loginRole').value,version=document.getElementById('loginVersion').value,err=document.getElementById('loginError'),btn=document.getElementById('signInBtn');
- document.getElementById('loginVersionHelp').textContent=(version==='4.0'?'OYMS 4.0 Advanced Portal':'Sankalp 2.0 Classic Portal')+' · Shared OYMS account and database';
+ const email=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value,role=document.getElementById('loginRole').value,err=document.getElementById('loginError'),btn=document.getElementById('signInBtn');
  err.textContent='';if(!email||!password){err.textContent='Enter your login ID and password.';return;}btn.disabled=true;btn.textContent='Signing in…';
  try{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
  const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',data.user.id).single();
