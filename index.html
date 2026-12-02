@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#35106f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>BSG OYMS 2.0 | Organisation & Youth Management System</title>
+<meta name="theme-color" content="#35106f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>SANKALP OYMS 2.0 | Organisation & Youth Management System</title>
 <style>
 :root{--purple:#40117d;--purple2:#6427a8;--violet:#7d45c4;--ink:#211832;--muted:#756c83;--bg:#f5f2fa;--line:#e8e1f0;--white:#fff;--green:#16845b;--gold:#bd8b27}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
@@ -137,7 +137,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  </div>
 </section>
 <div class="shell" id="portalShell" hidden>
-<aside class="sidebar"><div class="brand"><div class="crest">⚜</div><div><strong>BSG OYMS</strong><small>OYMS 2.0 Management Portal</small></div></div>
+<aside class="sidebar"><div class="brand"><div class="crest">⚜</div><div><strong>SANKALP OYMS 2.0</strong><small>OYMS 2.0 Management Portal</small></div></div>
 <nav class="nav">
 <div class="navlabel" data-standard-nav>WORKSPACE</div>
 <div class="navlabel" data-superadmin-only hidden>SYSTEM CONTROL</div>
@@ -188,7 +188,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="module"><div class="mi">▣</div><h3>CBT Connection</h3><p>CBT remains a separate service until secure authentication and results integration are tested.</p><a class="btn" href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">Open CBT ↗</a></div></div></section>
 <section class="page" id="orgStructure"><div class="pagehead"><h1>Organisation Structure</h1><p>Central configuration for District, Group, Unit and Patrol levels.</p></div><div class="callout">This is the approved hierarchy layout. District and Group records and their database permissions still need a reviewed migration before data entry is enabled.</div><div class="rolegrid"><div class="role"><b>01 · District Admin</b><span>District-level oversight and authorised Group administration.</span></div><div class="role"><b>02 · Group Admin / Group Leader</b><span>Manages assigned units and leaders within the Group.</span></div><div class="role"><b>03 · Unit Leader</b><span>Manages the assigned Troop / Company / Pack / Flock and member records.</span></div><div class="role"><b>04 · Patrol Leader / Sixer</b><span>Maintains assigned Patrol / Six member entries and updates.</span></div></div><div class="panel" style="margin-top:14px"><b>Member records</b><p class="muted">Members remain records managed by authorised leaders. No individual member login is offered in the normal portal flow.</p></div></section>
 <section class="page" id="activityLog"><div class="pagehead"><h1>Activity & Security Log</h1><p>System-wide audit history for the Super Admin only.</p></div><div class="callout">No audit-events table is currently present in the inspected database schema. This page will show real entries only after the audit table, database triggers / trusted logging and read permissions are implemented and tested.</div><div class="panel empty">No activity is displayed because the audit-log backend is not connected. No sample or invented activity is shown.</div></section>
-<section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">BSG OYMS 2.0 · ORGANISATION & YOUTH MANAGEMENT</div><h1>Organisation & Youth Management System</h1><p>Unit operations, Sankalp member registration, verification, monthly membership, activities, progression, examinations and reports — brought into one management workspace.</p></div><div class="stamp">⚜</div></div>
+<section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">SANKALP OYMS 2.0 · ORGANISATION & YOUTH MANAGEMENT</div><h1>Organisation & Youth Management System</h1><p>Unit operations, Sankalp member registration, verification, monthly membership, activities, progression, examinations and reports — brought into one management workspace.</p></div><div class="stamp">⚜</div></div>
 <div class="stats"><div class="stat"><div><small>Member records</small><b>—</b></div><div class="bubble">♙</div></div><div class="stat"><div><small>Leader records</small><b>—</b></div><div class="bubble">♟</div></div><div class="stat"><div><small>Pending verification</small><b>—</b></div><div class="bubble">✓</div></div><div class="stat"><div><small>Current month status</small><b>—</b></div><div class="bubble">◷</div></div></div>
 <div class="sectionhead"><div><h2>Management modules</h2><p>Choose a section to open its workspace.</p></div></div><div class="tiles">
 <div class="module"><div class="mi">✎</div><h3>Sankalp Member Registration</h3><p>Member profile, guardian details, unit placement, progression and document checklist.</p><button data-open="sankalp">Open registration →</button></div>
@@ -350,7 +350,7 @@ function renderHero(){
  const d=document.createElement('button');d.type='button';d.className=i===heroIndex?'active':'';d.setAttribute('aria-label','Show slide '+(i+1));d.onclick=()=>{heroIndex=i;renderHero();};dots.append(d);
  });
  copy.hidden=false;copy.querySelector('small').textContent='THE BHARAT SCOUTS AND GUIDES';
- copy.querySelector('h1').textContent=publicSlides[heroIndex]?.title||'Welcome to BSG OYMS 2.0';
+ copy.querySelector('h1').textContent=publicSlides[heroIndex]?.title||'Welcome to SANKALP OYMS 2.0';
  copy.querySelector('p').textContent=publicSlides[heroIndex]?.caption||'A unified digital workspace for unit records, member services, activities and examinations.';
  const current=publicSlides[heroIndex];if(current?.destination_url){copy.style.cursor='pointer';copy.onclick=()=>window.open(current.destination_url,'_blank','noopener');}else{copy.style.cursor='';copy.onclick=null;}
  if(heroTimer)clearInterval(heroTimer);if(publicSlides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%publicSlides.length;renderHero();},6500);
