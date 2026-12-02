@@ -356,3 +356,59 @@ Use the KVS Samagam portal only as a visual/interaction reference, not as a sour
 
 ### Source distinction
 BSG circular pages and documents are the source for BSG-issued information. KVS Samagam pages/manuals are the source for the Samagam interface references. SANKALP feature suggestions are design adaptations, not official BSG/KVS requirements. Each imported circular must retain its original source link and issue date.
+
+
+## 13. Rashtrapati / President Award application readiness and mock application
+
+Add a dedicated **Rashtrapati Application Preparation** module for Scouts, Guides, Rovers and Rangers. It is a preparation, completeness-check and leader-recommendation workflow inside SANKALP; it is not the official BSG award portal and must never submit an application to BSG on the candidate's behalf.
+
+### Official-source findings to respect
+- BSG's awards information states that a candidate must have served as a Rajya Puraskar Scout/Guide/Rover/Ranger for at least twelve months before the President/Rashtrapati certificate route. The exact section-specific and current-year rules must be checked against the latest BSG circular and official portal before an application is marked ready: https://www.bsgindia.org/awards_%26_recognition.php
+- The BSG Rashtrapati portal describes signing in with BSG UID and OTP, completing profile and section details, uploading supporting records/certificates, and tracking approvals through the workflow: https://rashtrapatipuraskar.bsgindia.org/rashtrapati-award/apply/
+- The BSG portal's eligibility page refers to valid BSG UID, prerequisite progression, required tenure/activities/service records and approval stages: https://rashtrapatipuraskar.bsgindia.org/rashtrapati-award/eligibility/
+- BSG Digital Resources lists an “Application Form – UPA Rashtrapati Award”; use the official resource as a reference and link to the current official application/form rather than copying or presenting an outdated state-specific form as the national form: https://documents.bsgindia.org/
+- The live BSG award portal may open/close application and approval windows by year. SANKALP must show the official portal's current status/date only after checking the source; never invent a deadline or imply that SANKALP can accept an official submission: https://rashtrapatipuraskar.bsgindia.org/
+
+### Candidate and leader workflow
+1. **Progression record:** the Unit/Troop/Company Leader checks the member's section, verified BSG UID, Rajya Puraskar award record/date, and progression history already recorded in SANKALP.
+2. **Eligibility pre-check:** SANKALP checks only the configurable, source-backed prerequisites (including the applicable Rajya Puraskar tenure requirement) and flags missing or unverified records. A green “checklist complete” means only that the local records appear complete; it is not an official eligibility decision.
+3. **Leader recommendation:** the authorised leader reviews the candidate's progression and evidence and either returns it for correction or recommends it to the next configured administrative level. Keep a record of reviewer, date, decision and remarks.
+4. **Candidate mock application:** after recommendation, the candidate completes a guided practice form for the correct section (Scout, Guide, Rover or Ranger). Use clear steps, save draft, review screen and correction/resubmission.
+5. **Automated form checks:** flag missing required fields, invalid date formats, inconsistent dates (for example, progression dates out of order), missing document references, unsupported file types, duplicate entries and mismatches against the member's SANKALP profile. Do not fabricate missing information or automatically change a member's verified record.
+6. **Correction loop:** show each issue in plain language with the relevant field; candidate edits and resubmits. Keep version history and the leader's review status.
+7. **Final practice review:** generate a downloadable PDF practice application and a separate checklist of documents/records to verify before using the official portal.
+8. **Official application hand-off:** show a clear link to the official BSG Rashtrapati portal and remind the candidate/leader to follow the current BSG instructions and submit there using the official account. SANKALP must not collect the official portal password or OTP.
+
+### Mock-form design and validation
+- Provide distinct section templates for Scout, Guide, Rover and Ranger. Field lists must be mapped from the latest official national form/guidelines for that section; do not assume one state association's sample form is the national form.
+- Prefill only verified, permitted profile details (for example name, section, unit, BSG UID and recorded progression dates). Let the candidate review every prefilled value.
+- Ask for other details and supporting records only where the current official form requires them. Keep youth personal data minimal; do not collect full Aadhaar numbers or Aadhaar images in this mock form. If an official process appears to require sensitive identity evidence, direct the family/leader to the official instructions and institution-approved secure process rather than storing it in SANKALP.
+- Use field-level validation and plain-language guidance; distinguish **Required**, **Needs correction**, **Needs leader verification**, and **Ready for practice PDF**.
+- Validate date ordering and completeness, but do not claim that a document is genuine or that the candidate has passed an official test.
+- Include upload preview and file checks for permitted certificates/evidence; store files privately with role-based access and short-lived links.
+- Include a declaration that the information is for practice and must be checked against original records before official submission.
+
+### Downloadable practice output
+- Generate a clean PDF headed **“SANKALP — Rashtrapati / President Award Application Practice Form”**.
+- Print a prominent watermark/header/footer on every page: **“PRACTICE / REFERENCE ONLY — NOT AN OFFICIAL BSG FORM — NOT SUBMITTED TO BSG.”**
+- Include the candidate's reviewed entries, section, unit, progression summary, supporting-document checklist, candidate review date and leader recommendation status where applicable.
+- Leave official-only fields, signatures, seals, official verification and approval boxes blank or label them **“For official authority use only — do not fill in this practice copy.”**
+- Include the official source URL and a generated date; do not copy BSG logos/seals or imitate an official certificate/form layout unless use is expressly authorised.
+- Allow the candidate to revise the mock form and regenerate the PDF. Preserve prior versions in a private audit history, subject to retention rules.
+
+### Roles, permissions and status
+- Candidate/member: create/edit own draft, view validation feedback, submit for leader review, download own practice PDF.
+- Unit/Troop/Company Leader: review progression, request corrections, recommend or decline, and forward through the configured local chain.
+- District/Group/Admin roles: review only candidates within their authorised scope and record the next-stage decision.
+- Super Admin: configure current form versions, role permissions, source links and workflow stages; cannot bypass official BSG requirements.
+- Suggested statuses: Draft → Submitted to Leader → Needs Correction → Leader Recommended → Admin Review → Returned for Correction → Locally Ready for Official Portal → Official Submission Not Verified / Candidate Confirms Submitted.
+- Never label an application “Officially Submitted”, “Approved by BSG” or “Awarded” based only on a SANKALP action. Such status requires independently verified official evidence and an authorised update.
+
+### Administration and maintenance
+- Version every mock template with section, source document/URL, effective year, reviewer and last-verified date.
+- When BSG publishes a new form/circular or changes eligibility, mark the old template superseded and prevent new drafts from using it; retain already generated practice copies with their version label.
+- Add reports for candidates by section, Rajya date/tenure check, pending leader review, returned corrections, local readiness and official-submission confirmation. Exclude sensitive document contents from standard exports.
+- Test all four section paths and all correction loops on Android and desktop before release.
+
+### Source distinction and caution
+The official BSG portal and BSG award pages are authoritative for current application instructions. The SANKALP mock is only a learning aid to help candidates prepare accurate information. Eligibility and required fields can change by section and application year; the latest official BSG circular and portal must always take precedence.
