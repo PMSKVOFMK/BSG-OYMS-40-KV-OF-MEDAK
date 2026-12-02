@@ -271,10 +271,11 @@ let currentProfile=null,slides=[],publicSlides=[],heroIndex=0,heroTimer=null;
 function showHome(){publicHome.hidden=false;loginScreen.hidden=true;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
 function showPortal(profile){currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;document.getElementById('signedInRole').textContent=roleNames[profile.role]||profile.role;
- const galleryNav=document.querySelector('[data-page="gallery"]');if(galleryNav)galleryNav.hidden=profile.role!=='super_admin';
- const memberMode=profile.role==='member';
- document.querySelectorAll('.sidebar .nav button,.sidebar .nav .navlabel').forEach(n=>n.hidden=memberMode);
- if(memberMode){showPage('memberDashboard');loadMemberDashboard();}else{showPage('dashboard');loadMemberRecords();}
+ const isSuper=profile.role==='super_admin';
+ document.querySelectorAll('.sidebar [data-superadmin-only]').forEach(n=>n.hidden=!isSuper);
+ document.querySelectorAll('.sidebar [data-standard-nav]').forEach(n=>n.hidden=isSuper);
+ document.querySelectorAll('.sidebar [data-page]').forEach(n=>{if(isSuper&&!n.hasAttribute('data-superadmin-only'))n.hidden=true;else if(!isSuper&&n.hasAttribute('data-superadmin-only'))n.hidden=true;});
+ if(isSuper){showPage('systemDashboard');loadSlides();}else{showPage('dashboard');loadMemberRecords();}
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);document.getElementById('navSignIn').addEventListener('click',e=>{e.preventDefault();showLogin();});
 document.getElementById('backHome').addEventListener('click',showHome);
