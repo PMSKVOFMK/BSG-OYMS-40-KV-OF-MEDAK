@@ -63,3 +63,42 @@ The repository is a small static GitHub Pages application, not a conventional pa
 ## Current completion status
 
 This audit is a planning and inspection artifact only. It does not mean authentication, database permissions, dashboard modules or deployment have been fixed. The next safe technical action is a read-only inspection of the existing OYMS Supabase schema and policies.
+
+
+## Supabase backend inspection — read-only findings
+
+Project checked: `ohfbxmiwioqlxhqdaxgb` (`KVS-OYMS-SHARED-DB`), status `ACTIVE_HEALTHY`, PostgreSQL 17. The separate CBT project remains `azeeowmwxbgppepyiotb`; it was not modified.
+
+### Schema and data footprint
+- The public schema currently has the core tables: `institutions`, `institution_applications`, `user_profiles`, `bsg_units`, `bsg_patrols`, `bsg_members`, `attendance_sessions`, `attendance_records`, `notices`, `patrol_responses`, and `oyms_homepage_slides`.
+- RLS is enabled on each of these listed public tables.
+- The operational tables reported zero rows at the time of inspection; `oyms_homepage_slides` reported four rows. No member names, email addresses, credentials or other member-row contents were queried.
+- Existing migrations include the multi-institution foundation, notices, helper-function grants, member profile/linking, patrol-leader field restrictions and homepage slideshow.
+- Existing roles in `user_profiles.role` include `super_admin`, `institution_admin`, `unit_leader`, `patrol_leader` and `member`. The database check constraint therefore still permits the member role.
+
+### Existing access policies
+- Member records have scoped SELECT policies for Super Admin, institution Admin, assigned Unit Leader and assigned Patrol Leader, plus a linked-member self-read policy.
+- Member INSERT is limited to records with no linked user and Super Admin / institution Admin / assigned Unit Leader.
+- Member UPDATE is limited to Super Admin / institution Admin / assigned Unit Leader.
+- Unit and patrol policies include role and institution/unit/patrol scope checks.
+- Attendance policies restrict reads and writes by role and assigned unit/patrol.
+- User profile reads are own-profile or manager-scope; inserts/updates use the private `can_manage_user_profile` helper.
+- Homepage slide table management is Super Admin-only. Published slide rows are publicly readable.
+- The `oyms-homepage-slides` Storage bucket is public, has a 12 MiB limit and permits PNG, JPEG, WebP, MP4 and WebM. Storage INSERT/UPDATE/DELETE policies restrict writes to Super Admin accounts; public read is enabled for that bucket.
+
+These policy definitions look deliberately scoped, but RLS being enabled and policies existing do not by themselves prove the entire authorization model is correct. Role-by-role positive and negative tests are still required.
+
+### Active Edge Functions
+- `manage-leader-account`: active, JWT verification enabled. Its source validates the caller's role and restricts account creation to the intended hierarchy: Super Admin creates institution Admin; institution Admin creates Unit/Patrol Leaders; Unit Leader creates Patrol Leaders for its assigned unit.
+- `create-member-login`: active, JWT verification enabled. Its source explicitly creates ordinary Member Auth accounts and links them to member rows. This is inconsistent with the latest leader-only account decision. Do not invoke it for new member accounts; remove or retire it only after confirming no existing process depends on it.
+
+### Security advisory
+Supabase's current security checks report one warning: **Leaked Password Protection is disabled**. Enable it in Auth password security settings before production use, then re-run security checks. This was observed as a warning; no Auth setting was changed during this audit.
+
+### Next technical gate
+Before changing schema or auth:
+1. Confirm the intended first Super Admin account and recovery contact through the Supabase dashboard (do not send passwords or keys in chat).
+2. Review the existing `manage-leader-account` function's full lifecycle and test it with non-production accounts.
+3. Decide whether the Member role is removed from the database constraint now or retained only for legacy linked records; the agreed normal workflow must not create member accounts.
+4. Test RLS with representative accounts for every role, including cross-institution, cross-unit and cross-patrol denial cases.
+5. Prepare a reviewed migration and rollback/backup plan. No production DDL or Edge Function deployment has been performed in this audit.
