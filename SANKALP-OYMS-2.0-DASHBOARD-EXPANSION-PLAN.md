@@ -202,3 +202,29 @@ This is a controlled correction-and-follow-up workflow, not an automatic update 
 - The portal tracks the manual workflow only; it does not claim to connect to, verify against, or update the official OYMS database automatically.
 - Collect/process Aadhaar information only where the institution has confirmed a lawful, necessary and approved basis, with appropriate notice and guardian involvement for minors.
 
+
+
+## 10. Reports, date filters and Excel/PDF export
+
+The Reports & Analytics area must include date-aware filters and downloadable reports. Export is a core feature, not just a future decorative button.
+
+### Date filters
+- Preset filters: Today, Yesterday, This Week, This Month, Previous Month, This Quarter, This Scout/Academic Year and Custom Date Range.
+- Custom range: From Date and To Date, with validation that the end date is not earlier than the start date.
+- Report-specific filters: district/group/unit, troop/company/pack/flock, patrol/six, section/category, member status, event/activity, progression and verification status, subject to the user's permissions.
+- Show the selected date range and applied filters on screen and on every exported report.
+- Use the correct event/record date for each report (for example attendance date, event date, monthly census month or update completion date); do not silently substitute the export/download date.
+
+### Export formats
+- **Excel (.xlsx):** data tables suitable for sorting/filtering and further analysis; clear column headings, date formats, totals and separate sheets where useful.
+- **PDF:** clean print-ready report with portal/report title, generated date, selected date range, applied filters, page numbers, and totals/summary. Use landscape orientation for wide tables.
+- Optional CSV may be offered for raw-data workflows, but Excel and PDF are the required user-facing formats.
+- Provide separate exports for Member Directory, Monthly Membership/Census, Attendance, Progression & Badges, Activities/Events, Verification & UID follow-up, Adult Training, CBT results (only after publication and within authorised scope), LMS progress/completion and OYMS Update Queue.
+- Provide a combined summary report for authorised higher-level roles.
+
+### Export permissions and safety
+- Export only records the signed-in role is authorised to view; enforce this in the backend as well as the UI.
+- Mask or omit Aadhaar and other sensitive personal data from all standard exports. Never export safeguarding case details in general reports.
+- Record who exported, when, which report, date range and filters; avoid logging sensitive row contents.
+- Show a preview and row count before download; large exports should be generated securely and made available through short-lived authorised downloads.
+- Do not describe an export as complete until the file has actually been generated successfully.
