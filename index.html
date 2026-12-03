@@ -328,7 +328,8 @@ function showPortal(profile){
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);
 const circularPopup=document.getElementById('circularPopup');
-function showCircularPopup(){circularPopup.hidden=false;}\nfunction hideCircularPopup(){circularPopup.hidden=true;}
+function showCircularPopup(){circularPopup.hidden=false;}
+function hideCircularPopup(){circularPopup.hidden=true;}
 document.getElementById('openCircularPopup')?.addEventListener('click',showCircularPopup);
 document.getElementById('closeCircularPopup')?.addEventListener('click',hideCircularPopup);
 document.getElementById('dismissCircularPopup')?.addEventListener('click',hideCircularPopup);
@@ -572,6 +573,6 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);await loadSlides();showPage('dashboard');}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);await loadSlides();showPage('dashboard');}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script></body></html>
