@@ -244,13 +244,13 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section class="page" id="circulars"><div class="pagehead"><h1>Circulars & Notices</h1><p>Official circular links, internal notices and announcements.</p></div><div class="callout">Super Admin controls circular creation, editing, publishing and archiving. Admin may upload approved media but does not create, edit, publish or archive circulars.</div><div class="panel"><a class="btn" href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener" style="text-decoration:none">BSG India Circulars ↗</a></div></section>
 
 <section class="page" id="gallery"><div class="pagehead"><h1>Gallery & Banners</h1><p>Super Admin slide controls for the portal homepage.</p></div>
-<div class="callout"><b>Super Admin controls:</b> Add media, edit captions and links, move slides up or down, publish or unpublish, and delete with confirmation. This page currently previews changes in this browser session only. Shared uploads and permanent publishing require cloud storage and database permissions.</div>
+<div class="callout"><b>Super Admin controls:</b> Every slide must have its own image/video, a distinct heading, a clear description and (optionally) its own destination link. Uploads and edits are saved to the shared Supabase slide library; publish only after checking the image, heading and description together. Use Move up / Move down to set the order. Unpublish to hide a slide without deleting it.</div>
 <div class="panel"><h3>Add a new slide</h3><form id="slideForm" class="formgrid">
 <div class="field"><label>Slide title *</label><input name="title" required maxlength="90" placeholder="Enter slide title"></div>
-<div class="field"><label>Caption / description</label><input name="caption" maxlength="180" placeholder="Short description"></div>
+<div class="field"><label>Unique description *</label><input name="caption" required maxlength="180" placeholder="Write a description specific to this slide"></div>
 <div class="field"><label>Slide image or video *</label><input name="media" type="file" required accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"><div class="help">Preview supports JPG, PNG, WebP, MP4 and WebM. Use compressed media for faster loading.</div></div>
 <div class="field"><label>Optional destination link</label><input name="link" type="url" placeholder="https://example.org"></div>
-<div class="field full"><button class="btn" type="submit">＋ Add slide to preview</button></div></form></div>
+<div class="field full"><button class="btn" type="submit">＋ Save slide as draft</button><span class="help">Each slide is saved separately. Review its image, heading and description before publishing.</span></div></form></div>
 <div class="sectionhead"><div><h2>Slide library</h2><p id="slideCount">0 slides in this session</p></div><button class="btn light" id="clearSlides" type="button">Clear preview slides</button></div>
 <div id="slideList" class="slide-list"><div class="empty panel">No slides added in this browser session.</div></div>
 </section>
@@ -259,7 +259,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 
 <section class="page" id="settings"><div class="pagehead"><h1>Roles, Access & Settings</h1><p>Four-tier management access model.</p></div><div class="rolegrid"><div class="role"><b>Super Admin</b><span>Full portal control, role management, circulars/gallery, category edits, final approval and record unlock.</span></div><div class="role"><b>Admin</b><span>Member verification, UID checks, reports and authorised operational management.</span></div><div class="role"><b>Troop / Company / Pack / Flock Leader</b><span>Unit and member oversight, leader-managed submissions and monthly status review.</span></div><div class="role"><b>Patrol Leader / Sixer</b><span>Enter candidate/member details and submit monthly continuation updates.</span></div></div><div class="callout" style="margin-top:14px">Regular members do not receive separate portal logins in this access model. Secure authentication, role checks and audit history must be enabled on the backend before operational use.</div></section>
 </main>
-<footer><b>Future Management System — stay with us — BSG Tech</b><br>Internal school-unit / COH Department workspace.<br><b>© 2026 BSGKVS Tech Scout. All rights reserved.</b><br>Unofficial portal — not affiliated with or endorsed by Kendriya Vidyalaya Sangathan (KVS) or The Bharat Scouts and Guides.</footer>
+<footer><b>Future Management System — stay with us — BSG Tech</b><br>Internal school-unit / COH Department workspace.<br><b>© 2026 BSG Tech. All rights reserved.</b><br>Unofficial portal — not affiliated with or endorsed by Kendriya Vidyalaya Sangathan (KVS) or The Bharat Scouts and Guides.</footer>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -268,7 +268,7 @@ const SUPABASE_URL="https://ohfbxmiwioqlxhqdaxgb.supabase.co";
 const SUPABASE_KEY="sb_publishable_cx2X9ZXFrFwbNwvdwevp1g_b8bNInoQ";
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const publicHome=document.getElementById('publicHome'),loginScreen=document.getElementById('loginScreen'),portalShell=document.getElementById('portalShell');
-const roleNames={super_admin:'Super Admin',institution_admin:'Admin',unit_leader:'Unit Leader',patrol_leader:'Patrol Leader / Sixer',member:'Member'};
+const roleNames={super_admin:'Super Admin',institution_admin:'Admin',unit_leader:'Troop / Company / Pack / Flock Leader',patrol_leader:'Patrol Leader / Sixer',member:'Member'};
 let currentProfile=null,slides=[],publicSlides=[],heroIndex=0,heroTimer=null;
 function showHome(){publicHome.hidden=false;loginScreen.hidden=true;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
@@ -359,12 +359,12 @@ function renderSlideLibrary(){
  const media=slide.media_type.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=url;if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}else media.alt=slide.title;
  const right=document.createElement('div'),fields=document.createElement('div');fields.className='slide-fields';
  const title=document.createElement('input');title.value=slide.title;title.maxLength=90;title.setAttribute('aria-label','Slide title');
- const caption=document.createElement('input');caption.value=slide.caption||'';caption.maxLength=180;caption.placeholder='Caption';
+ const caption=document.createElement('input');caption.value=slide.caption||'';caption.maxLength=180;caption.required=true;caption.placeholder='Distinct description for this slide';
  const link=document.createElement('input');link.value=slide.destination_url||'';link.placeholder='Optional destination URL';
  [title,caption,link].forEach(x=>fields.append(x));
  const actions=document.createElement('div');actions.className='slide-actions';
  const btn=(label,fn,cls='')=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;};
- actions.append(btn('Save edits',async()=>{const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
+ actions.append(btn('Save edits',async()=>{if(!title.value.trim()||!caption.value.trim()){alert('Each slide needs its own heading and description.');return;}const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
  actions.append(btn('↑ Move up',()=>moveSlide(index,-1)));actions.append(btn('↓ Move down',()=>moveSlide(index,1)));
  actions.append(btn(slide.is_published?'Unpublish':'Publish',async()=>{const {error}=await sb.from('oyms_homepage_slides').update({is_published:!slide.is_published,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
  actions.append(btn('Delete',async()=>{if(!confirm('Permanently delete this slide?'))return;const {error}=await sb.from('oyms_homepage_slides').delete().eq('id',slide.id);if(error){alert(error.message);return;}await sb.storage.from('oyms-homepage-slides').remove([slide.media_path]);await loadSlides();await loadPublicSlides();},'delete'));
@@ -375,7 +375,7 @@ function renderSlideLibrary(){
 async function moveSlide(index,delta){const target=index+delta;if(target<0||target>=slides.length)return;const a=slides[index],b=slides[target];const {error}=await sb.from('oyms_homepage_slides').update({sort_order:b.sort_order}).eq('id',a.id);if(error){alert(error.message);return;}const {error:e2}=await sb.from('oyms_homepage_slides').update({sort_order:a.sort_order}).eq('id',b.id);if(e2){alert(e2.message);return;}await loadSlides();await loadPublicSlides();}
 if(slideForm)slideForm.addEventListener('submit',async e=>{
  e.preventDefault();if(!currentProfile||currentProfile.role!=='super_admin'){alert('Only the Super Admin can upload homepage slides.');return;}
- const fd=new FormData(slideForm),file=fd.get('media');if(!file||!file.size)return;
+ const fd=new FormData(slideForm),file=fd.get('media');if(!String(fd.get('title')||'').trim()||!String(fd.get('caption')||'').trim()){alert('Enter a distinct heading and description for this slide.');return;}if(!file||!file.size)return;
  if(file.size>12*1024*1024){alert('Please choose media smaller than 12 MB.');return;}
  const allowed=['image/png','image/jpeg','image/webp','video/mp4','video/webm'];if(!allowed.includes(file.type)){alert('Use JPG, PNG, WebP, MP4 or WebM.');return;}
  const path=crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
