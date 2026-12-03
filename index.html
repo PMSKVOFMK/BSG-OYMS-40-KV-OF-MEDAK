@@ -283,11 +283,18 @@ const roleNames={super_admin:'Super Admin',institution_admin:'Admin',unit_leader
 let currentProfile=null,slides=[],publicSlides=[],heroIndex=0,heroTimer=null;
 function showHome(){publicHome.hidden=false;loginScreen.hidden=true;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
-function showPortal(profile){currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;document.getElementById('signedInRole').textContent=roleNames[profile.role]||profile.role;
+function showPortal(profile){
+ currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;
+ document.getElementById('signedInRole').textContent=roleNames[profile.role]||profile.role;
+ const access={super_admin:['*'],institution_admin:['dashboard','sankalp','members','leaders','units','monthly','verification','attendance','progression','activities','exams','learning','court','logbooks','circulars','reports'],unit_leader:['dashboard','sankalp','members','leaders','units','monthly','attendance','progression','activities','exams','learning','court','logbooks','circulars','reports'],patrol_leader:['dashboard','sankalp','members','monthly','attendance','activities','exams','learning','circulars']};
+ const allowed=access[profile.role]||[];
+ document.querySelectorAll('.sidebar .nav button[data-page]').forEach(n=>n.hidden=!(allowed.includes('*')||allowed.includes(n.dataset.page)));
+ document.querySelectorAll('.sidebar .nav .navlabel').forEach(label=>{let next=label.nextElementSibling,visible=false;while(next&&!next.classList.contains('navlabel')){if(next.matches('button[data-page]')&&!next.hidden)visible=true;next=next.nextElementSibling;}label.hidden=!visible;});
  const galleryNav=document.querySelector('[data-page="gallery"]');if(galleryNav)galleryNav.hidden=profile.role!=='super_admin';
- const memberMode=profile.role==='member';
- document.querySelectorAll('.sidebar .nav button,.sidebar .nav .navlabel').forEach(n=>n.hidden=memberMode);
- if(memberMode){showPage('memberDashboard');loadMemberDashboard();}else{showPage('dashboard');loadMemberRecords();}
+ const settingsNav=document.querySelector('[data-page="settings"]');if(settingsNav)settingsNav.hidden=profile.role!=='super_admin';
+ const heading=document.querySelector('#dashboard .welcome h1');if(heading)heading.textContent=(roleNames[profile.role]||'Leader')+' Dashboard';
+ const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
+ showPage('dashboard');loadMemberRecords();
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);
 document.getElementById('backHome').addEventListener('click',showHome);
@@ -314,9 +321,7 @@ async function loadMemberRecords(){
   const vals=[m.full_name||'—',m.section||'—',m.unit_id||'—',m.patrol_id||'—',m.bsg_uid||'—',m.status||'—'];
   vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});
   const action=document.createElement('td');
-  if(m.user_id){const tag=document.createElement('span');tag.className='tag';tag.textContent='Login linked';action.append(tag);}
-  else if(m.email){const btn=document.createElement('button');btn.className='btn';btn.type='button';btn.textContent='Create Login';btn.addEventListener('click',async()=>{btn.disabled=true;btn.textContent='Sending…';const {data:result,error:invokeError}=await sb.functions.invoke('create-member-login',{body:{member_id:m.id}});if(invokeError||result?.error){alert(result?.error||invokeError?.message||'Could not create member login.');btn.disabled=false;btn.textContent='Create Login';return;}alert(result.message||'Invitation sent to '+m.email);loadMemberRecords();});action.append(btn);}
-  else{action.textContent='Add email first';}
+  action.textContent='Leader-managed record';
   tr.append(action);body.append(tr);
  });
 }
