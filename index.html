@@ -61,7 +61,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  </nav>
  <div class="home-hero" id="homeHero">
   <div class="hero-copy"><small>THE BHARAT SCOUTS AND GUIDES</small><h1>Welcome to Sankalp</h1><p>A connected digital workspace for learning, leadership, service and computer-based examinations.</p></div>
-  <div class="hero-dots" id="heroDots"></div>
+  <div class="hero-dots" id="heroDots"></div><div class="hero-slide-arrows" aria-label="Slideshow controls"><button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button><button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button></div>
   <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
  </div>
  <section class="home-section" id="aboutBsg">
@@ -356,6 +356,10 @@ function renderHero(){
  const current=publicSlides[heroIndex];if(current?.destination_url){copy.style.cursor='pointer';copy.onclick=()=>window.open(current.destination_url,'_blank','noopener');}else{copy.style.cursor='';copy.onclick=null;}
  if(heroTimer)clearInterval(heroTimer);if(publicSlides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%publicSlides.length;renderHero();},7000);
 }
+
+document.getElementById('heroPrev')?.addEventListener('click',()=>{if(!publicSlides.length)return;heroIndex=(heroIndex-1+publicSlides.length)%publicSlides.length;renderHero();});
+document.getElementById('heroNext')?.addEventListener('click',()=>{if(!publicSlides.length)return;heroIndex=(heroIndex+1)%publicSlides.length;renderHero();});
+
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-page]')];
 function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));const active=pages.find(p=>p.id===id);document.getElementById('crumb').textContent=active?.querySelector('h1')?.textContent||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}
 nav.forEach(n=>n.addEventListener('click',()=>{if(!n.hidden)showPage(n.dataset.page);}));
