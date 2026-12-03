@@ -43,6 +43,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 .home-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1c073dcc,#32106488)}
 .hero-copy{position:relative;z-index:1;padding:40px 22px;max-width:820px}.hero-copy small{letter-spacing:2px;font-weight:900;color:#e9dafa}.hero-copy h1{font-size:clamp(26px,4vw,44px);margin:13px 0}.hero-copy p{font-size:14px;line-height:1.7;color:#f0e8f8;margin:0}
 .hero-dots{position:absolute;z-index:2;bottom:14px;display:flex;gap:7px}.hero-dots button{border:0;width:8px;height:8px;border-radius:50%;padding:0;background:#ffffff88}.hero-dots button.active{background:white;width:23px;border-radius:8px}
+ .values-strip{width:min(1100px,calc(100% - 32px));margin:18px auto 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.value-item{background:#fff;border:1px solid #e7deef;border-radius:13px;padding:14px 10px;text-align:center;color:#3d1b68;font-weight:900;font-size:12px}.value-item span{display:block;font-size:22px;margin-bottom:5px}.value-item small{display:block;color:#766c83;font-weight:600;font-size:10px;margin-top:3px}@media(max-width:700px){.values-strip{grid-template-columns:repeat(2,1fr)}}
 .home-services{width:min(1100px,calc(100% - 32px));margin:28px auto 42px}.home-services h2{text-align:center;color:#3b176b}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.service-card{background:#fff;border:1px solid #e7deef;border-radius:14px;padding:18px;text-align:center}.service-card b{display:block;margin:6px}.service-card p{font-size:11px;color:#766c83;line-height:1.6}.service-card a{color:#4d1b87;font-weight:800;font-size:11px;text-decoration:none}
 .home-foot{text-align:center;padding:18px;background:#2c1054;color:#e3d8f0;font-size:10px;line-height:1.8}
 .login-screen{min-height:100vh;background:linear-gradient(140deg,#172b4d,#234e79);display:grid;place-items:center;padding:20px}
@@ -61,6 +62,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <div class="home-hero" id="homeHero">
   <div class="hero-copy"><small>THE BHARAT SCOUTS AND GUIDES</small><h1>Welcome to Sankalp OYMS 2.0</h1><p>A unified digital workspace for unit records, member services, activities and computer-based examinations.</p></div>
   <div class="hero-dots" id="heroDots"></div>
+  <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
  </div>
  <section class="home-section" id="aboutBsg">
   <div class="home-section-head"><h2>About The Bharat Scouts and Guides</h2><p>Learning by doing, service to the community, teamwork and responsible citizenship.</p></div>
@@ -109,7 +111,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
   <h2>Portal Services</h2>
   <div class="service-grid">
    <article class="service-card"><div>🧭</div><b>Organisation Management</b><p>Unit, patrol, member and leader management for authorised users.</p><a href="#" class="service-login">Leader Login ↗</a></article>
-   <article class="service-card"><div>♙</div><b>Member Login</b><p>Members can securely view their own linked profile and membership details.</p><a href="#" class="service-login">Member Login ↗</a></article>
+   
    <article class="service-card"><div>📝</div><b>CBT Examination</b><p>Access computer-based examinations through the combined portal.</p><a href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">Open CBT ↗</a></article>
    <article class="service-card"><div>📢</div><b>Notices & Updates</b><p>View portal announcements, circulars and important updates.</p><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">BSG Circulars ↗</a></article>
   </div>
@@ -128,7 +130,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <div class="login-card">
   <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <label for="loginRole">Login type</label>
-  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="unit_leader">Troop / Company / Pack / Flock Leader</option><option value="patrol_leader">Patrol Leader / Sixer</option><option value="member">Member Login — View My Profile</option></select>
+  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="unit_leader">Troop / Company / Pack / Flock Leader</option><option value="patrol_leader">Patrol Leader / Sixer</option></select>
   <label for="loginEmail">Login ID / Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Enter your registered login email">
   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
   <div class="login-actions"><button id="signInBtn">Sign In</button><button class="back" id="backHome">Back</button></div>
@@ -285,7 +287,7 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
  try{const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
  const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',data.user.id).single();
  if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
- if(profile.role!==role){await sb.auth.signOut();throw new Error('The selected login type does not match this account.');}
+ if(profile.role==='member'){await sb.auth.signOut();throw new Error('Individual member logins are disabled. Please contact your Patrol Leader.');}if(profile.role!==role){await sb.auth.signOut();throw new Error('The selected login type does not match this account.');}
  showPortal(profile);if(profile.role==='super_admin')await loadSlides();
  }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}finally{btn.disabled=false;btn.textContent='Sign In';}
 });
@@ -317,7 +319,7 @@ async function loadMemberDashboard(){
 }
 document.getElementById('memberSignOut').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 document.getElementById('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
-sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p){showPortal(p);loadSlides();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
+sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);loadSlides();}else{await sb.auth.signOut();showHome();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
 async function loadPublicSlides(){
  const {data,error}=await sb.from('oyms_homepage_slides').select('*').eq('is_published',true).order('sort_order');
  if(error){console.warn('Homepage slides unavailable',error.message);return;}
@@ -383,6 +385,6 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p){showPortal(p);await loadSlides();showPage('dashboard');}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);await loadSlides();showPage('dashboard');}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script></body></html>
