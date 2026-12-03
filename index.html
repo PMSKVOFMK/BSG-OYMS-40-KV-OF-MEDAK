@@ -261,6 +261,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="field"><label>Unique description *</label><input name="caption" required maxlength="180" placeholder="Write a description specific to this slide"></div>
 <div class="field"><label>Slide image or video *</label><input name="media" type="file" required accept="image/png,image/jpeg,image/webp,video/mp4,video/webm"><div class="help">Preview supports JPG, PNG, WebP, MP4 and WebM. Use compressed media for faster loading.</div></div>
 <div class="field"><label>Optional destination link</label><input name="link" type="url" placeholder="https://example.org"></div>
+<div class="field"><label><input name="show_in_cbt" type="checkbox" value="yes" style="width:auto;margin-right:7px"> Also show this slide in the CBT portal</label><div class="help">Only published slides marked here will appear in CBT.</div></div>
 <div class="field full"><button class="btn" type="submit">＋ Save slide as draft</button><span class="help">Each slide is saved separately. Review its image, heading and description before publishing.</span></div></form></div>
 <div class="sectionhead"><div><h2>Slide library</h2><p id="slideCount">0 slides in this session</p></div><button class="btn light" id="clearSlides" type="button">Clear preview slides</button></div>
 <div id="slideList" class="slide-list"><div class="empty panel">No slides added in this browser session.</div></div>
@@ -377,10 +378,11 @@ function renderSlideLibrary(){
  const title=document.createElement('input');title.value=slide.title;title.maxLength=90;title.setAttribute('aria-label','Slide title');
  const caption=document.createElement('input');caption.value=slide.caption||'';caption.maxLength=180;caption.required=true;caption.placeholder='Distinct description for this slide';
  const link=document.createElement('input');link.value=slide.destination_url||'';link.placeholder='Optional destination URL';
- [title,caption,link].forEach(x=>fields.append(x));
+ const cbtLabel=document.createElement('label');cbtLabel.style.cssText='display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#4d435c';const cbt=document.createElement('input');cbt.type='checkbox';cbt.checked=!!slide.show_in_cbt;cbt.style.width='auto';cbtLabel.append(cbt,document.createTextNode('Also show in CBT portal')); 
+ [title,caption,link,cbtLabel].forEach(x=>fields.append(x));
  const actions=document.createElement('div');actions.className='slide-actions';
  const btn=(label,fn,cls='')=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;};
- actions.append(btn('Save edits',async()=>{if(!title.value.trim()||!caption.value.trim()){alert('Each slide needs its own heading and description.');return;}const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
+ actions.append(btn('Save edits',async()=>{if(!title.value.trim()||!caption.value.trim()){alert('Each slide needs its own heading and description.');return;}const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,show_in_cbt:cbt.checked,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
  actions.append(btn('↑ Move up',()=>moveSlide(index,-1)));actions.append(btn('↓ Move down',()=>moveSlide(index,1)));
  actions.append(btn(slide.is_published?'Unpublish':'Publish',async()=>{const {error}=await sb.from('oyms_homepage_slides').update({is_published:!slide.is_published,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
  actions.append(btn('Delete',async()=>{if(!confirm('Permanently delete this slide?'))return;const {error}=await sb.from('oyms_homepage_slides').delete().eq('id',slide.id);if(error){alert(error.message);return;}await sb.storage.from('oyms-homepage-slides').remove([slide.media_path]);await loadSlides();await loadPublicSlides();},'delete'));
@@ -397,7 +399,7 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  const path=crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
  const {error:upErr}=await sb.storage.from('oyms-homepage-slides').upload(path,file,{contentType:file.type,upsert:false});if(upErr){alert('Upload failed: '+upErr.message);return;}
  const {data:existing}=await sb.from('oyms_homepage_slides').select('sort_order').order('sort_order',{ascending:false}).limit(1);
- const {error}=await sb.from('oyms_homepage_slides').insert({title:String(fd.get('title')).trim(),caption:String(fd.get('caption')||'').trim(),destination_url:String(fd.get('link')||'').trim()||null,media_path:path,media_type:file.type,sort_order:(existing?.[0]?.sort_order??-1)+1,is_published:false,created_by:currentProfile.user_id});
+ const {error}=await sb.from('oyms_homepage_slides').insert({title:String(fd.get('title')).trim(),caption:String(fd.get('caption')||'').trim(),destination_url:String(fd.get('link')||'').trim()||null,media_path:path,media_type:file.type,sort_order:(existing?.[0]?.sort_order??-1)+1,is_published:false,show_in_cbt:fd.get('show_in_cbt')==='yes',created_by:currentProfile.user_id});
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
