@@ -23,7 +23,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 .public-home{min-height:100vh;background:#f7f4fb;color:#241b33}
 .home-head{display:flex;align-items:center;justify-content:space-between;padding:17px clamp(16px,5vw,72px);background:#fff;color:#183b63;border-top:5px solid #e78a24;border-bottom:1px solid #dce5ef;box-shadow:0 3px 12px #102c4810}
 .home-brand{display:flex;align-items:center;gap:12px}.home-crest{width:48px;height:48px;border:2px solid #214e7c;border-radius:50%;display:grid;place-items:center;font-size:24px;color:#214e7c;background:#f5f9fd}
-.home-brand b{display:block;font-size:16px;letter-spacing:.7px;color:#173c67}.home-brand small{color:#63778d;font-size:10px}
+.sankalp-mark{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#40117d,#6b2eb0);color:#fff;padding:7px 12px;border-radius:10px;font-weight:1000;letter-spacing:1px;box-shadow:0 4px 12px #35106f30}.sankalp-mark span{color:#ffd45a}.home-brand b{display:block;font-size:16px;letter-spacing:.7px;color:#173c67}.home-brand small{color:#63778d;font-size:10px}
 .home-login{border:0;background:#174b7b;color:#fff;padding:11px 18px;border-radius:4px;font-weight:900;box-shadow:0 2px 5px #173c6725}
 .public-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:center;gap:4px;flex-wrap:wrap;padding:9px 14px;background:#174b7b;border-bottom:4px solid #e78a24;box-shadow:0 5px 18px #102c4822}
 .public-nav a{color:#fff;text-decoration:none;font-size:11px;font-weight:800;padding:10px 13px;border-radius:3px;white-space:nowrap}
@@ -46,7 +46,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  .values-strip{width:min(1100px,calc(100% - 32px));margin:18px auto 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.value-item{background:#fff;border:1px solid #e7deef;border-radius:13px;padding:14px 10px;text-align:center;color:#3d1b68;font-weight:900;font-size:12px}.value-item span{display:block;font-size:22px;margin-bottom:5px}.value-item small{display:block;color:#766c83;font-weight:600;font-size:10px;margin-top:3px}@media(max-width:700px){.values-strip{grid-template-columns:repeat(2,1fr)}}
 .home-services{width:min(1100px,calc(100% - 32px));margin:28px auto 42px}.home-services h2{text-align:center;color:#3b176b}.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:16px}.service-card{background:#fff;border:1px solid #e7deef;border-radius:14px;padding:18px;text-align:center}.service-card b{display:block;margin:6px}.service-card p{font-size:11px;color:#766c83;line-height:1.6}.service-card a{color:#4d1b87;font-weight:800;font-size:11px;text-decoration:none}
 .home-foot{text-align:center;padding:18px;background:#2c1054;color:#e3d8f0;font-size:10px;line-height:1.8}
-.login-screen{min-height:100vh;background:linear-gradient(140deg,#172b4d,#234e79);display:grid;place-items:center;padding:20px}
+.notice-overlay{position:fixed;inset:0;z-index:100;background:#120824b8;display:grid;place-items:center;padding:18px}.notice-modal{width:min(560px,100%);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 80px #0006;border:1px solid #e5d8f2}.notice-modal-head{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(100deg,#35106f,#6a2bb0);color:#fff;padding:15px 18px;font-weight:900;font-size:12px;letter-spacing:.6px}.notice-modal-head button{border:0;background:#ffffff20;color:#fff;border-radius:50%;width:30px;height:30px;font-size:22px}.notice-modal-body{padding:22px}.notice-modal-body h2{margin:0 0 6px;color:#40117d}.notice-modal-body p,.notice-item span{font-size:12px;color:#756c83;line-height:1.6}.notice-item{display:grid;gap:5px;padding:13px;margin:12px 0;background:#faf7fe;border:1px solid #e8def2;border-left:4px solid #e0ae35;border-radius:10px}.notice-item b{color:#35106f;font-size:13px}.notice-item a{font-size:11px;font-weight:900;color:#54218c}.notice-dismiss{border:0;background:#40117d;color:#fff;padding:10px 16px;border-radius:8px;font-weight:800}.login-screen{min-height:100vh;background:linear-gradient(140deg,#172b4d,#234e79);display:grid;place-items:center;padding:20px}
 .login-card{width:min(440px,100%);background:#fff;border-radius:18px;padding:28px;box-shadow:0 18px 60px #07182d66}.login-card h1{margin:0 0 6px;color:#173b65;font-size:24px}.login-card p{color:#6b7482;font-size:12px;line-height:1.6}.login-card label{display:block;font-size:11px;font-weight:800;margin:14px 0 6px;color:#34445b}.login-card input,.login-card select{width:100%;padding:12px;border:1px solid #d6deea;border-radius:9px;font:inherit}.login-actions{display:flex;gap:8px;margin-top:18px}.login-actions button{flex:1;padding:12px;border:0;border-radius:9px;background:#35106f;color:#fff;font-weight:800}.login-actions .back{background:#edf0f5;color:#334}.login-error{color:#a52836;font-size:11px;margin-top:10px;min-height:16px}
 @media(max-width:700px){.service-grid{grid-template-columns:1fr}.home-hero{min-height:250px}.home-head{padding:13px 15px}}
 
@@ -58,8 +58,8 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <body>
 <section id="publicHome" class="public-home">
  <header class="home-head">
-  <div class="home-brand"><div class="home-crest">⚜</div><div><b>SANKALP OYMS 2.0</b><small>Organisation & Youth Management System</small></div></div>
-  <button class="home-login" id="goLogin">PORTAL LOGIN ↗</button>
+  <div class="home-brand"><div class="sankalp-mark">SANKALP <span>4.0</span></div><div><b>ONLINE YOUTH MANAGEMENT SYSTEM</b><small>PM SHRI KV OF Medak · Bharat Scouts &amp; Guides</small></div></div>
+  <div style="display:flex;gap:9px;align-items:center"><button class="home-login" id="openCircularPopup">CIRCULARS &amp; NOTICES</button><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
  </header>
  <nav class="public-nav" aria-label="Main navigation">
   <a href="#publicHome">Home</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#activities">Activities</a><a href="#events">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
@@ -131,7 +131,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
   </div></section>
  <footer class="home-foot">Future Management System — stay with us — BSG Tech<br>Internal school-unit / COH Department workspace · © 2026<br>Unofficial portal — not affiliated with or endorsed by KVS or The Bharat Scouts and Guides.</footer>
 </section>
-<section id="loginScreen" class="login-screen" hidden>
+<div id="circularPopup" class="notice-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle"><div class="notice-modal"><div class="notice-modal-head"><span>📢 IMPORTANT NOTICES &amp; CIRCULARS</span><button type="button" id="closeCircularPopup" aria-label="Close">×</button></div><div class="notice-modal-body"><h2 id="noticePopupTitle">SANKALP 4.0 · Circular Desk</h2><p>Check official circulars and portal announcements before proceeding.</p><article class="notice-item"><b>Official BSG Circulars</b><span>Open the latest circulars published by The Bharat Scouts and Guides.</span><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">View BSG Circulars ↗</a></article><article class="notice-item"><b>Portal Updates</b><span>Important school-unit notices and updates will appear in this section when published by the authorised administrator.</span></article><button type="button" class="notice-dismiss" id="dismissCircularPopup">Close notice</button></div></div></div>\n<section id="loginScreen" class="login-screen" hidden>
  <div class="login-card">
   <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <label for="loginRole">Login type</label>
@@ -302,7 +302,7 @@ function showPortal(profile){
  const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
  showPage('dashboard');loadMemberRecords();
 }
-document.getElementById('goLogin').addEventListener('click',showLogin);
+document.getElementById('goLogin').addEventListener('click',showLogin);\nconst circularPopup=document.getElementById('circularPopup');\nfunction showCircularPopup(){circularPopup.hidden=false;}\nfunction hideCircularPopup(){circularPopup.hidden=true;}\ndocument.getElementById('openCircularPopup')?.addEventListener('click',showCircularPopup);\ndocument.getElementById('closeCircularPopup')?.addEventListener('click',hideCircularPopup);\ndocument.getElementById('dismissCircularPopup')?.addEventListener('click',hideCircularPopup);\ncircularPopup?.addEventListener('click',e=>{if(e.target===circularPopup)hideCircularPopup();});\nsetTimeout(()=>{if(!sessionStorage.getItem('sankalp_notice_seen')){showCircularPopup();sessionStorage.setItem('sankalp_notice_seen','1');}},1200);
 document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
