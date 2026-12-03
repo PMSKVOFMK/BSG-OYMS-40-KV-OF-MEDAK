@@ -131,7 +131,8 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
   </div></section>
  <footer class="home-foot">Future Management System — stay with us — BSG Tech<br>Internal school-unit / COH Department workspace · © 2026<br>Unofficial portal — not affiliated with or endorsed by KVS or The Bharat Scouts and Guides.</footer>
 </section>
-<div id="circularPopup" class="notice-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle"><div class="notice-modal"><div class="notice-modal-head"><span>📢 IMPORTANT NOTICES &amp; CIRCULARS</span><button type="button" id="closeCircularPopup" aria-label="Close">×</button></div><div class="notice-modal-body"><h2 id="noticePopupTitle">SANKALP 4.0 · Circular Desk</h2><p>Check official circulars and portal announcements before proceeding.</p><article class="notice-item"><b>Official BSG Circulars</b><span>Open the latest circulars published by The Bharat Scouts and Guides.</span><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">View BSG Circulars ↗</a></article><article class="notice-item"><b>Portal Updates</b><span>Important school-unit notices and updates will appear in this section when published by the authorised administrator.</span></article><button type="button" class="notice-dismiss" id="dismissCircularPopup">Close notice</button></div></div></div>\n<section id="loginScreen" class="login-screen" hidden>
+<div id="circularPopup" class="notice-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle"><div class="notice-modal"><div class="notice-modal-head"><span>📢 IMPORTANT NOTICES &amp; CIRCULARS</span><button type="button" id="closeCircularPopup" aria-label="Close">×</button></div><div class="notice-modal-body"><h2 id="noticePopupTitle">SANKALP 4.0 · Circular Desk</h2><p>Check official circulars and portal announcements before proceeding.</p><article class="notice-item"><b>Official BSG Circulars</b><span>Open the latest circulars published by The Bharat Scouts and Guides.</span><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">View BSG Circulars ↗</a></article><article class="notice-item"><b>Portal Updates</b><span>Important school-unit notices and updates will appear in this section when published by the authorised administrator.</span></article><button type="button" class="notice-dismiss" id="dismissCircularPopup">Close notice</button></div></div></div>
+<section id="loginScreen" class="login-screen" hidden>
  <div class="login-card">
   <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <label for="loginRole">Login type</label>
@@ -302,7 +303,14 @@ function showPortal(profile){
  const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
  showPage('dashboard');loadMemberRecords();
 }
-document.getElementById('goLogin').addEventListener('click',showLogin);\nconst circularPopup=document.getElementById('circularPopup');\nfunction showCircularPopup(){circularPopup.hidden=false;}\nfunction hideCircularPopup(){circularPopup.hidden=true;}\ndocument.getElementById('openCircularPopup')?.addEventListener('click',showCircularPopup);\ndocument.getElementById('closeCircularPopup')?.addEventListener('click',hideCircularPopup);\ndocument.getElementById('dismissCircularPopup')?.addEventListener('click',hideCircularPopup);\ncircularPopup?.addEventListener('click',e=>{if(e.target===circularPopup)hideCircularPopup();});\nsetTimeout(()=>{if(!sessionStorage.getItem('sankalp_notice_seen')){showCircularPopup();sessionStorage.setItem('sankalp_notice_seen','1');}},1200);
+document.getElementById('goLogin').addEventListener('click',showLogin);
+const circularPopup=document.getElementById('circularPopup');
+function showCircularPopup(){circularPopup.hidden=false;}\nfunction hideCircularPopup(){circularPopup.hidden=true;}
+document.getElementById('openCircularPopup')?.addEventListener('click',showCircularPopup);
+document.getElementById('closeCircularPopup')?.addEventListener('click',hideCircularPopup);
+document.getElementById('dismissCircularPopup')?.addEventListener('click',hideCircularPopup);
+circularPopup?.addEventListener('click',e=>{if(e.target===circularPopup)hideCircularPopup();});
+setTimeout(()=>{if(!sessionStorage.getItem('sankalp_notice_seen')){showCircularPopup();sessionStorage.setItem('sankalp_notice_seen','1');}},1200);
 document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
