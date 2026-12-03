@@ -184,7 +184,14 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="toolbar" style="margin-top:18px"><a class="btn" href="https://pmskvofmK.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener" style="text-decoration:none">Open CBT / Results ↗</a><button class="btn light" id="memberSignOut" type="button">Sign out</button></div>
 <p class="help">Your CBT results and certificates remain in the separate CBT portal until a secure integration is completed.</p></div></section>
 <section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">BSG OYMS 2.0 · ORGANISATION & YOUTH MANAGEMENT</div><h1>Organisation & Youth Management System</h1><p>Unit operations, Sankalp member registration, verification, monthly membership, activities, progression, CBT examinations, learning courses and reports — brought into one management workspace.</p></div><div class="stamp">⚜</div></div>
-<div class="stats"><div class="stat"><div><small>Member records</small><b>—</b></div><div class="bubble">♙</div></div><div class="stat"><div><small>Leader records</small><b>—</b></div><div class="bubble">♟</div></div><div class="stat"><div><small>Pending verification</small><b>—</b></div><div class="bubble">✓</div></div><div class="stat"><div><small>Current month status</small><b>—</b></div><div class="bubble">◷</div></div></div>
+<div class="stats"><button class="stat stat-link" type="button" data-open="members"><div><small>Member records</small><b id="statMemberCount">—</b></div><div class="bubble">♙</div></button><button class="stat stat-link" type="button" data-open="leaders"><div><small>Leader records</small><b>—</b></div><div class="bubble">♟</div></button><button class="stat stat-link" type="button" data-open="verification"><div><small>Needs review</small><b id="statReviewCount">—</b></div><div class="bubble">✓</div></button><button class="stat stat-link" type="button" data-open="monthly"><div><small>UID not entered</small><b id="statUidMissing">—</b></div><div class="bubble">◷</div></button></div>
+<div class="sectionhead"><div><h2>Verification workflow</h2><p>Select a stage to open its review queue. Counts are calculated from saved member records.</p></div></div>
+<div class="verification-stage-grid">
+<button class="verification-stage" type="button" data-open="verification"><span class="stage-number">01</span><b>Profile Submitted</b><strong id="stageSubmitted">—</strong><small>Member records received</small></button>
+<button class="verification-stage" type="button" data-open="verification"><span class="stage-number">02</span><b>UID &amp; Details Check</b><strong id="stageUidCheck">—</strong><small>Records with UID entered</small></button>
+<button class="verification-stage" type="button" data-open="verification"><span class="stage-number">03</span><b>Official OYMS Update</b><strong id="stageOfficial">—</strong><small>Official update status recorded</small></button>
+<button class="verification-stage" type="button" data-open="verification"><span class="stage-number">04</span><b>Final Approval</b><strong id="stageApproved">—</strong><small>Final approval status recorded</small></button>
+</div>
 <div class="sectionhead"><div><h2>Management modules</h2><p>Choose a section to open its workspace.</p></div></div><div class="tiles">
 <div class="module"><div class="mi">✎</div><h3>Sankalp Member Registration</h3><p>Member profile, guardian details, unit placement, progression and document checklist.</p><button data-open="sankalp">Open registration →</button></div>
 <div class="module"><div class="mi">♙</div><h3>Member Data & Verification</h3><p>Category-wise review, BSG UID entry, verification status and final approval workflow.</p><button data-open="members">Open member data →</button></div>
@@ -248,7 +255,11 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 
 <section class="page" id="monthly"><div class="pagehead"><h1>Monthly Membership</h1><p>Monthly continuation tracking with a permanent membership history.</p></div><div class="callout">Patrol Leaders choose <b>Continue for This Month</b> for each member. Status options are Continuing or Left. A reason is required when marking a member Left. Records are archived, not permanently deleted.</div><div class="panel"><div class="formgrid"><div class="field"><label>Month</label><input type="month"></div><div class="field"><label>Patrol / Six</label><select><option>All groups</option></select></div><div class="field full"><label>Membership action (per member)</label><select><option>Continue for This Month</option><option>Continuing</option><option>Left — reason required</option></select></div></div><p class="muted">Monthly membership history and Admin review will appear here after database integration.</p></div></section>
 
-<section class="page" id="verification"><div class="pagehead"><h1>Member Verification</h1><p>Category-based verification queue and approval stages.</p></div><div class="rolegrid"><div class="role"><b>Submitted</b><span>Profile entered by Patrol Leader.</span></div><div class="role"><b>Under Review</b><span>Admin checks photo, form and personal details.</span></div><div class="role"><b>Verified</b><span>BSG UID entered and Member Verification completed.</span></div><div class="role"><b>Final Approved</b><span>Super Admin approves and locks completed records.</span></div></div></section>
+<section class="page" id="verification"><div class="pagehead"><h1>Member Verification</h1><p>Samagam-inspired, stage-wise verification desk for authorised reviewers.</p></div>
+<div class="rolegrid"><div class="role"><b>01 · Profile Submitted</b><span>Review the member details received from the Patrol Leader.</span></div><div class="role"><b>02 · UID &amp; Details Check</b><span>Check the BSG UID and submitted details against the source records.</span></div><div class="role"><b>03 · Official OYMS Update</b><span>Track the separately authorised official update.</span></div><div class="role"><b>04 · Final Approval</b><span>Final review and record locking by the authorised approver.</span></div></div>
+<div class="panel verification-queue"><div class="sectionhead"><div><h2>Member review queue</h2><p>Search and filter records. This view is read-only until the corresponding approval fields and secure server permissions are configured.</p></div></div>
+<div class="toolbar"><input id="verificationSearch" type="search" placeholder="Search name, UID, category or status" aria-label="Search verification records"><select id="verificationFilter" aria-label="Filter verification records"><option value="all">All records</option><option value="missing_uid">UID not entered</option><option value="has_uid">UID entered</option><option value="approved">Status says approved</option><option value="rejected">Status says rejected</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Member</th><th>Category</th><th>Unit / Patrol</th><th>BSG UID</th><th>Saved status</th><th>Review stage</th></tr></thead><tbody id="verificationQueueBody"><tr><td colspan="6" class="empty">Sign in to load authorised records.</td></tr></tbody></table></div><p class="help" id="verificationQueueCount">Counts will appear after records load.</p></div></section>
 
 <section class="page" id="attendance"><div class="pagehead"><h1>Attendance</h1><p>Daily, event, camp, meeting and monthly attendance records.</p></div><div class="rolegrid"><div class="role"><b>Daily attendance</b><span>Record member attendance by date.</span></div><div class="role"><b>Event attendance</b><span>Attendance for activities and events.</span></div><div class="role"><b>Camp attendance</b><span>Camp-wise participant records.</span></div><div class="role"><b>Meeting attendance</b><span>Regular unit and patrol meetings.</span></div></div><div class="callout" style="margin-top:14px">Attendance statuses: Present · Absent · Leave. Monthly summaries and reports are planned.</div></section>
 
@@ -327,22 +338,58 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
  showPortal(profile);if(profile.role==='super_admin')await loadSlides();
  }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}finally{btn.disabled=false;btn.textContent='Sign In';}
 });
+let cachedMemberRecords=[];
+function safeCell(value){return String(value??'—');}
+function renderVerificationQueue(){
+ const body=document.getElementById('verificationQueueBody');if(!body)return;
+ const q=(document.getElementById('verificationSearch')?.value||'').trim().toLowerCase();
+ const filter=document.getElementById('verificationFilter')?.value||'all';
+ const rows=cachedMemberRecords.filter(m=>{
+  const status=String(m.status||'').toLowerCase(),uid=String(m.bsg_uid||'').trim();
+  const text=[m.full_name,m.section,m.unit_id,m.patrol_id,m.bsg_uid,m.status].join(' ').toLowerCase();
+  if(q&&!text.includes(q))return false;
+  if(filter==='missing_uid'&&uid)return false;
+  if(filter==='has_uid'&&!uid)return false;
+  if(filter==='approved'&&!status.includes('approv'))return false;
+  if(filter==='rejected'&&!status.includes('reject'))return false;
+  return true;
+ });
+ body.replaceChildren();
+ if(!rows.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No matching member records found.';tr.append(td);body.append(tr);}
+ rows.forEach(m=>{
+  const status=String(m.status||'Not set'),uid=String(m.bsg_uid||'').trim();
+  const stage=status.toLowerCase().includes('approv')?'Final Approval status recorded':status.toLowerCase().includes('official')?'Official OYMS update status recorded':uid?'UID entered · details review':'Profile submitted · UID pending';
+  const tr=document.createElement('tr');
+  [m.full_name,m.section,m.unit_id||m.patrol_id,uid||'Not entered',status,stage].forEach(v=>{const td=document.createElement('td');td.textContent=safeCell(v);tr.append(td);});
+  body.append(tr);
+ });
+ const count=document.getElementById('verificationQueueCount');if(count)count.textContent='Showing '+rows.length+' of '+cachedMemberRecords.length+' saved member records.';
+}
 async function loadMemberRecords(){
  const body=document.getElementById('memberRecordsBody');if(!body||!currentProfile||currentProfile.role==='member')return;
  body.innerHTML='<tr><td colspan="7" class="empty">Loading member records…</td></tr>';
  const {data,error}=await sb.from('bsg_members').select('id,full_name,section,unit_id,patrol_id,bsg_uid,status,email,user_id').order('full_name');
  if(error){body.innerHTML='<tr><td colspan="7" class="empty">Could not load records: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';return;}
+ cachedMemberRecords=data||[];
+ const total=cachedMemberRecords.length,withUid=cachedMemberRecords.filter(m=>String(m.bsg_uid||'').trim()).length;
+ const approved=cachedMemberRecords.filter(m=>String(m.status||'').toLowerCase().includes('approv')).length;
+ const official=cachedMemberRecords.filter(m=>String(m.status||'').toLowerCase().includes('official')).length;
+ const review=cachedMemberRecords.filter(m=>!String(m.status||'').toLowerCase().includes('approv')).length;
+ const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=String(val);};
+ set('statMemberCount',total);set('statReviewCount',review);set('statUidMissing',total-withUid);
+ set('stageSubmitted',total);set('stageUidCheck',withUid);set('stageOfficial',official);set('stageApproved',approved);
  body.replaceChildren();
- if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='No member records are currently available in your authorised scope.';tr.append(td);body.append(tr);return;}
- data.forEach(m=>{
+ if(!total){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent='No member records are currently available in your authorised scope.';tr.append(td);body.append(tr);}
+ cachedMemberRecords.forEach(m=>{
   const tr=document.createElement('tr');
   const vals=[m.full_name||'—',m.section||'—',m.unit_id||'—',m.patrol_id||'—',m.bsg_uid||'—',m.status||'—'];
   vals.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});
-  const action=document.createElement('td');
-  action.textContent='Leader-managed record';
-  tr.append(action);body.append(tr);
+  const action=document.createElement('td');action.textContent='Leader-managed record';tr.append(action);body.append(tr);
  });
+ renderVerificationQueue();
 }
+document.getElementById('verificationSearch')?.addEventListener('input',renderVerificationQueue);
+document.getElementById('verificationFilter')?.addEventListener('change',renderVerificationQueue);
 async function loadMemberDashboard(){
  const msg=document.getElementById('memberLoadMessage');msg.textContent='Loading your membership record…';
  const {data,error}=await sb.from('bsg_members').select('full_name,bsg_uid,section,rank,status,date_of_birth,email,contact_no').eq('user_id',currentProfile.user_id).single();
