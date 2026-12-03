@@ -427,10 +427,14 @@ async function saveVerification(member,type,previous,next,button){
  button.disabled=true;button.textContent='Saving…';
  const payload={institution_id:member.institution_id,member_id:member.id,verification_type:type.key,status:next.status,reference_value:next.reference_value||null,remarks:next.remarks||null,updated_by:currentProfile.user_id,updated_at:new Date().toISOString()};
  try{
+  if(type.key==='bsg_uid'){
+   const {error:memberError}=await sb.from('bsg_members').update({bsg_uid:next.reference_value||null}).eq('id',member.id);
+   if(memberError)throw memberError;
+  }
   const {error}=await sb.from('member_verification_reviews').upsert(payload,{onConflict:'member_id,verification_type'});if(error)throw error;
   const {error:auditError}=await sb.from('member_verification_audit').insert({institution_id:member.institution_id,member_id:member.id,verification_type:type.key,old_status:previous.status||'not_verified',new_status:next.status,old_reference_value:previous.reference_value||null,new_reference_value:next.reference_value||null,remarks:next.remarks||null,changed_by:currentProfile.user_id});
   if(auditError)throw auditError;
-  await loadVerificationDesk();
+  await loadVerificationDesk();await loadMemberRecords();
  }catch(e){alert('Could not save verification: '+(e.message||'Please check your access and try again.'));button.disabled=false;button.textContent='Save status';}
 }
 async function loadVerificationAudit(){
@@ -489,6 +493,15 @@ async function loadMemberDashboard(){
 document.getElementById('memberSignOut').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 document.getElementById('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);loadSlides();}else{await sb.auth.signOut();showHome();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
+async function loadPublicTickerNotices(){
+ const track=document.querySelector('.official-update-track');if(!track)return;
+ const {data,error}=await sb.from('notices').select('title,published_on,audience').eq('is_published',true).order('published_on',{ascending:false}).limit(12);
+ if(error||!data?.length)return;
+ const links=data.map(n=>{const a=document.createElement('a');a.href='https://www.bsgindia.org/circular.php';a.target='_blank';a.rel='noopener';a.textContent=(n.published_on?new Date(n.published_on+'T00:00:00').toLocaleDateString('en-IN')+' · ':'')+n.title+' ↗';return a;});
+ links.forEach(a=>track.insertBefore(a,track.firstChild));
+ links.forEach(a=>track.append(a.cloneNode(true)));
+}
+
 async function loadPublicSlides(){
  const {data,error}=await sb.from('oyms_homepage_slides').select('*').eq('is_published',true).order('sort_order');
  if(error){console.warn('Homepage slides unavailable',error.message);return;}
@@ -538,7 +551,7 @@ function renderSlideLibrary(){
  [title,caption,link,cbtLabel].forEach(x=>fields.append(x));
  const actions=document.createElement('div');actions.className='slide-actions';
  const btn=(label,fn,cls='')=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b;};
- actions.append(btn('Save edits',async()=>{if(!title.value.trim()||!caption.value.trim()){alert('Each slide needs its own heading and description.');return;}const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,show_in_cbt:cbt.checked,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
+ actions.append(btn('Save edits',async()=>{if(!title.value.trim()||!caption.value.trim()){alert('Each slide needs its own heading and description.');return;}const {error}=await sb.from('oyms_homepage_slides').update({title:title.value.trim(),caption:caption.value.trim(),destination_url:link.value.trim()||null,show_in_cbt:cbt.checked,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();loadPublicTickerNotices();}}));
  actions.append(btn('↑ Move up',()=>moveSlide(index,-1)));actions.append(btn('↓ Move down',()=>moveSlide(index,1)));
  actions.append(btn(slide.is_published?'Unpublish':'Publish',async()=>{const {error}=await sb.from('oyms_homepage_slides').update({is_published:!slide.is_published,updated_at:new Date().toISOString()}).eq('id',slide.id);if(error)alert(error.message);else{await loadSlides();await loadPublicSlides();}}));
  actions.append(btn('Delete',async()=>{if(!confirm('Permanently delete this slide?'))return;const {error}=await sb.from('oyms_homepage_slides').delete().eq('id',slide.id);if(error){alert(error.message);return;}await sb.storage.from('oyms-homepage-slides').remove([slide.media_path]);await loadSlides();await loadPublicSlides();},'delete'));
