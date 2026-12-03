@@ -354,7 +354,7 @@ function renderHero(){
  copy.querySelector('h1').textContent=publicSlides[heroIndex]?.title||'Welcome to BSG OYMS 2.0';
  copy.querySelector('p').textContent=publicSlides[heroIndex]?.caption||'A unified digital workspace for unit records, member services, activities and examinations.';
  const current=publicSlides[heroIndex];if(current?.destination_url){copy.style.cursor='pointer';copy.onclick=()=>window.open(current.destination_url,'_blank','noopener');}else{copy.style.cursor='';copy.onclick=null;}
- if(heroTimer)clearInterval(heroTimer);if(publicSlides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%publicSlides.length;renderHero();},6500);
+ if(heroTimer)clearInterval(heroTimer);if(publicSlides.length>1)heroTimer=setInterval(()=>{heroIndex=(heroIndex+1)%publicSlides.length;renderHero();},7000);
 }
 const pages=[...document.querySelectorAll('.page')],nav=[...document.querySelectorAll('[data-page]')];
 function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));nav.forEach(n=>n.classList.toggle('active',n.dataset.page===id));const active=pages.find(p=>p.id===id);document.getElementById('crumb').textContent=active?.querySelector('h1')?.textContent||'Dashboard';window.scrollTo({top:0,behavior:'smooth'});}
