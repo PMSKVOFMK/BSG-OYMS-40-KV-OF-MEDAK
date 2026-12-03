@@ -59,7 +59,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 </style><style>
 .verification-table select,.verification-table input{min-width:125px;padding:8px;border:1px solid #ddd1e9;border-radius:8px;background:#fff;color:#32115d}.verification-table .save-verification{white-space:nowrap;padding:8px 12px;border:0;border-radius:8px;background:#4b1a7d;color:#fff;cursor:pointer}.verification-table .save-verification:disabled{opacity:.55;cursor:wait}.verification-type-cards{margin-bottom:16px}.verification-queue .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.verification-queue .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.verification-queue .toolbar input{flex:1;min-width:220px}.verification-queue .toolbar select{min-width:180px}.verification-table td{vertical-align:middle}.verification-table .readonly-status{font-weight:700;color:#563080}.verification-queue .tablewrap{overflow:auto}
 .official-update-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;background:#32115d;color:#fff;padding:10px 16px;border-radius:10px;margin:14px 0}.official-update-ticker strong{flex:0 0 auto;color:#ffd76b}.official-update-track{display:flex;gap:32px;white-space:nowrap;animation:sankalpTicker 38s linear infinite}.official-update-track a{color:#fff;text-decoration:none}.official-update-track a:hover{text-decoration:underline;color:#ffd76b}@keyframes sankalpTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.official-update-track{animation:none;overflow-x:auto}}
-</style></head>
+</style><style>.dashboard-bulletins{margin:18px 0}.bulletin-list{display:grid;gap:9px}.bulletin-list a{display:block;padding:10px 12px;border-radius:9px;background:#faf7ff;border:1px solid #eadff4;color:#421b70;text-decoration:none;font-weight:650}.bulletin-list a:hover{border-color:#caa34a}.bulletin-list small{display:block;color:#756b80;font-weight:400;margin-top:4px}</style></head>
 <body>
 <section id="publicHome" class="public-home">
  <header class="home-head">
@@ -195,6 +195,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <button class="verification-stage" type="button" data-open="verification"><span class="stage-number">03</span><b>Official OYMS Update</b><strong id="stageOfficial">—</strong><small>Official update status recorded</small></button>
 <button class="verification-stage" type="button" data-open="verification"><span class="stage-number">04</span><b>Final Approval</b><strong id="stageApproved">—</strong><small>Final approval status recorded</small></button>
 </div>
+<div class="columns dashboard-bulletins"><div class="panel"><div class="sectionhead"><div><h3>Announcements</h3><p>Latest published portal notices</p></div></div><div id="dashboardAnnouncements" class="bulletin-list"><p class="muted">Loading announcements…</p></div></div><div class="panel"><div class="sectionhead"><div><h3>Important Circulars</h3><p>Official organisation resources</p></div></div><div class="bulletin-list"><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">BSG India · Latest Circulars ↗</a><a href="https://www.bsgindia.org/meeting.php" target="_blank" rel="noopener">BSG India · Meeting Notices ↗</a><a href="https://app.kvs.gov.in/" target="_blank" rel="noopener">KVS SAMAGAM ↗</a><a href="https://alumni.kvs.gov.in/" target="_blank" rel="noopener">KVS Alumni Connect ↗</a></div></div></div>
 <div class="sectionhead"><div><h2>Management modules</h2><p>Choose a section to open its workspace.</p></div></div><div class="tiles">
 <div class="module"><div class="mi">✎</div><h3>Sankalp Member Registration</h3><p>Member profile, guardian details, unit placement, progression and document checklist.</p><button data-open="sankalp">Open registration →</button></div>
 <div class="module"><div class="mi">♙</div><h3>Member Data & Verification</h3><p>Category-wise review, BSG UID entry, verification status and final approval workflow.</p><button data-open="members">Open member data →</button></div>
@@ -390,6 +391,15 @@ async function loadVerificationDesk(){
  ]);
  if(mr.error){body.innerHTML='<tr><td colspan="6" class="empty">Unable to load member records: '+safeCell(mr.error.message)+'</td></tr>';return;}
  verificationRows=mr.data||[];verificationReviews=rr.error?[]:(rr.data||[]);
+ const setCount=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
+ const confirmed=verificationReviews.filter(r=>r.status==='confirmed').length;
+ const pending=verificationReviews.filter(r=>r.status!=='confirmed').length;
+ const uidMissing=verificationRows.filter(m=>!String(m.bsg_uid||'').trim()).length;
+ setCount('statReviewCount',pending);setCount('statUidMissing',uidMissing);
+ setCount('stageSubmitted',verificationReviews.filter(r=>r.status==='submitted').length);
+ setCount('stageUidCheck',verificationReviews.filter(r=>r.verification_type==='bsg_uid'&&['in_progress','submitted','confirmed'].includes(r.status)).length);
+ setCount('stageOfficial',verificationReviews.filter(r=>r.verification_type==='oyms_update'&&['submitted','confirmed'].includes(r.status)).length);
+ setCount('stageApproved',confirmed);
  renderVerificationQueue();
  await loadVerificationAudit();
 }
@@ -496,11 +506,12 @@ document.getElementById('signOutBtn').addEventListener('click',async()=>{await s
 sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation').eq('user_id',session.user.id).maybeSingle();if(p&&p.role!=='member'){showPortal(p);loadSlides();}else{await sb.auth.signOut();showHome();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
 async function loadPublicTickerNotices(){
  const track=document.querySelector('.official-update-track');if(!track)return;
- const {data,error}=await sb.from('notices').select('title,published_on,audience').eq('is_published',true).order('published_on',{ascending:false}).limit(12);
+ const {data,error}=await sb.from('notices').select('title,body,published_on,audience').eq('is_published',true).order('published_on',{ascending:false}).limit(12);
  if(error||!data?.length)return;
  const links=data.map(n=>{const a=document.createElement('a');a.href='https://www.bsgindia.org/circular.php';a.target='_blank';a.rel='noopener';a.textContent=(n.published_on?new Date(n.published_on+'T00:00:00').toLocaleDateString('en-IN')+' · ':'')+n.title+' ↗';return a;});
  links.forEach(a=>track.insertBefore(a,track.firstChild));
  links.forEach(a=>track.append(a.cloneNode(true)));
+ const board=document.getElementById('dashboardAnnouncements');if(board){board.replaceChildren();data.slice(0,5).forEach(n=>{const a=document.createElement('a');a.href='https://www.bsgindia.org/circular.php';a.target='_blank';a.rel='noopener';const title=document.createElement('span');title.textContent=n.title;const meta=document.createElement('small');meta.textContent=(n.published_on?new Date(n.published_on+'T00:00:00').toLocaleDateString('en-IN')+' · ':'')+(n.audience||'All');a.append(title,meta);board.append(a);});}
 }
 
 async function loadPublicSlides(){
