@@ -71,9 +71,14 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 .hero-copy p{max-width:780px;margin:0 auto;font-size:clamp(13px,1.25vw,16px);line-height:1.5;overflow-wrap:anywhere}
 .hero-copy small{font-size:clamp(10px,1vw,13px);line-height:1.35}
 @media(max-width:600px){.home-hero{min-height:260px}.hero-copy{padding:24px 18px 58px}.hero-copy h1{font-size:clamp(22px,6vw,30px)}.hero-copy h1.is-long-title{font-size:clamp(19px,5vw,25px)}.hero-copy p{font-size:13px}}
+</style><style>
+.skip-to-content{position:absolute;left:12px;top:-60px;z-index:10000;padding:10px 14px;border-radius:8px;background:#fff;color:#222;font-weight:700;box-shadow:0 3px 12px #0003}
+.skip-to-content:focus{top:10px}
+.public-nav a:focus-visible,.home-login:focus-visible,.hero-slide-arrows button:focus-visible{outline:3px solid #f3a33c;outline-offset:3px}
 </style></head>
 <body>
 <section id="publicHome" class="public-home">
+ <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><div class="sankalp-mark">SANKALP <span>2.0</span></div><div><b>UNIT MANAGEMENT &amp; LEARNING PORTAL</b><small>Bharat Scouts &amp; Guides · Digital Workspace</small></div></div>
   <div style="display:flex;gap:9px;align-items:center"><button class="home-login" id="openCircularPopup">CIRCULARS &amp; NOTICES</button><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
@@ -86,7 +91,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
   <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
  </div>
  <nav class="public-nav" aria-label="Main navigation">
-  <a href="#publicHome">Home</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#activities">Activities</a><a href="#events">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
+  <a href="#publicHome">Home</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#homeActivities">Activities</a><a href="#homeEvents">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
  </nav>
 <section class="home-section samagam-quicklinks" aria-label="Quick access"><div class="home-section-head"><h2>Official Links &amp; Meetings</h2><p>Direct links to official BSG and KVS services, circulars and meeting information</p></div><div class="home-section-grid"><a class="home-info-card" href="#homeNotices"><b>📢 Notices &amp; Circulars</b><p>Portal updates and official BSG circulars</p></a><a class="home-info-card" href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./"><b>📝 CBT Examination</b><p>Open the computer-based examination portal</p></a><a class="home-info-card" href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener"><b>⚜ BSG Circulars</b><p>Official national circulars and instructions</p></a><a class="home-info-card" href="https://samvaad.kvs.gov.in/get-app.html" target="_blank" rel="noopener"><b>💬 KVS Samvaad</b><p>Open the KVS Samvaad app information page</p></a><a class="home-info-card" href="https://www.bsgindia.org/meeting.php" target="_blank" rel="noopener"><b>🗓 BSG Official Meetings</b><p>Meeting notices, schedules and proceedings published by BSG India</p></a><a class="home-info-card" href="https://www.bsgindia.org/" target="_blank" rel="noopener"><b>🌐 BSG India</b><p>Visit the national organisation website</p></a></div></section>
  <div class="official-update-ticker" role="region" aria-label="Official updates"><strong>📢 OFFICIAL UPDATES</strong><div class="official-update-track"><a href="https://www.bsgindia.org/" target="_blank" rel="noopener">BSG India · National notices and updates ↗</a><a href="https://www.bsgindia.org/meeting.php" target="_blank" rel="noopener">BSG meeting notices and proceedings ↗</a><a href="https://app.kvs.gov.in/" target="_blank" rel="noopener">KVS SAMAGAM · Official portal ↗</a><a href="https://alumni.kvs.gov.in/" target="_blank" rel="noopener">KVS Alumni Connect ↗</a><a href="https://www.bsgindia.org/" target="_blank" rel="noopener">BSG India · National notices and updates ↗</a><a href="https://www.bsgindia.org/meeting.php" target="_blank" rel="noopener">BSG meeting notices and proceedings ↗</a><a href="https://app.kvs.gov.in/" target="_blank" rel="noopener">KVS SAMAGAM · Official portal ↗</a><a href="https://alumni.kvs.gov.in/" target="_blank" rel="noopener">KVS Alumni Connect ↗</a></div></div><section class="home-section" id="homeGallery">
@@ -112,7 +117,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
    <article class="home-info-card"><b>Progression</b><p>Learning milestones and personal development through the programme.</p></article>
   </div>
  </section>
- <section class="home-section" id="activities">
+ <section class="home-section" id="homeActivities">
   <div class="home-section-head"><h2>Activities and Service</h2><p>Meetings, camps, skills, community projects and celebrations.</p></div>
   <div class="home-section-grid">
    <article class="home-info-card"><b>Unit Activities</b><p>Organise and record unit and patrol activities.</p></article>
@@ -120,7 +125,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
    <article class="home-info-card"><b>Skills and Camps</b><p>Build practical skills through guided learning and outdoor experiences.</p></article>
   </div>
  </section>
- <section class="home-section" id="events">
+ <section class="home-section" id="homeEvents">
   <div class="home-section-head"><h2>Events and Announcements</h2><p>Important programme updates and upcoming activities will be shared here.</p></div>
   <div class="home-gallery-note">Please check the Notices section and official BSG circulars for confirmed event information.</div>
  </section>
