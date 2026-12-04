@@ -655,16 +655,23 @@ async function loadVerificationDesk(){
   sb.from('member_verification_reviews').select('id,institution_id,member_id,verification_type,status,reference_value,remarks,updated_at')
  ]);
  if(mr.error){body.innerHTML='<tr><td colspan="6" class="empty">Unable to load member records: '+safeCell(mr.error.message)+'</td></tr>';return;}
- verificationRows=mr.data||[];verificationReviews=rr.error?[]:(rr.data||[]);
+ if(rr.error){
+  body.innerHTML='<tr><td colspan="6" class="empty">Verification review records could not be loaded. No status has been assumed. '+safeCell(rr.error.message)+'</td></tr>';
+  const audit=document.getElementById('verificationAuditBody');if(audit)audit.innerHTML='<tr><td colspan="6" class="empty">Verification history is unavailable until the review records load.</td></tr>';
+  return;
+ }
+ verificationRows=mr.data||[];verificationReviews=rr.data||[];
  const setCount=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
- const confirmed=verificationReviews.filter(r=>r.status==='confirmed').length;
- const pending=verificationReviews.filter(r=>r.status!=='confirmed').length;
+ const pending=verificationReviews.filter(r=>!['confirmed','rejected'].includes(r.status)).length;
  const uidMissing=verificationRows.filter(m=>!String(m.bsg_uid||'').trim()).length;
+ const uidChecked=new Set(verificationReviews.filter(r=>r.verification_type==='bsg_uid'&&['in_progress','submitted','confirmed'].includes(r.status)).map(r=>r.member_id));
+ const officialDone=new Set(verificationReviews.filter(r=>r.verification_type==='oyms_update'&&['submitted','confirmed'].includes(r.status)).map(r=>r.member_id));
+ const finalApproved=verificationRows.filter(m=>String(m.status||'').toLowerCase()==='approved').length;
  setCount('statReviewCount',pending);setCount('statUidMissing',uidMissing);
- setCount('stageSubmitted',verificationReviews.filter(r=>r.status==='submitted').length);
- setCount('stageUidCheck',verificationReviews.filter(r=>r.verification_type==='bsg_uid'&&['in_progress','submitted','confirmed'].includes(r.status)).length);
- setCount('stageOfficial',verificationReviews.filter(r=>r.verification_type==='oyms_update'&&['submitted','confirmed'].includes(r.status)).length);
- setCount('stageApproved',confirmed);
+ setCount('stageSubmitted',verificationRows.length);
+ setCount('stageUidCheck',uidChecked.size);
+ setCount('stageOfficial',officialDone.size);
+ setCount('stageApproved',finalApproved);
  renderVerificationQueue();
  await loadVerificationAudit();
 }
@@ -686,7 +693,7 @@ function renderVerificationQueue(){
  if(!output.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No verification items match this filter.';tr.append(td);body.append(tr);}
  output.forEach(({m,t,r})=>{
   const tr=document.createElement('tr');
-  const who=document.createElement('td');who.textContent=(m.full_name||'—')+' · '+(m.section||'—')+' · Patrol '+(m.patrol_id||'—');tr.append(who);
+  const who=document.createElement('td');who.textContent=(m.full_name||'—')+' · '+(m.section||'—')+' · '+(m.status||'Pending');tr.append(who);
   const type=document.createElement('td');type.textContent=t.label;tr.append(type);
   const refTd=document.createElement('td'),statusTd=document.createElement('td'),remarksTd=document.createElement('td'),actionTd=document.createElement('td');
   const ref=document.createElement('input');ref.value=r.reference_value||'';ref.placeholder=t.key==='bsg_uid'?'BSG UID':t.key==='urn'?'URN number':'Reference / update ID';ref.disabled=!canEditVerification();refTd.append(ref);
@@ -717,7 +724,7 @@ async function loadVerificationAudit(){
  const body=document.getElementById('verificationAuditBody');if(!body)return;
  const {data,error}=await sb.from('member_verification_audit').select('member_id,verification_type,old_status,new_status,remarks,changed_at').order('changed_at',{ascending:false}).limit(100);
  body.replaceChildren();
- if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Audit history is unavailable for this login role.';tr.append(td);body.append(tr);return;}
+ if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Audit history could not be loaded: '+(error.message||'access unavailable');tr.append(td);body.append(tr);return;}
  const names=new Map(verificationRows.map(m=>[m.id,m.full_name]));
  (data||[]).forEach(r=>{const tr=document.createElement('tr');[new Date(r.changed_at).toLocaleString(),names.get(r.member_id)||'Member',verificationTypes.find(t=>t.key===r.verification_type)?.label||r.verification_type,statusLabel(r.old_status),statusLabel(r.new_status),r.remarks||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=safeCell(v);tr.append(td);});body.append(tr);});
  if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No saved status changes yet.';tr.append(td);body.append(tr);}
