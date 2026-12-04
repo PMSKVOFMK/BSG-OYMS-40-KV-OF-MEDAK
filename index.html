@@ -600,7 +600,7 @@ document.getElementById('openCircularPopup')?.addEventListener('click',showCircu
 document.getElementById('closeCircularPopup')?.addEventListener('click',hideCircularPopup);
 document.getElementById('dismissCircularPopup')?.addEventListener('click',hideCircularPopup);
 circularPopup?.addEventListener('click',e=>{if(e.target===circularPopup)hideCircularPopup();});
-setTimeout(()=>{if(!sessionStorage.getItem('sankalp_notice_seen')){showCircularPopup();sessionStorage.setItem('sankalp_notice_seen','1');}},1200);
+// Do not automatically open a popup on the public homepage.
 document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
@@ -944,6 +944,6 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();await loadPublicTickerNotices();await loadPublicPopupNotice();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script></body></html>
