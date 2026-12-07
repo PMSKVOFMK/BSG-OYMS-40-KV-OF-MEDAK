@@ -963,9 +963,9 @@ boot();
   installButton.setAttribute('aria-label', 'Install this portal as an app');
   installButton.style.cssText = 'border:0;border-radius:9px;padding:11px 17px;background:#40117d;color:#fff;font:800 13px system-ui;cursor:pointer;white-space:nowrap';
   installPanel.append(installCopy, installButton);
-  const placement = document.querySelector('.portal-news-strip') || document.querySelector('.official-update-ticker');
+  const placement = document.getElementById('homeHero');
   if (placement) placement.insertAdjacentElement('afterend', installPanel);
-  else document.querySelector('main')?.append(installPanel);
+  else document.body.insertBefore(installPanel, document.body.firstChild);
   if (window.matchMedia('(display-mode: standalone)').matches) installPanel.hidden = true;
   window.addEventListener('beforeinstallprompt', event => {
     event.preventDefault();
