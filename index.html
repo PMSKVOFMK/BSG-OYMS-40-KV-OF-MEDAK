@@ -800,7 +800,7 @@ document.getElementById('exportSessionCsv')?.addEventListener('click',()=>{const
 
 async function loadMemberDashboard(){
  const msg=document.getElementById('memberLoadMessage');msg.textContent='Loading your membership record…';
- const {data,error}=await sb.from('bsg_members').select('id,institution_id,full_name,bsg_uid,section,rank,status,date_of_birth,email,contact_no,urn,candidate_number,is_verified,is_frozen,oyms_updated').eq('user_id',currentProfile.user_id).single();
+ const {data,error}=await sb.from('bsg_members').select('id,institution_id,full_name,bsg_uid,section,rank,status,date_of_birth,email,contact_no,urn,candidate_number,is_verified,is_frozen,oyms_updated,unfreeze_request').eq('user_id',currentProfile.user_id).single();
  if(error||!data){msg.textContent='No member record is linked to this login yet. Please contact your Unit Leader or Admin.';return;}
  currentMemberRecord=data;const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value||'—';};
  put('memberWelcome','Welcome, '+(data.full_name||'Member'));put('myName',data.full_name);put('myUid',data.bsg_uid||'Not assigned');put('myUrn',data.urn||'Pending');put('myCandidateNumber',data.candidate_number||'—');put('myVerification',data.is_verified?'✓ Verified':'Awaiting verification');put('myOymsStatus',data.oyms_updated?'✓ OYMS Updated':'OYMS Pending');put('mySection',data.section);put('myRank',data.rank);put('myStatus',data.status);put('myDob',data.date_of_birth);put('myEmail',data.email);put('myPhone',data.contact_no);
