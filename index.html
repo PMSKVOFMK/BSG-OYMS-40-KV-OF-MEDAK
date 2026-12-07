@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head>
+<html lang="en"><head><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#35106f"><title>BSG OYMS 2.0 | Organisation & Youth Management System</title>
 <style>
@@ -946,4 +946,34 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
 });
 async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
-</script></body></html>
+</script><script>
+(() => {
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(err => console.warn('PWA service worker unavailable:', err)));
+  }
+  let deferredInstall = null;
+  const installButton = document.createElement('button');
+  installButton.type = 'button';
+  installButton.textContent = 'Install App';
+  installButton.setAttribute('aria-label', 'Install this portal as an app');
+  installButton.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9998;border:0;border-radius:999px;padding:12px 17px;background:#40117d;color:#fff;font:700 13px system-ui;box-shadow:0 6px 22px #0003;display:none;cursor:pointer';
+  document.body.appendChild(installButton);
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstall = event;
+    installButton.style.display = 'block';
+  });
+  installButton.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    await deferredInstall.userChoice;
+    deferredInstall = null;
+    installButton.style.display = 'none';
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstall = null;
+    installButton.style.display = 'none';
+  });
+})();
+</script>
+</body></html>
