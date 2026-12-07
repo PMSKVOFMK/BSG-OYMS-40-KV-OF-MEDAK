@@ -1,0 +1,19 @@
+{
+  "name": "SANKALP OYMS 2.0",
+  "short_name": "S2",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f4fb",
+  "theme_color": "#40117d",
+  "description": "Installable SANKALP OYMS 2.0 Organisation and Youth Management System.",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
