@@ -1250,6 +1250,7 @@ boot();
  <div class="ud-smallprint">Internal school-unit member details updation drive. This is not a new membership registration. Submit only once for each existing member. If you need help, contact your Scout / Guide in-charge through the school.</div>
  </section>`;
  hero.insertAdjacentElement('afterend',drive);
+ if(location.hash==='#updationDrive'||new URLSearchParams(location.search).get('form')==='1'){setTimeout(()=>drive.scrollIntoView({behavior:'smooth',block:'start'}),250);}
  const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
  category.addEventListener('change',()=>{unit.replaceChildren();const o=document.createElement('option');o.value=category.value==='Scout'?'Alluri':category.value==='Guide'?'Sarojini':'';o.textContent=category.value==='Scout'?'Alluri (Scout Troop)':category.value==='Guide'?'Sarojini (Guide Company)':'Select category first';unit.append(o);});
  const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
