@@ -1276,13 +1276,13 @@ boot();
     primary_email:String(fd.get('primary_email')||'').trim()||null,secondary_email:String(fd.get('secondary_email')||'').trim()||null,emergency_email:String(fd.get('emergency_email')||'').trim()||null,
     patrol_name:String(fd.get('patrol_name')||'').trim()||null,patrol_leader_name:String(fd.get('patrol_leader_name')||'').trim()||null,bsg_uid:String(fd.get('bsg_uid')||'').trim()||null,parent_guardian_consent:true,status:'Pending'
    };
-   const saved=await sb.from('member_updation_submissions').insert(payload).select('reference_code').single();
+   const saved=await sb.rpc('submit_member_updation_submission',{p_submission:payload});
    if(saved.error)throw saved.error;
-   const reference=saved.data.reference_code;
+   const reference=saved.data;
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
    setResult('Submission successful. Your temporary Vidyalaya Scout / Guide Registration Number is '+reference+'. Please keep it safely. The school / registration team will manually verify and update the existing OYMS record.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(err){console.error('Member updation submission failed',err);setResult('Your form could not be submitted. Please check your internet connection and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
+  }catch(err){console.error('Member updation submission failed',err);const duplicate=err?.code==='23505';setResult(duplicate?'A submission with this BSG UID or School Admission Number already exists. Please contact the Scout / Guide in-charge instead of submitting again.':'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
  });
 })();
