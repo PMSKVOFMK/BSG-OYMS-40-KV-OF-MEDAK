@@ -1,4 +1,4 @@
-const CACHE_NAME = 's2-pwa-shell-v2';
+const CACHE_NAME = 's2-pwa-shell-v3';
 const SHELL_FILES = ['./', './index.html'];
 
 self.addEventListener('install', event => {
