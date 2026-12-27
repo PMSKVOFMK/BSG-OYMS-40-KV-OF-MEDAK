@@ -88,10 +88,10 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 /* Clean, image-first homepage slideshow: no HTML text printed over uploaded artwork. */
 .home-hero.has-published-slides .hero-copy{display:none!important}
 .home-hero.has-published-slides:after{background:linear-gradient(90deg,#09274718,#174b7b08)}
-.home-hero .hero-media{object-fit:cover;object-position:center}
+.home-hero .hero-media{object-fit:contain;object-position:center;background:linear-gradient(120deg,#12365e,#2875a5)}
 </style><style>
 /* Keep uploaded slideshow media in its original, unmirrored orientation. */
-#homeHero .hero-media,#homeHero img,#homeHero video{transform:none!important;-webkit-transform:none!important;scale:1!important;direction:ltr!important;image-orientation:from-image;object-fit:cover;object-position:center}
+#homeHero .hero-media,#homeHero img,#homeHero video{transform:none!important;-webkit-transform:none!important;scale:1!important;direction:ltr!important;image-orientation:from-image;object-fit:contain;object-position:center;background:linear-gradient(120deg,#12365e,#2875a5)}
 </style><style>
 /* Samvaad communication and notification centre */
 .top-notify{border:1px solid #e5dced;background:#fff;color:#40117d;border-radius:10px;padding:8px 11px;font-weight:900;font-size:11px;display:flex;align-items:center;gap:7px}
@@ -197,7 +197,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <div class="login-card">
   <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <div class="login-brand"><img src="./assets/sankalp-logo.webp" alt="SANKALP 2.0 logo"><span>SANKALP OYMS 2.0</span></div><label for="loginRole">Login type</label>
-  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="registration_keeper">Registration Keeper</option></select>
+  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="registration_keeper">Registration Keeper</option><option value="unit_leader">Unit Leader</option><option value="patrol_leader">Patrol Leader</option><option value="member">Student / Member</option></select>
   <label for="loginEmail">Seven-digit Login ID / Email</label><input id="loginEmail" type="text" inputmode="numeric" autocomplete="username" placeholder="Enter Login ID or registered email">
   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
   <div class="login-actions"><button id="signInBtn">Sign In</button><button class="back" id="backHome">Back</button></div>
@@ -986,7 +986,7 @@ function renderSlideLibrary(){
  slides.forEach((slide,index)=>{
  const card=document.createElement('article');card.className='slide-card';
  const url=sb.storage.from('oyms-homepage-slides').getPublicUrl(slide.media_path).data.publicUrl;
- const media=slide.media_type.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=url;if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}else media.alt=slide.title;
+ const media=slide.media_type.startsWith('video/')?document.createElement('video'):document.createElement('img');media.src=url;if(media.tagName==='VIDEO'){media.controls=true;media.muted=true;}else{media.alt=slide.title;media.style.objectFit='contain';}
  const right=document.createElement('div'),fields=document.createElement('div');fields.className='slide-fields';
  const title=document.createElement('input');title.value=slide.title;title.maxLength=90;title.setAttribute('aria-label','Slide title');
  const caption=document.createElement('input');caption.value=slide.caption||'';caption.maxLength=180;caption.required=true;caption.placeholder='Distinct description for this slide';
@@ -1004,15 +1004,34 @@ function renderSlideLibrary(){
  });
 }
 async function moveSlide(index,delta){const target=index+delta;if(target<0||target>=slides.length)return;const a=slides[index],b=slides[target];const {error}=await sb.from('oyms_homepage_slides').update({sort_order:b.sort_order}).eq('id',a.id);if(error){alert(error.message);return;}const {error:e2}=await sb.from('oyms_homepage_slides').update({sort_order:a.sort_order}).eq('id',b.id);if(e2){alert(e2.message);return;}await loadSlides();await loadPublicSlides();}
+async function optimiseHomepageSlideImage(file){
+ const MAX_BYTES=1500*1024,MAX_EDGE=1600;
+ let bitmap;try{bitmap=await createImageBitmap(file);}catch(e){throw new Error('This image could not be opened. Please choose a JPG, PNG or WebP image.');}
+ let scale=Math.min(1,MAX_EDGE/Math.max(bitmap.width,bitmap.height));
+ let width=Math.max(1,Math.round(bitmap.width*scale)),height=Math.max(1,Math.round(bitmap.height*scale));
+ let blob=null;
+ for(let pass=0;pass<7;pass++){
+  const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
+  const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
+  for(let quality=.9;quality>=.5;quality-=.1){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=MAX_BYTES){bitmap.close();return blob;}}
+  width=Math.max(640,Math.round(width*.82));height=Math.max(360,Math.round(height*.82));
+ }
+ bitmap.close();if(blob&&blob.size<=2*1024*1024)return blob;
+ throw new Error('This image is unusually large. Please choose another image.');
+}
 if(slideForm)slideForm.addEventListener('submit',async e=>{
  e.preventDefault();if(!currentProfile||currentProfile.role!=='super_admin'){alert('Only the Super Admin can upload homepage slides.');return;}
  const fd=new FormData(slideForm),file=fd.get('media');if(!String(fd.get('title')||'').trim()||!String(fd.get('caption')||'').trim()){alert('Enter a distinct heading and description for this slide.');return;}if(!file||!file.size)return;
  if(file.size>12*1024*1024){alert('Please choose media smaller than 12 MB.');return;}
  const allowed=['image/png','image/jpeg','image/webp','video/mp4','video/webm'];if(!allowed.includes(file.type)){alert('Use JPG, PNG, WebP, MP4 or WebM.');return;}
- const path=crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
- const {error:upErr}=await sb.storage.from('oyms-homepage-slides').upload(path,file,{contentType:file.type,upsert:false});if(upErr){alert('Upload failed: '+upErr.message);return;}
+ let uploadFile=file;
+ if(file.type.startsWith('image/')){try{uploadFile=await optimiseHomepageSlideImage(file);}catch(optError){alert(optError.message||'Could not optimise this image.');return;}}
+ const safeBase=file.name.replace(/\.[^.]+$/,'').replace(/[^a-zA-Z0-9._-]/g,'_');
+ const path=crypto.randomUUID()+'-'+safeBase+(uploadFile===file?'.'+(file.name.split('.').pop()||'bin'):'.jpg');
+ const uploadType=uploadFile===file?file.type:'image/jpeg';
+ const {error:upErr}=await sb.storage.from('oyms-homepage-slides').upload(path,uploadFile,{contentType:uploadType,upsert:false});if(upErr){alert('Upload failed: '+upErr.message);return;}
  const {data:existing}=await sb.from('oyms_homepage_slides').select('sort_order').order('sort_order',{ascending:false}).limit(1);
- const {error}=await sb.from('oyms_homepage_slides').insert({title:String(fd.get('title')).trim(),caption:String(fd.get('caption')||'').trim(),destination_url:String(fd.get('link')||'').trim()||null,media_path:path,media_type:file.type,sort_order:(existing?.[0]?.sort_order??-1)+1,is_published:false,show_in_cbt:fd.get('show_in_cbt')==='yes',created_by:currentProfile.user_id});
+ const {error}=await sb.from('oyms_homepage_slides').insert({title:String(fd.get('title')).trim(),caption:String(fd.get('caption')||'').trim(),destination_url:String(fd.get('link')||'').trim()||null,media_path:path,media_type:uploadType,sort_order:(existing?.[0]?.sort_order??-1)+1,is_published:false,show_in_cbt:fd.get('show_in_cbt')==='yes',created_by:currentProfile.user_id});
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
@@ -1062,8 +1081,6 @@ boot();
 </script>
 
 <style id="updation-drive-styles">
-#goLogin{display:none!important}
-#publicHome>*:not(.home-head):not(#homeHero):not(#updationDrive):not([aria-label='Install app']){display:none!important}
 #publicHome>.notice-overlay{display:none!important}
 #publicHome>.home-hero .values-strip{display:none!important}
 #updationDrive{width:min(1000px,calc(100% - 24px));margin:22px auto 34px;background:#fff;border:1px solid #e6deef;border-radius:18px;box-shadow:0 8px 30px #32115d12;overflow:hidden;color:#251a35}
