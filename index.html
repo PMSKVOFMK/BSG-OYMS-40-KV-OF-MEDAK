@@ -402,7 +402,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 </div>
 <div class="panel" style="margin-top:14px"><h3>Registration staff progress</h3><div id="adminUpdStaffProgress" class="muted">Loading staff progress…</div></div>
 <div class="panel" style="margin:14px 0">
-<div class="sectionhead"><div><h2>Drive submissions</h2><p>Search by reference or member name and filter the queue.</p></div><button class="btn light" id="refreshAdminUpdation" type="button">Refresh</button></div>
+<div class="sectionhead"><div><h2>Drive submissions</h2><p>Search by reference or member name and filter the queue.</p></div><div class="toolbar"><button class="btn light" id="adminExportExcel" type="button">Download Excel</button><button class="btn light" id="adminExportPdf" type="button">Download All PDF</button><button class="btn light" id="refreshAdminUpdation" type="button">Refresh</button></div></div>
 <div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px">
 <div class="field"><label for="adminUpdSearch">Search</label><input id="adminUpdSearch" type="search" placeholder="Name or UPD reference"></div>
 <div class="field"><label for="adminUpdStatus">Status</label><select id="adminUpdStatus"><option value="all">All statuses</option><option>Pending</option><option>Under Verification</option><option>Completed</option></select></div>
@@ -415,7 +415,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section class="page" id="updation"><div class="pagehead"><div><h1>Registration Staff &amp; Member Updation Desk</h1><p>Manage Registration Updation Member accounts and review the drive records permitted for your role.</p></div><button class="btn light" id="keeperBackToAdmin" type="button">← Back to Admin Dashboard</button></div>
 <div class="panel" id="keeperCreatePanel" style="margin-bottom:14px" hidden><h3>Create Registration Keeper Account</h3><p class="muted">Admin / Super Admin only. A unique seven-digit Login ID is generated. Share the initial password privately.</p>
 <form id="keeperAccountForm" class="formgrid"><div class="field"><label>Registration Keeper full name *</label><input name="full_name" required maxlength="120"></div><div class="field" id="keeperInstitutionWrap"><label>Institution *</label><select name="institution_id" id="keeperInstitution" required><option value="">Loading institutions…</option></select></div><div class="field"><label>Registration Keeper photograph *</label><input name="keeper_photo" id="keeperPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><div class="help">Photo is automatically resized and compressed to 500 KB maximum. It will display in a neat, fixed-size profile frame.</div><img id="keeperPhotoPreview" alt="Registration Keeper photo preview" hidden style="width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid #ddd4e9;margin-top:8px"></div><div class="field"><label>Initial password *</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field full"><button class="btn" id="createKeeperAccount" type="submit">Create Registration Keeper</button><div class="help" id="keeperAccountResult" role="status"></div></div></form></div>
-<div class="sectionhead"><div><h2>Submitted Member Records</h2><p>Only records within your authorised institution are displayed.</p></div><button class="btn light" id="reloadUpdationDesk" type="button">Refresh records</button></div>
+<div class="sectionhead"><div><h2>Submitted Member Records</h2><p>Only records within your authorised institution are displayed.</p></div><div class="toolbar"><button class="btn light" id="deskExportExcel" type="button">Download Excel</button><button class="btn light" id="deskExportPdf" type="button">Download All PDF</button><button class="btn light" id="reloadUpdationDesk" type="button">Refresh records</button></div></div>
 <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Member</th><th>Category / Unit</th><th>Submitted</th><th>Status</th><th>Action</th></tr></thead><tbody id="updationRows"><tr><td colspan="6" class="empty">Loading submissions…</td></tr></tbody></table></div>
 <div class="callout" style="margin-top:14px">Part A is the submitted Office Copy. This desk records processing status. The internal Part B Record Copy and automatic assignment workflow remain separate future steps.</div></section>
 <section class="page" id="settings"><div class="pagehead"><h1>Roles, Access & Settings</h1><p>Four-tier management access model.</p></div><div class="rolegrid"><div class="role"><b>Super Admin</b><span>Full portal control, role management, circulars/gallery, category edits, final approval and record unlock.</span></div><div class="role"><b>Admin</b><span>Member verification, UID checks, reports and authorised operational management.</span></div><div class="role"><b>Troop / Company / Pack / Flock Leader</b><span>Unit and member oversight, leader-managed submissions and monthly status review.</span></div><div class="role"><b>Patrol Leader / Sixer</b><span>Enter candidate/member details and submit monthly continuation updates.</span></div></div><div class="callout" style="margin-top:14px">Regular members do not receive separate portal logins. Super Admin creates Admin accounts; Admin creates Patrol Leader / Sixer accounts. Each leader receives an initial password and must complete their own profile at first login.</div><div class="panel" style="margin-top:14px"><h2>Create Admin Account</h2><p class="muted">Super Admin only · one Admin account is assigned to one institution.</p><form id="adminAccountForm" class="formgrid"><div class="field"><label>Admin full name *</label><input name="full_name" required></div><div class="field"><label>Institution *</label><select name="institution_id" id="adminInstitution" required><option value="">Loading institutions…</option></select></div><div class="field"><label>Login ID (email format) *</label><input name="login_id" type="email" required autocomplete="off"></div><div class="field"><label>Initial password *</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field full"><button class="btn" id="createAdminAccount" type="submit">Create Admin Account</button><div class="help" id="adminAccountResult" role="status"></div></div></form></div></section>
@@ -604,12 +604,13 @@ async function requirePatrolLeaderProfile(profile){
 }
 
 
+let updationDeskCache=[];
 async function loadUpdationDesk(){
  const body=document.getElementById('updationRows');if(!body||!currentProfile||!['super_admin','institution_admin','registration_keeper'].includes(currentProfile.role))return;
  const panel=document.getElementById('keeperCreatePanel');if(panel)panel.hidden=!['super_admin','institution_admin'].includes(currentProfile.role);
  const wrap=document.getElementById('keeperInstitutionWrap'),institutionSelect=document.getElementById('keeperInstitution');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';if(institutionSelect){institutionSelect.disabled=currentProfile.role!=='super_admin';institutionSelect.required=currentProfile.role==='super_admin';}
  const {data,error}=await sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).limit(500);
- body.replaceChildren();
+ updationDeskCache=data||[];window.updationDeskCache=updationDeskCache;body.replaceChildren();
  if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Could not load records: '+error.message;tr.append(td);body.append(tr);return;}
  if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No records are currently assigned to your account.';tr.append(td);body.append(tr);return;}
  data.forEach(rec=>{
@@ -619,6 +620,7 @@ async function loadUpdationDesk(){
   const actionCell=document.createElement('td');
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='View submitted details';details.append(summary);
   const fields=[['School',rec.school_name],['DOB',rec.date_of_birth],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
+  const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.marginTop='8px';pdf.textContent='Download this form (PDF)';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));actionCell.append(pdf);
   const info=document.createElement('div');info.style.cssText='white-space:normal;min-width:260px;max-width:420px;padding:10px;background:#faf7ff;border-radius:8px;margin-top:8px;font-size:11px;line-height:1.7';
   fields.forEach(([k,v])=>{const line=document.createElement('div');line.textContent=k+': '+(v||'—');info.append(line);});details.append(info);actionCell.append(details);
   if(currentProfile.role==='registration_keeper'&&rec.status!=='Completed'){
@@ -636,12 +638,12 @@ async function loadAdminUpdationDashboard(){
  const body=document.getElementById('adminUpdRows');if(!body||!currentProfile||!['super_admin','institution_admin'].includes(currentProfile.role))return;
  body.innerHTML='<tr><td colspan="6" class="empty">Loading submissions…</td></tr>';
  const [{data,error},{data:staff,error:staffError}]=await Promise.all([
-  sb.from('member_updation_submissions').select('id,reference_code,first_name,middle_name,last_name,member_category,unit_name,created_at,status,assigned_to').order('created_at',{ascending:false}).limit(1000),
+  sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).limit(1000),
   sb.rpc('list_member_updation_staff')
  ]);
  if(error){body.innerHTML='<tr><td colspan="6" class="empty">Could not load submissions: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';return;}
  if(staffError){body.innerHTML='<tr><td colspan="6" class="empty">Could not load registration staff. '+staffError.message+'</td></tr>';return;}
- adminUpdationCache=data||[];updationKeepers=staff||[];
+ adminUpdationCache=data||[];window.adminUpdationCache=adminUpdationCache;updationKeepers=staff||[];
  const count=status=>adminUpdationCache.filter(x=>x.status===status).length;
  document.getElementById('adminUpdTotal').textContent=adminUpdationCache.length;
  document.getElementById('adminUpdPending').textContent=count('Pending');
@@ -662,6 +664,7 @@ function renderAdminUpdationRows(){
   [rec.reference_code,name,(rec.member_category||'—')+' · '+(rec.unit_name||'—'),new Date(rec.created_at).toLocaleDateString('en-IN')].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td);});
   const statusCell=document.createElement('td');statusCell.textContent=rec.status||'Pending';tr.append(statusCell);
   const action=document.createElement('td'),select=document.createElement('select');select.style.maxWidth='180px';
+  const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.margin='6px';pdf.textContent='Individual PDF';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));action.append(pdf);
   const blank=document.createElement('option');blank.value='';blank.textContent='Select registration staff';select.append(blank);
   updationKeepers.forEach(k=>{const o=document.createElement('option');o.value=k.user_id;o.textContent=k.full_name+' · '+k.login_id;select.append(o);});
   select.value=rec.assigned_to||'';action.append(select);
@@ -1360,4 +1363,50 @@ boot();
 })();
 </script>
 
+
+<script>
+/* Local-only exports for the temporary Member Details Updation drive.
+   PDF uses the browser print-to-PDF dialog; Excel is SpreadsheetML .xls,
+   opened directly by Microsoft Excel. No submission data is sent to a third party. */
+(() => {
+ const exportFields=[
+  ['reference_code','Temporary Registration Number'],['session','Session'],['created_at','Submission Date'],
+  ['status','Status'],['school_name','School / Institution'],['unit_address','Unit Address'],
+  ['member_category','Membership Category'],['unit_name','Troop / Company'],['first_name','First Name'],
+  ['middle_name','Middle Name'],['last_name','Last Name'],['nickname','Nickname'],['date_of_birth','Date of Birth'],
+  ['blood_group','Blood Group'],['gender','Gender'],['class_section','Class / Section'],['admission_number','Admission Number'],
+  ['father_name',"Father's Name"],['father_occupation',"Father's Occupation"],['father_contact',"Father's Contact"],
+  ['mother_name',"Mother's Name"],['mother_occupation',"Mother's Occupation"],['mother_contact',"Mother's Contact"],
+  ['residential_address','Residential Address'],['state','State'],['district','District'],['town_village','Town / Village'],['pin_code','PIN Code'],
+  ['primary_mobile','Primary Mobile'],['alternate_mobile','Alternate Mobile'],['emergency_contact','Emergency Contact'],
+  ['emergency_person','Emergency Contact Person'],['emergency_relationship','Emergency Relationship'],
+  ['primary_email','Primary Email'],['secondary_email','Secondary Email'],['emergency_email','Emergency Email'],
+  ['patrol_name','Patrol Name'],['patrol_leader_name','Patrol Leader'],['bsg_uid','Existing BSG UID'],
+  ['assigned_to','Assigned Registration Member'],['assigned_at','Assigned At'],['completed_by','Completed By'],['completed_at','Completed At']
+ ];
+ const safe=v=>v===null||v===undefined||v===''?'—':String(v);
+ const xml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+ function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+ function downloadUpdationExcel(rows,name){
+  if(!rows?.length){alert('There are no submissions to export.');return;}
+  const headers=exportFields.map(x=>x[1]);
+  const rowXml=rows.map(rec=>'<Row>'+exportFields.map(([key])=>'<Cell><Data ss:Type="String">'+xml(safe(rec[key]))+'</Data></Cell>').join('')+'</Row>').join('');
+  const head='<Row>'+headers.map(h=>'<Cell><Data ss:Type="String">'+xml(h)+'</Data></Cell>').join('')+'</Row>';
+  const workbook='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Member Submissions"><Table>'+head+rowXml+'</Table></Worksheet></Workbook>';
+  saveBlob(new Blob([workbook],{type:'application/vnd.ms-excel;charset=utf-8'}),name+'.xls');
+ }
+ function downloadUpdationPdf(rows,name){
+  if(!rows?.length){alert('There are no submissions to export.');return;}
+  const pages=rows.map((rec,index)=>'<section class="formpage"><header><div class="brand">MEMBER DETAILS UPDATION · 2027–28</div><h1>Member Details – Office Copy</h1><p>Temporary Reference: <b>'+xml(safe(rec.reference_code))+'</b> &nbsp; | &nbsp; Status: '+xml(safe(rec.status))+'</p></header><div class="grid">'+exportFields.map(([key,label])=>'<div class="field"><b>'+xml(label)+'</b><span>'+xml(safe(rec[key]))+'</span></div>').join('')+'</div><footer>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record</footer></section>').join('');
+  const w=window.open('','_blank');if(!w){alert('Please allow pop-ups for this site to create the PDF.');return;}
+  w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');
+  w.document.close();
+ }
+ window.downloadUpdationPdf=downloadUpdationPdf;
+ document.getElementById('adminExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
+ document.getElementById('adminExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
+ document.getElementById('deskExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
+ document.getElementById('deskExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
+})();
+</script>
 </body></html>
