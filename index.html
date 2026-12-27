@@ -116,7 +116,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp" alt="SANKALP 2.0 logo"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
-  <div style="display:flex;gap:9px;align-items:center"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><button class="home-login" id="adminLoginBtn" type="button" style="background:#e78a24;color:#173c67">ADMIN LOGIN ↗</button><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
  </header>
  
 
@@ -1144,6 +1144,23 @@ boot();
    result.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){console.error('Member updation submission failed',err);setResult('Your form could not be submitted. Please check your internet connection and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
+ });
+})();
+</script>
+<script>
+/* ADMIN-ONLY ENTRY FOR THE TEMPORARY MEMBER UPDATION HOMEPAGE */
+(() => {
+ const adminButton=document.getElementById("adminLoginBtn");
+ const roleSelect=document.getElementById("loginRole");
+ const backButton=document.getElementById("backHome");
+ if(!adminButton||!roleSelect||!backButton)return;
+ adminButton.addEventListener("click",()=>{
+  [...roleSelect.options].forEach(option=>{option.hidden=!["super_admin","institution_admin"].includes(option.value);});
+  roleSelect.value="institution_admin";
+  showLogin();
+ });
+ backButton.addEventListener("click",()=>{
+  [...roleSelect.options].forEach(option=>{option.hidden=false;});
  });
 })();
 </script>
