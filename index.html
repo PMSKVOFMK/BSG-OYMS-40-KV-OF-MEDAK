@@ -197,7 +197,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <div class="login-card">
   <div style="font-size:27px;color:#35106f">⚜</div><h1>SANKALP OYMS 2.0</h1><p>Portal Login · Sign in with the account issued by your administrator.</p>
   <div class="login-brand"><img src="./assets/sankalp-logo.webp" alt="SANKALP 2.0 logo"><span>SANKALP OYMS 2.0</span></div><label for="loginRole">Login type</label>
-  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="registration_keeper">Registration Keeper</option><option value="unit_leader">Unit Leader</option><option value="patrol_leader">Patrol Leader</option><option value="member">Student / Member</option></select>
+  <select id="loginRole"><option value="super_admin">Super Admin</option><option value="institution_admin">Admin</option><option value="unit_leader">Unit Leader</option><option value="patrol_leader">Patrol Leader</option><option value="member">Student / Member</option></select>
   <label for="loginEmail">Seven-digit Login ID / Email</label><input id="loginEmail" type="text" inputmode="numeric" autocomplete="username" placeholder="Enter Login ID or registered email">
   <label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password">
   <div class="login-actions"><button id="signInBtn">Sign In</button><button class="back" id="backHome">Back</button></div>
@@ -1295,9 +1295,9 @@ boot();
  const roleSelect=document.getElementById("loginRole");
  const backButton=document.getElementById("backHome");
  if(!adminButton||!roleSelect||!backButton)return;
- adminButton.textContent="ADMIN / REGISTRATION LOGIN ↗";
+ adminButton.textContent="ADMIN LOGIN ↗";
  adminButton.addEventListener("click",()=>{
-  [...roleSelect.options].forEach(option=>{option.hidden=!["super_admin","institution_admin","registration_keeper"].includes(option.value);});
+  [...roleSelect.options].forEach(option=>{option.hidden=!["super_admin","institution_admin"].includes(option.value);});
   roleSelect.value="institution_admin";
   showLogin();
  });
