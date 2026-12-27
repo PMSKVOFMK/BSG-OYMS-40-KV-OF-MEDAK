@@ -710,7 +710,7 @@ document.getElementById('keeperAccountForm')?.addEventListener('submit',async e=
  finally{btn.disabled=false;btn.textContent='Create Registration Keeper';}
 });
 
-function showHome(){publicHome.hidden=false;loginScreen.hidden=true;portalShell.hidden=true;}
+function showHome(){const updationRoute=new URLSearchParams(location.search).get('updationLogin')==='1';publicHome.hidden=updationRoute;loginScreen.hidden=!updationRoute;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
 function showPortal(profile){
  currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;
@@ -739,7 +739,31 @@ circularPopup?.addEventListener('click',e=>{if(e.target===circularPopup)hideCirc
 document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
- const identity=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value,routeParams=new URLSearchParams(location.search),isUpdationLogin=routeParams.get('updationLogin')==='1',requestedRole=isUpdationLogin?'registration_keeper':document.getElementById('loginRole').value,err=document.getElementById('loginError'),btn=document.getElementById('signInBtn');err.textContent='';if(!identity||!password){err.textContent='Enter your Login ID and password.';return;}btn.disabled=true;btn.textContent='Signing in…';try{const {data,error}=await sb.functions.invoke('portal-login',{body:{login_id:identity,password}});if(error)throw new Error(data?.error||error.message);if(data?.error||!data?.session)throw new Error(data?.error||'Login service did not return a session.');const {error:se}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});if(se)throw se;const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');if(isUpdationLogin&&profile.role!==requestedRole){await sb.auth.signOut();throw new Error('This is the Registration Updation login. Please use a Registration Updation Member account.');}showPortal(profile);}catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}finally{btn.disabled=false;btn.textContent='Sign In';}
+ const identity=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;
+ const isUpdationLogin=new URLSearchParams(location.search).get('updationLogin')==='1';
+ const err=document.getElementById('loginError'),btn=document.getElementById('signInBtn');
+ err.textContent='';
+ if(!identity||!password){err.textContent='Enter your Login ID and password.';return;}
+ btn.disabled=true;btn.textContent='Signing in…';
+ try{
+  const {data,error}=await sb.functions.invoke('portal-login',{body:{login_id:identity,password}});
+  if(error)throw new Error(data?.error||error.message);
+  if(data?.error||!data?.session)throw new Error(data?.error||'Login service did not return a session.');
+  const {error:se}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
+  if(se)throw se;
+  const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();
+  if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
+  if(isUpdationLogin&&profile.role!=='registration_keeper'){
+   await sb.auth.signOut();
+   throw new Error('This is the Registration Updation login. Please use a Registration Updation Member account.');
+  }
+  if(!isUpdationLogin&&profile.role==='registration_keeper'){
+   await sb.auth.signOut();
+   throw new Error('Registration Updation Members must use the separate Registration Updation Login.');
+  }
+  showPortal(profile);
+ }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}
+ finally{btn.disabled=false;btn.textContent='Sign In';}
 });
 let cachedMemberRecords=[];
 function safeCell(value){return String(value??'—');}
@@ -963,7 +987,7 @@ async function loadMemberActivities(member){
 }
 document.getElementById('memberSignOut').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
 document.getElementById('signOutBtn').addEventListener('click',async()=>{await sb.auth.signOut();currentProfile=null;showHome();});
-sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_IN'&&session&&!currentProfile){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,profile_completed,assigned_unit_id,assigned_patrol_id').eq('user_id',session.user.id).maybeSingle();if(p){showPortal(p);if(p.role!=='member')loadSlides();}else{await sb.auth.signOut();showHome();}}if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
+sb.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT'){currentProfile=null;showHome();}});
 
 async function loadUnitEvents(){
  const list=document.getElementById('eventList');if(!list||!currentProfile)return;
@@ -1110,7 +1134,7 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const updationRoute=new URLSearchParams(location.search).get('updationLogin')==='1';const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){const routeAllowed=updationRoute?p.role==='registration_keeper':p.role!=='registration_keeper';if(!routeAllowed){await sb.auth.signOut();showHome();return;}if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'&&p.role!=='registration_keeper'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script><script>
 (() => {
@@ -1327,8 +1351,9 @@ boot();
  const home=document.getElementById('publicHome'),login=document.getElementById('loginScreen'),role=document.getElementById('loginRole');
  if(home)home.hidden=true;if(login)login.hidden=false;
  const card=login?.querySelector('.login-card');
- if(card){const h=card.querySelector('h1');if(h)h.textContent='Registration Updation Login';const p=card.querySelector('p');if(p)p.textContent='Sign in to view and process only the member records assigned to you.';}
- if(role){[...role.options].forEach(o=>{o.hidden=o.value!=='registration_keeper';});role.value='registration_keeper';role.disabled=true;}
+ if(card){const h=card.querySelector('h1');if(h)h.textContent='Registration Updation Login';const p=card.querySelector('p');if(p)p.textContent='Separate sign-in for Registration Updation Members. This account can access only records assigned by the Admin.';const brand=card.querySelector('.login-brand span');if(brand)brand.textContent='MEMBER DETAILS UPDATION DESK';}
+ const roleLabel=login?.querySelector('label[for="loginRole"]');if(roleLabel)roleLabel.hidden=true;
+ if(role){role.hidden=true;role.disabled=true;role.value='registration_keeper';}
  const back=document.getElementById('backHome');if(back){back.textContent='Back to Main Website';back.addEventListener('click',()=>location.href=location.pathname);}
 })();
 </script>
