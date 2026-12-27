@@ -1184,11 +1184,11 @@ boot();
  drive.innerHTML=`
  <div class="ud-head">
   <div class="kicker">SANKALP OYMS 2.0 · PM SHRI KV ORDNANCE FACTORY MEDAK</div>
-  <h1>Member Details Updation Drive</h1>
+  <h1>OYMS MEMBER DETAILS UPDATION DRIVE – 2027–28</h1>
   <p>Existing Bharat Scouts & Guides members must verify and update their membership details for the 2027–28 session. This is an updation drive only — it is not new membership registration. No student login is required.</p>
   <div class="ud-deadline">LAST DATE: 29 DECEMBER 2026</div>
  </div>
- <div class="ud-notice"><strong>Before you begin</strong>Complete this form carefully using the existing member's correct details. The school/registration team will check the submission and update the OYMS record. Keep your existing BSG UID ready if available. A parent or guardian should review and approve the submission. Do not enter Aadhaar numbers or social-media account IDs here; they are not required for this update.</div>
+ <div class="ud-notice"><strong>Before you begin</strong>Complete this form carefully using the existing member's correct details. The school/registration team will check the submission and update the existing OYMS record. After submission, you will receive a temporary Vidyalaya Scout / Guide Registration Number (S-0001 or G-0001). Keep it safely for future reference. Keep your existing BSG UID ready if available. A parent or guardian should review and approve the submission. Do not enter Aadhaar numbers or social-media account IDs here; they are not required for this update.</div>
  <form id="memberUpdationForm" novalidate>
   <div class="ud-grid">
    <div class="ud-subhead">1. Organisation and existing membership</div>
@@ -1263,9 +1263,8 @@ boot();
   let photoPath=null;
   try{
    if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';photoPath=crypto.randomUUID()+'.'+ext;const up=await sb.storage.from('member-updation-photos').upload(photoPath,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;}
-   const reference='UPD-2728-'+crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase();
    const payload={
-    reference_code:reference,institution_id:'0fe6a8d6-5f68-4af0-a45e-929c8ddc08d3',session:'2027-28',
+    institution_id:'0fe6a8d6-5f68-4af0-a45e-929c8ddc08d3',session:'2027-28',
     school_name:String(fd.get('school_name')).trim(),unit_address:String(fd.get('unit_address')).trim(),
     member_category:String(fd.get('member_category')),unit_name:String(fd.get('unit_name')),photo_path:photoPath,
     first_name:String(fd.get('first_name')).trim(),middle_name:String(fd.get('middle_name')||'').trim()||null,last_name:String(fd.get('last_name')).trim(),nickname:String(fd.get('nickname')||'').trim()||null,
@@ -1277,10 +1276,11 @@ boot();
     primary_email:String(fd.get('primary_email')||'').trim()||null,secondary_email:String(fd.get('secondary_email')||'').trim()||null,emergency_email:String(fd.get('emergency_email')||'').trim()||null,
     patrol_name:String(fd.get('patrol_name')||'').trim()||null,patrol_leader_name:String(fd.get('patrol_leader_name')||'').trim()||null,bsg_uid:String(fd.get('bsg_uid')||'').trim()||null,parent_guardian_consent:true,status:'Pending'
    };
-   const saved=await sb.from('member_updation_submissions').insert(payload);
+   const saved=await sb.from('member_updation_submissions').insert(payload).select('reference_code').single();
    if(saved.error)throw saved.error;
+   const reference=saved.data.reference_code;
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
-   setResult('Submission successful. Your reference number is '+reference+'. Please keep it for your records. The school / registration team will verify the details and update the existing OYMS record.');
+   setResult('Submission successful. Your temporary Vidyalaya Scout / Guide Registration Number is '+reference+'. Please keep it safely. The school / registration team will manually verify and update the existing OYMS record.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){console.error('Member updation submission failed',err);setResult('Your form could not be submitted. Please check your internet connection and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
