@@ -586,7 +586,7 @@ async function requirePatrolLeaderProfile(profile){
 async function loadUpdationDesk(){
  const body=document.getElementById('updationRows');if(!body||!currentProfile||!['super_admin','institution_admin','registration_keeper'].includes(currentProfile.role))return;
  const panel=document.getElementById('keeperCreatePanel');if(panel)panel.hidden=!['super_admin','institution_admin'].includes(currentProfile.role);
- const wrap=document.getElementById('keeperInstitutionWrap');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';
+ const wrap=document.getElementById('keeperInstitutionWrap'),institutionSelect=document.getElementById('keeperInstitution');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';if(institutionSelect){institutionSelect.disabled=currentProfile.role!=='super_admin';institutionSelect.required=currentProfile.role==='super_admin';}
  const {data,error}=await sb.from('member_updation_submissions').select('id,reference_code,first_name,middle_name,last_name,member_category,unit_name,created_at,status').order('created_at',{ascending:false}).limit(500);
  body.replaceChildren();
  if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Could not load records: '+error.message;tr.append(td);body.append(tr);return;}
@@ -634,7 +634,7 @@ function showPortal(profile){
  const settingsNav=document.querySelector('[data-page="settings"]');if(settingsNav)settingsNav.hidden=profile.role!=='super_admin';
  const heading=document.querySelector('#dashboard .welcome h1');if(heading)heading.textContent=(roleNames[profile.role]||'Leader')+' Dashboard';
  const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
- showPage(profile.role==='registration_keeper'?'updation':'dashboard');if(profile.role!=='registration_keeper'){loadMemberRecords();loadVerificationDesk();loadUnitEvents();loadPopupList();}if(profile.role==='institution_admin')loadPatrolAccountUnits();if(profile.role==='super_admin'){loadInstitutionsForSuperAdmin();loadKeeperInstitutions();}if(['super_admin','institution_admin','registration_keeper'].includes(profile.role))loadUpdationDesk();loadSamvaadOptions();loadSamvaad();loadNotifications();loadTargetedPopups().then(()=>showBirthdayPopup());
+ showPage(profile.role==='registration_keeper'?'updation':'dashboard');if(profile.role!=='registration_keeper'){loadMemberRecords();loadVerificationDesk();loadUnitEvents();loadPopupList();}if(profile.role==='institution_admin')loadPatrolAccountUnits();if(profile.role==='super_admin'){loadInstitutionsForSuperAdmin();loadKeeperInstitutions();}if(['super_admin','institution_admin','registration_keeper'].includes(profile.role))loadUpdationDesk();if(profile.role==='registration_keeper')return;loadSamvaadOptions();loadSamvaad();loadNotifications();loadTargetedPopups().then(()=>showBirthdayPopup());
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);
 const circularPopup=document.getElementById('circularPopup');
