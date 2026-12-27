@@ -116,7 +116,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp" alt="SANKALP 2.0 logo"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
-  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><button class="home-login" id="adminLoginBtn" type="button" style="background:#e78a24;color:#173c67">ADMIN / REGISTRATION LOGIN ↗</button><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><button class="home-login" id="adminLoginBtn" type="button" style="background:#e78a24;color:#173c67">ADMIN LOGIN ↗</button><a class="home-login" href="./?updationLogin=1" style="background:#4b1a7d;text-decoration:none">REGISTRATION UPDATION LOGIN ↗</a><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
  </header>
  
 
@@ -400,6 +400,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="stat"><div><small>Under verification</small><b id="adminUpdReview">0</b></div><div class="bubble">✓</div></div>
 <div class="stat"><div><small>Completed</small><b id="adminUpdCompleted">0</b></div><div class="bubble">★</div></div>
 </div>
+<div class="panel" style="margin-top:14px"><h3>Registration staff progress</h3><div id="adminUpdStaffProgress" class="muted">Loading staff progress…</div></div>
 <div class="panel" style="margin:14px 0">
 <div class="sectionhead"><div><h2>Drive submissions</h2><p>Search by reference or member name and filter the queue.</p></div><button class="btn light" id="refreshAdminUpdation" type="button">Refresh</button></div>
 <div class="formgrid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:12px">
@@ -646,6 +647,8 @@ async function loadAdminUpdationDashboard(){
  document.getElementById('adminUpdPending').textContent=count('Pending');
  document.getElementById('adminUpdReview').textContent=count('Under Verification');
  document.getElementById('adminUpdCompleted').textContent=count('Completed');
+ const progress=document.getElementById('adminUpdStaffProgress');
+ if(progress){progress.replaceChildren();if(!updationKeepers.length){progress.textContent='No active Registration Updation Member accounts yet. Create an account in the Member Updation Desk first.';}else{updationKeepers.forEach(k=>{const assigned=adminUpdationCache.filter(x=>x.assigned_to===k.user_id),done=assigned.filter(x=>x.status==='Completed').length;const line=document.createElement('div');line.style.cssText='padding:9px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap';const name=document.createElement('b');name.textContent=k.full_name+' · '+k.login_id;const count=document.createElement('span');count.textContent='Assigned: '+assigned.length+' | Completed: '+done+' | Remaining: '+(assigned.length-done);line.append(name,count);progress.append(line);});}}
  renderAdminUpdationRows();
 }
 function renderAdminUpdationRows(){
