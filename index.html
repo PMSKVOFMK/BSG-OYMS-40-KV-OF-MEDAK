@@ -5,7 +5,7 @@
 <style>
 :root{--purple:#40117d;--purple2:#6427a8;--violet:#7d45c4;--ink:#211832;--muted:#756c83;--bg:#f5f2fa;--line:#e8e1f0;--white:#fff;--green:#16845b;--gold:#bd8b27}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
-.shell{min-height:100vh;display:grid;grid-template-columns:258px 1fr}.sidebar{background:linear-gradient(180deg,#321064,#4b168d 55%,#27104f);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 22px;border-bottom:1px solid #ffffff25}.crest{width:42px;height:42px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#ffffff17}.brand strong{display:block;font-size:13px;letter-spacing:.7px}.brand small{color:#d9c8f2;font-size:10px}.navlabel{font-size:9px;letter-spacing:1.6px;color:#c6b2e2;padding:21px 10px 8px;font-weight:800}.nav button{width:100%;border:0;background:transparent;color:#e8ddf5;text-align:left;padding:10px 11px;border-radius:10px;margin:2px 0;display:flex;gap:11px;align-items:center;font-size:12px}.nav button:hover,.nav button.active{background:#ffffff20;color:#fff}.nav .ico{width:20px;text-align:center;font-size:15px}.sidefoot{border-top:1px solid #ffffff25;margin-top:20px;padding:14px 9px;color:#d5c4e9;font-size:10px;line-height:1.6}
+.shell{min-height:100vh;display:grid;grid-template-columns:258px 1fr}.shell.updation-only-mode{grid-template-columns:minmax(0,1fr)}.shell.updation-only-mode .sidebar{display:none}.shell.updation-only-mode .topbar .cbt{display:none}.shell.updation-only-mode #notificationBell{display:none}.sidebar{background:linear-gradient(180deg,#321064,#4b168d 55%,#27104f);color:#fff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:11px;align-items:center;padding:4px 8px 22px;border-bottom:1px solid #ffffff25}.crest{width:42px;height:42px;border:1px solid #ffffff55;border-radius:13px;display:grid;place-items:center;font-size:22px;background:#ffffff17}.brand strong{display:block;font-size:13px;letter-spacing:.7px}.brand small{color:#d9c8f2;font-size:10px}.navlabel{font-size:9px;letter-spacing:1.6px;color:#c6b2e2;padding:21px 10px 8px;font-weight:800}.nav button{width:100%;border:0;background:transparent;color:#e8ddf5;text-align:left;padding:10px 11px;border-radius:10px;margin:2px 0;display:flex;gap:11px;align-items:center;font-size:12px}.nav button:hover,.nav button.active{background:#ffffff20;color:#fff}.nav .ico{width:20px;text-align:center;font-size:15px}.sidefoot{border-top:1px solid #ffffff25;margin-top:20px;padding:14px 9px;color:#d5c4e9;font-size:10px;line-height:1.6}
 .main{min-width:0}.topbar{height:66px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:sticky;top:0;z-index:3}.crumb{font-weight:800}.topright{display:flex;align-items:center;gap:10px}.tag{background:#f1eafa;color:var(--purple);padding:7px 10px;border-radius:99px;font-size:10px;font-weight:800}.cbt{background:var(--purple);color:#fff;text-decoration:none;padding:10px 14px;border-radius:9px;font-size:11px;font-weight:800}
 .content{padding:26px 28px 42px;max-width:1500px;margin:auto}.welcome{background:linear-gradient(115deg,#34106c,#6526a9 65%,#8450c6);color:white;border-radius:17px;padding:26px 28px;display:flex;justify-content:space-between;gap:20px;align-items:center}.welcome .eyebrow{color:#e3d2fa;font-size:10px;font-weight:800;letter-spacing:1.8px}.welcome h1{font-size:clamp(24px,3vw,34px);margin:8px 0}.welcome p{color:#e8dcf7;margin:0;line-height:1.6;max-width:650px;font-size:12px}.welcome .stamp{font-size:48px;opacity:.9;padding:0 16px}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 13px;gap:10px}.sectionhead h2{font-size:18px;margin:0}.sectionhead p{font-size:11px;color:var(--muted);margin:4px 0 0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:17px}.stat,.panel,.module{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;box-shadow:0 5px 20px #2d145508}.stat{display:flex;justify-content:space-between;align-items:center}.stat small{display:block;color:var(--muted);font-size:10px}.stat b{font-size:25px;display:block;margin-top:5px}.stat .bubble{width:38px;height:38px;border-radius:12px;background:#f0e8fa;display:grid;place-items:center;font-size:18px}
@@ -116,7 +116,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp" alt="SANKALP 2.0 logo"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
-  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><button class="home-login" id="adminLoginBtn" type="button" style="background:#e78a24;color:#173c67">ADMIN LOGIN ↗</button><a class="home-login" href="./?updationLogin=1" style="background:#4b1a7d;text-decoration:none">REGISTRATION UPDATION LOGIN ↗</a><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="./?updationLogin=1" style="background:#4b1a7d;text-decoration:none">REGISTRATION MEMBER LOGIN ↗</a><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
  </header>
  
 
@@ -393,7 +393,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section class="page" id="reports"><div class="pagehead"><h1>Reports & Analytics</h1><p>Consolidated operational reports.</p></div><div class="rolegrid"><div class="role"><b>Member strength</b><span>Category, unit and patrol-wise totals.</span></div><div class="role"><b>Monthly continuation</b><span>Continuing / Left monthly history.</span></div><div class="role"><b>Progression</b><span>Level and badge summaries.</span></div><div class="role"><b>Attendance</b><span>Daily, event and monthly summaries.</span></div><div class="role"><b>CBT results</b><span>Published examination marks.</span></div><div class="role"><b>Verification</b><span>Pending and completed records.</span></div></div></section>
 
 <section class="page" id="updationAdmin">
-<div class="pagehead"><h1>Admin – Member Details Updation</h1><p>Separate workspace for the 2027–28 member details drive. Your original Admin dashboard and records remain unchanged.</p></div>
+<div class="pagehead"><div><h1>Member Details Updation · Admin Dashboard</h1><p>Dedicated control centre for the 2027–28 drive. This dashboard is separate from the main SANKALP OYMS workspace.</p></div><button class="btn light" id="adminOpenStaffDesk" type="button">Manage Registration Staff ↗</button></div>
 <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
 <div class="stat"><div><small>Total submissions</small><b id="adminUpdTotal">0</b></div><div class="bubble">▤</div></div>
 <div class="stat"><div><small>Pending</small><b id="adminUpdPending">0</b></div><div class="bubble">◷</div></div>
@@ -412,7 +412,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 </div>
 <div class="callout">This dashboard is separate from the original Admin workspace. Status updates are limited by the existing database permissions. No member account or historical record is deleted or overwritten here.</div>
 </section>
-<section class="page" id="updation"><div class="pagehead"><h1>Member Details Updation Desk</h1><p>Review existing member submissions for Session 2027–28. Registration Keepers can update processing status only; Admins can also create Registration Keeper accounts.</p></div>
+<section class="page" id="updation"><div class="pagehead"><div><h1>Registration Staff &amp; Member Updation Desk</h1><p>Manage Registration Updation Member accounts and review the drive records permitted for your role.</p></div><button class="btn light" id="keeperBackToAdmin" type="button">← Back to Admin Dashboard</button></div>
 <div class="panel" id="keeperCreatePanel" style="margin-bottom:14px" hidden><h3>Create Registration Keeper Account</h3><p class="muted">Admin / Super Admin only. A unique seven-digit Login ID is generated. Share the initial password privately.</p>
 <form id="keeperAccountForm" class="formgrid"><div class="field"><label>Registration Keeper full name *</label><input name="full_name" required maxlength="120"></div><div class="field" id="keeperInstitutionWrap"><label>Institution *</label><select name="institution_id" id="keeperInstitution" required><option value="">Loading institutions…</option></select></div><div class="field"><label>Registration Keeper photograph *</label><input name="keeper_photo" id="keeperPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><div class="help">Photo is automatically resized and compressed to 500 KB maximum. It will display in a neat, fixed-size profile frame.</div><img id="keeperPhotoPreview" alt="Registration Keeper photo preview" hidden style="width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid #ddd4e9;margin-top:8px"></div><div class="field"><label>Initial password *</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field full"><button class="btn" id="createKeeperAccount" type="submit">Create Registration Keeper</button><div class="help" id="keeperAccountResult" role="status"></div></div></form></div>
 <div class="sectionhead"><div><h2>Submitted Member Records</h2><p>Only records within your authorised institution are displayed.</p></div><button class="btn light" id="reloadUpdationDesk" type="button">Refresh records</button></div>
@@ -673,6 +673,8 @@ function renderAdminUpdationRows(){
  });
 }
 document.getElementById('refreshAdminUpdation')?.addEventListener('click',loadAdminUpdationDashboard);
+document.getElementById('adminOpenStaffDesk')?.addEventListener('click',()=>{showPage('updation');loadUpdationDesk();if(currentProfile?.role==='super_admin')loadKeeperInstitutions();});
+document.getElementById('keeperBackToAdmin')?.addEventListener('click',()=>{showPage('updationAdmin');loadAdminUpdationDashboard();});
 ['adminUpdSearch','adminUpdStatus','adminUpdCategory'].forEach(id=>document.getElementById(id)?.addEventListener('input',renderAdminUpdationRows));
 
 
@@ -710,10 +712,12 @@ document.getElementById('keeperAccountForm')?.addEventListener('submit',async e=
  finally{btn.disabled=false;btn.textContent='Create Registration Keeper';}
 });
 
-function showHome(){const updationRoute=new URLSearchParams(location.search).get('updationLogin')==='1';publicHome.hidden=updationRoute;loginScreen.hidden=!updationRoute;portalShell.hidden=true;}
+function showHome(){const params=new URLSearchParams(location.search),specialRoute=params.get('updationLogin')==='1'||params.get('updationAdmin')==='1';publicHome.hidden=specialRoute;loginScreen.hidden=!specialRoute;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
 function showPortal(profile){
  currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;
+ const routeParams=new URLSearchParams(location.search),updationAdminRoute=routeParams.get('updationAdmin')==='1',updationMemberRoute=routeParams.get('updationLogin')==='1';
+ portalShell.classList.toggle('updation-only-mode',updationAdminRoute||updationMemberRoute);
  const side=document.querySelector('.sidebar');if(profile.role==='member'){portalShell.classList.add('member-mode');side.hidden=true;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='memberDashboard'));document.getElementById('crumb').textContent='My Member Dashboard';document.getElementById('signedInRole').textContent='Scout / Guide Member';loadMemberDashboard();loadNotifications();return;}portalShell.classList.remove('member-mode');side.hidden=false;
  document.getElementById('signedInRole').textContent=roleNames[profile.role]||profile.role;
  const access={super_admin:['dashboard','samvaad','notifications','gallery','settings','popups','updation','updationAdmin'],institution_admin:['dashboard','samvaad','notifications','sankalp','members','leaders','units','monthly','verification','updation','updationAdmin','attendance','progression','activities','events','exams','learning','court','logbooks','circulars','reports'],registration_keeper:['updation'],unit_leader:['dashboard','samvaad','notifications','sankalp','members','units','monthly','attendance','progression','activities','events','exams','learning','court','logbooks','circulars','reports'],patrol_leader:['dashboard','samvaad','notifications','sankalp','members','monthly','attendance','activities','events','exams','learning','circulars']};
@@ -725,6 +729,8 @@ function showPortal(profile){
  const settingsNav=document.querySelector('[data-page="settings"]');if(settingsNav)settingsNav.hidden=profile.role!=='super_admin';
  const heading=document.querySelector('#dashboard .welcome h1');if(heading)heading.textContent=(roleNames[profile.role]||'Leader')+' Dashboard';
  const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
+ if(updationAdminRoute){side.hidden=true;document.getElementById('signedInRole').textContent='UPDATION ADMIN';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updationAdmin');loadAdminUpdationDashboard();return;}
+ if(updationMemberRoute){side.hidden=true;document.getElementById('signedInRole').textContent='REGISTRATION MEMBER';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updation');loadUpdationDesk();return;}
  showPage(profile.role==='registration_keeper'?'updation':'dashboard');if(profile.role!=='registration_keeper'){loadMemberRecords();loadVerificationDesk();loadUnitEvents();loadPopupList();}if(profile.role==='institution_admin')loadPatrolAccountUnits();if(profile.role==='super_admin'){loadInstitutionsForSuperAdmin();loadKeeperInstitutions();}if(['super_admin','institution_admin','registration_keeper'].includes(profile.role))loadUpdationDesk();if(['super_admin','institution_admin'].includes(profile.role))loadAdminUpdationDashboard();if(profile.role==='registration_keeper')return;loadSamvaadOptions();loadSamvaad();loadNotifications();loadTargetedPopups().then(()=>showBirthdayPopup());
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);
@@ -740,7 +746,7 @@ document.getElementById('backHome').addEventListener('click',showHome);
 document.querySelectorAll('.service-login').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showLogin();}));
 document.getElementById('signInBtn').addEventListener('click',async()=>{
  const identity=document.getElementById('loginEmail').value.trim(),password=document.getElementById('loginPassword').value;
- const isUpdationLogin=new URLSearchParams(location.search).get('updationLogin')==='1';
+ const routeParams=new URLSearchParams(location.search),isUpdationLogin=routeParams.get('updationLogin')==='1',isUpdationAdminLogin=routeParams.get('updationAdmin')==='1';
  const err=document.getElementById('loginError'),btn=document.getElementById('signInBtn');
  err.textContent='';
  if(!identity||!password){err.textContent='Enter your Login ID and password.';return;}
@@ -755,11 +761,15 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
   if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
   if(isUpdationLogin&&profile.role!=='registration_keeper'){
    await sb.auth.signOut();
-   throw new Error('This is the Registration Updation login. Please use a Registration Updation Member account.');
+   throw new Error('This login is only for Registration Updation Members.');
   }
-  if(!isUpdationLogin&&profile.role==='registration_keeper'){
+  if(isUpdationAdminLogin&&!['super_admin','institution_admin'].includes(profile.role)){
    await sb.auth.signOut();
-   throw new Error('Registration Updation Members must use the separate Registration Updation Login.');
+   throw new Error('This login is only for the authorised Updation Admin or Super Admin.');
+  }
+  if(!isUpdationLogin&&!isUpdationAdminLogin&&profile.role==='registration_keeper'){
+   await sb.auth.signOut();
+   throw new Error('Registration Updation Members must use the separate Registration Member Login.');
   }
   showPortal(profile);
  }catch(e){showLogin();err.textContent=e.message||'Unable to sign in. Please check your details.';}
@@ -1134,7 +1144,7 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const updationRoute=new URLSearchParams(location.search).get('updationLogin')==='1';const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){const routeAllowed=updationRoute?p.role==='registration_keeper':p.role!=='registration_keeper';if(!routeAllowed){await sb.auth.signOut();showHome();return;}if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(p.role!=='member'&&p.role!=='registration_keeper'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();await loadPublicTickerNotices();const params=new URLSearchParams(location.search),updationRoute=params.get('updationLogin')==='1',updationAdminRoute=params.get('updationAdmin')==='1';const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){const routeAllowed=updationRoute?p.role==='registration_keeper':updationAdminRoute?['super_admin','institution_admin'].includes(p.role):p.role!=='registration_keeper';if(!routeAllowed){await sb.auth.signOut();showHome();return;}if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(!updationRoute&&!updationAdminRoute&&p.role!=='member'&&p.role!=='registration_keeper'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script><script>
 (() => {
@@ -1324,37 +1334,28 @@ boot();
  });
 })();
 </script>
-<script>
-/* ADMIN-ONLY ENTRY FOR THE TEMPORARY MEMBER UPDATION HOMEPAGE */
-(() => {
- const adminButton=document.getElementById("adminLoginBtn");
- const roleSelect=document.getElementById("loginRole");
- const backButton=document.getElementById("backHome");
- if(!adminButton||!roleSelect||!backButton)return;
- adminButton.textContent="ADMIN LOGIN ↗";
- adminButton.addEventListener("click",()=>{
-  [...roleSelect.options].forEach(option=>{option.hidden=!["super_admin","institution_admin"].includes(option.value);});
-  roleSelect.value="institution_admin";
-  showLogin();
- });
- backButton.addEventListener("click",()=>{
-  [...roleSelect.options].forEach(option=>{option.hidden=option.value==="registration_keeper";});
- });
-})();
-</script>
+
 
 <script>
-/* Dedicated Registration Updation login route: index.html?updationLogin=1 */
+/* Separate, branded login screens for the temporary member updation drive. */
 (() => {
- const params=new URLSearchParams(location.search);
- if(params.get('updationLogin')!=='1')return;
- const home=document.getElementById('publicHome'),login=document.getElementById('loginScreen'),role=document.getElementById('loginRole');
- if(home)home.hidden=true;if(login)login.hidden=false;
- const card=login?.querySelector('.login-card');
- if(card){const h=card.querySelector('h1');if(h)h.textContent='Registration Updation Login';const p=card.querySelector('p');if(p)p.textContent='Separate sign-in for Registration Updation Members. This account can access only records assigned by the Admin.';const brand=card.querySelector('.login-brand span');if(brand)brand.textContent='MEMBER DETAILS UPDATION DESK';}
+ const params=new URLSearchParams(location.search),memberRoute=params.get('updationLogin')==='1',adminRoute=params.get('updationAdmin')==='1';
+ if(!memberRoute&&!adminRoute)return;
+ const login=document.getElementById('loginScreen'),role=document.getElementById('loginRole'),card=login?.querySelector('.login-card');
+ document.getElementById('publicHome').hidden=true;login.hidden=false;
+ if(card){
+  const h=card.querySelector('h1'),p=card.querySelector('p'),brand=card.querySelector('.login-brand span');
+  if(h)h.textContent=adminRoute?'Member Updation Admin Login':'Registration Updation Member Login';
+  if(p)p.textContent=adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':'Registration staff access only. View and process member records assigned by the Admin.';
+  if(brand)brand.textContent='MEMBER DETAILS UPDATION · 2027–28';
+  const links=document.createElement('div');links.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px';
+  const other=document.createElement('a');other.href=adminRoute?'./?updationLogin=1':'./?updationAdmin=1';other.textContent=adminRoute?'Registration Member Login':'Admin Login';other.style.color='#54218a';
+  const home=document.createElement('a');home.href='./';home.textContent='Main Website';home.style.color='#54218a';
+  links.append(other,home);card.append(links);
+ }
  const roleLabel=login?.querySelector('label[for="loginRole"]');if(roleLabel)roleLabel.hidden=true;
- if(role){role.hidden=true;role.disabled=true;role.value='registration_keeper';}
- const back=document.getElementById('backHome');if(back){back.textContent='Back to Main Website';back.addEventListener('click',()=>location.href=location.pathname);}
+ if(role){role.hidden=true;role.disabled=true;role.value=adminRoute?'institution_admin':'registration_keeper';}
+ const back=document.getElementById('backHome');if(back){back.textContent='Main Website';back.onclick=()=>location.href='./';}
 })();
 </script>
 
