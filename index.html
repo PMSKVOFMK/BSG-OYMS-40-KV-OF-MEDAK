@@ -604,12 +604,17 @@ async function requirePatrolLeaderProfile(profile){
 }
 
 
+async function fetchAllUpdationRows(){
+ const rows=[];let start=0;
+ while(true){const {data,error}=await sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).range(start,start+999);if(error)return {data:null,error};const batch=data||[];rows.push(...batch);if(batch.length<1000)break;start+=1000;}
+ return {data:rows,error:null};
+}
 let updationDeskCache=[];
 async function loadUpdationDesk(){
  const body=document.getElementById('updationRows');if(!body||!currentProfile||!['super_admin','institution_admin','registration_keeper'].includes(currentProfile.role))return;
  const panel=document.getElementById('keeperCreatePanel');if(panel)panel.hidden=!['super_admin','institution_admin'].includes(currentProfile.role);
  const wrap=document.getElementById('keeperInstitutionWrap'),institutionSelect=document.getElementById('keeperInstitution');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';if(institutionSelect){institutionSelect.disabled=currentProfile.role!=='super_admin';institutionSelect.required=currentProfile.role==='super_admin';}
- const {data,error}=await sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).limit(500);
+ const {data,error}=await fetchAllUpdationRows();
  updationDeskCache=data||[];window.updationDeskCache=updationDeskCache;body.replaceChildren();
  if(error){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='Could not load records: '+error.message;tr.append(td);body.append(tr);return;}
  if(!data?.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='No records are currently assigned to your account.';tr.append(td);body.append(tr);return;}
@@ -638,7 +643,7 @@ async function loadAdminUpdationDashboard(){
  const body=document.getElementById('adminUpdRows');if(!body||!currentProfile||!['super_admin','institution_admin'].includes(currentProfile.role))return;
  body.innerHTML='<tr><td colspan="6" class="empty">Loading submissions…</td></tr>';
  const [{data,error},{data:staff,error:staffError}]=await Promise.all([
-  sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).limit(1000),
+  fetchAllUpdationRows(),
   sb.rpc('list_member_updation_staff')
  ]);
  if(error){body.innerHTML='<tr><td colspan="6" class="empty">Could not load submissions: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';return;}
