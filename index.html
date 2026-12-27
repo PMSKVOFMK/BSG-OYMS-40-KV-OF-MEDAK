@@ -1339,7 +1339,7 @@ boot();
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
    setResult('Submission successful. Your temporary Vidyalaya Scout / Guide Registration Number is '+reference+'. Please keep it safely. The school / registration team will manually verify and update the existing OYMS record.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(err){console.error('Member updation submission failed',err);const duplicate=err?.code==='23505';setResult(duplicate?'A submission with this BSG UID or School Admission Number already exists. Please contact the Scout / Guide in-charge instead of submitting again.':'const msg=String(err?.message||'');const duplicate=/already registered|matching member|unique/i.test(msg);setResult(duplicate?msg:'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
+  }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
  });
 })();
