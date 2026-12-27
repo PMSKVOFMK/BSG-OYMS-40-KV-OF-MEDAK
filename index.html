@@ -762,7 +762,7 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
    throw new Error('Registration Updation Members must use the separate Registration Updation Login.');
   }
   showPortal(profile);
- }catch(e){err.textContent=e.message||'Unable to sign in. Please check your details.';}
+ }catch(e){showLogin();err.textContent=e.message||'Unable to sign in. Please check your details.';}
  finally{btn.disabled=false;btn.textContent='Sign In';}
 });
 let cachedMemberRecords=[];
