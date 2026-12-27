@@ -1003,7 +1003,7 @@ boot();
 
 <style id="updation-drive-styles">
 #goLogin{display:none!important}
-#publicHome>.public-nav,#publicHome>.home-section,#publicHome>.home-services,#publicHome>.home-foot,#publicHome>.values-strip{display:none!important}
+#publicHome>*:not(.home-head):not(#homeHero):not(#updationDrive):not([aria-label='Install app']){display:none!important}
 #publicHome>.notice-overlay{display:none!important}
 #publicHome>.home-hero .values-strip{display:none!important}
 #updationDrive{width:min(1000px,calc(100% - 24px));margin:22px auto 34px;background:#fff;border:1px solid #e6deef;border-radius:18px;box-shadow:0 8px 30px #32115d12;overflow:hidden;color:#251a35}
