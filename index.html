@@ -1014,10 +1014,10 @@ async function optimiseHomepageSlideImage(file){
   const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
   const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,width,height);ctx.drawImage(bitmap,0,0,width,height);
   for(let quality=.9;quality>=.5;quality-=.1){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=MAX_BYTES){bitmap.close();return blob;}}
-  width=Math.max(640,Math.round(width*.82));height=Math.max(360,Math.round(height*.82));
+  width=Math.max(1,Math.round(width*.82));height=Math.max(1,Math.round(height*.82));
  }
- bitmap.close();if(blob&&blob.size<=2*1024*1024)return blob;
- throw new Error('This image is unusually large. Please choose another image.');
+ bitmap.close();
+ throw new Error('This image is unusually large to optimise safely. Please choose another image.');
 }
 if(slideForm)slideForm.addEventListener('submit',async e=>{
  e.preventDefault();if(!currentProfile||currentProfile.role!=='super_admin'){alert('Only the Super Admin can upload homepage slides.');return;}
