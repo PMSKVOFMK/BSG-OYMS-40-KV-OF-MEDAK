@@ -1347,7 +1347,7 @@ boot();
   const h=card.querySelector('h1'),p=card.querySelector('p'),brand=card.querySelector('.login-brand span');
   if(h)h.textContent=adminRoute?'Member Updation Admin Login':'Registration Updation Member Login';
   if(p)p.textContent=adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':'Registration staff access only. View and process member records assigned by the Admin.';
-  if(brand)brand.textContent='MEMBER DETAILS UPDATION · 2027–28';
+  if(brand)brand.textContent='MEMBER DETAILS UPDATION · 2027–28';const brandImage=card.querySelector('.login-brand img');if(brandImage)brandImage.hidden=true;
   const links=document.createElement('div');links.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px';
   const other=document.createElement('a');other.href=adminRoute?'./?updationLogin=1':'./?updationAdmin=1';other.textContent=adminRoute?'Registration Member Login':'Admin Login';other.style.color='#54218a';
   const home=document.createElement('a');home.href='./';home.textContent='Main Website';home.style.color='#54218a';
