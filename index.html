@@ -637,7 +637,7 @@ async function loadAdminUpdationDashboard(){
  body.innerHTML='<tr><td colspan="6" class="empty">Loading submissions…</td></tr>';
  const [{data,error},{data:staff,error:staffError}]=await Promise.all([
   sb.from('member_updation_submissions').select('id,reference_code,first_name,middle_name,last_name,member_category,unit_name,created_at,status,assigned_to').order('created_at',{ascending:false}).limit(1000),
-  (()=>{let q=sb.from('user_profiles').select('user_id,full_name,login_id').eq('role','registration_keeper').eq('is_active',true).order('full_name');if(currentProfile.role!=='super_admin')q=q.eq('institution_id',currentProfile.institution_id);return q;})()
+  sb.rpc('list_member_updation_staff')
  ]);
  if(error){body.innerHTML='<tr><td colspan="6" class="empty">Could not load submissions: '+String(error.message).replace(/[<>&"]/g,'')+'</td></tr>';return;}
  if(staffError){body.innerHTML='<tr><td colspan="6" class="empty">Could not load registration staff. '+staffError.message+'</td></tr>';return;}
