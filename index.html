@@ -1314,7 +1314,7 @@ boot();
   showLogin();
  });
  backButton.addEventListener("click",()=>{
-  [...roleSelect.options].forEach(option=>{option.hidden=false;});
+  [...roleSelect.options].forEach(option=>{option.hidden=option.value==="registration_keeper";});
  });
 })();
 </script>
