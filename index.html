@@ -729,8 +729,8 @@ function showPortal(profile){
  const settingsNav=document.querySelector('[data-page="settings"]');if(settingsNav)settingsNav.hidden=profile.role!=='super_admin';
  const heading=document.querySelector('#dashboard .welcome h1');if(heading)heading.textContent=(roleNames[profile.role]||'Leader')+' Dashboard';
  const intro=document.querySelector('#dashboard .welcome p');if(intro)intro.textContent='Your authorised workspace for member records, unit operations, progression, CBT examinations and learning resources.';
- if(updationAdminRoute){side.hidden=true;document.getElementById('signedInRole').textContent='UPDATION ADMIN';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updationAdmin');loadAdminUpdationDashboard();return;}
- if(updationMemberRoute){side.hidden=true;document.getElementById('signedInRole').textContent='REGISTRATION MEMBER';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updation');loadUpdationDesk();return;}
+ if(updationAdminRoute){document.title='Member Details Updation · Admin Dashboard';side.hidden=true;document.getElementById('signedInRole').textContent='UPDATION ADMIN';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updationAdmin');loadAdminUpdationDashboard();return;}
+ if(updationMemberRoute){document.title='Member Details Updation · Registration Desk';side.hidden=true;document.getElementById('signedInRole').textContent='REGISTRATION MEMBER';document.getElementById('notificationBell').hidden=true;document.querySelector('.topbar .cbt')?.setAttribute('hidden','');showPage('updation');loadUpdationDesk();return;}
  showPage(profile.role==='registration_keeper'?'updation':'dashboard');if(profile.role!=='registration_keeper'){loadMemberRecords();loadVerificationDesk();loadUnitEvents();loadPopupList();}if(profile.role==='institution_admin')loadPatrolAccountUnits();if(profile.role==='super_admin'){loadInstitutionsForSuperAdmin();loadKeeperInstitutions();}if(['super_admin','institution_admin','registration_keeper'].includes(profile.role))loadUpdationDesk();if(['super_admin','institution_admin'].includes(profile.role))loadAdminUpdationDashboard();if(profile.role==='registration_keeper')return;loadSamvaadOptions();loadSamvaad();loadNotifications();loadTargetedPopups().then(()=>showBirthdayPopup());
 }
 document.getElementById('goLogin').addEventListener('click',showLogin);
@@ -1341,6 +1341,7 @@ boot();
 (() => {
  const params=new URLSearchParams(location.search),memberRoute=params.get('updationLogin')==='1',adminRoute=params.get('updationAdmin')==='1';
  if(!memberRoute&&!adminRoute)return;
+ document.title=adminRoute?'Member Updation Admin Login · 2027–28':'Registration Updation Member Login · 2027–28';
  const login=document.getElementById('loginScreen'),role=document.getElementById('loginRole'),card=login?.querySelector('.login-card');
  document.getElementById('publicHome').hidden=true;login.hidden=false;
  if(card){
