@@ -1000,4 +1000,151 @@ boot();
   });
 })();
 </script>
+
+<style id="updation-drive-styles">
+#goLogin{display:none!important}
+#publicHome>.public-nav,#publicHome>.home-section,#publicHome>.home-services,#publicHome>.home-foot,#publicHome>.values-strip{display:none!important}
+#publicHome>.notice-overlay{display:none!important}
+#publicHome>.home-hero .values-strip{display:none!important}
+#updationDrive{width:min(1000px,calc(100% - 24px));margin:22px auto 34px;background:#fff;border:1px solid #e6deef;border-radius:18px;box-shadow:0 8px 30px #32115d12;overflow:hidden;color:#251a35}
+#updationDrive .ud-head{background:linear-gradient(115deg,#35106f,#6a2bb0);color:#fff;padding:22px}
+#updationDrive .ud-head .kicker{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#eadbff}
+#updationDrive .ud-head h1{font-size:clamp(22px,4vw,31px);margin:8px 0}
+#updationDrive .ud-head p{font-size:12px;line-height:1.65;color:#f0e8fb;margin:0}
+#updationDrive .ud-deadline{margin-top:14px;display:inline-block;padding:8px 12px;border-radius:9px;background:#fff2cf;color:#69480b;font-size:12px;font-weight:900}
+#updationDrive .ud-notice{margin:16px 18px 0;padding:13px 15px;border:1px solid #f0d99e;background:#fff9e9;border-left:4px solid #d79c2c;border-radius:10px;font-size:11px;line-height:1.65;color:#654d1c}
+#updationDrive .ud-notice strong{display:block;color:#4e3910;margin-bottom:3px}
+#updationDrive form{padding:18px}
+#updationDrive .ud-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#updationDrive .ud-field{min-width:0}
+#updationDrive .ud-field.full,#updationDrive .ud-subhead{grid-column:1/-1}
+#updationDrive .ud-subhead{font-size:12px;font-weight:900;color:#4a1d7d;border-bottom:1px solid #e9e1f0;padding:13px 0 8px;margin-top:5px;letter-spacing:.35px}
+#updationDrive label{display:block;font-size:10px;font-weight:800;color:#514663;margin-bottom:6px}
+#updationDrive input,#updationDrive select,#updationDrive textarea{width:100%;min-width:0;padding:11px;border:1px solid #ddd4e9;border-radius:9px;background:#fff;color:#241b33;font:12px system-ui;outline:none}
+#updationDrive textarea{min-height:76px;resize:vertical}
+#updationDrive input:focus,#updationDrive select:focus,#updationDrive textarea:focus{border-color:#8c5ac4;box-shadow:0 0 0 3px #8c5ac41c}
+#updationDrive .ud-help{font-size:9px;color:#756c83;line-height:1.5;margin-top:5px}
+#updationDrive .ud-check{display:flex;gap:10px;align-items:flex-start;padding:13px;background:#f8f5fc;border:1px solid #e8e0f0;border-radius:10px;font-size:11px;line-height:1.6}
+#updationDrive .ud-check input{width:17px;min-width:17px;margin:1px 0}
+#updationDrive .ud-submit{width:100%;border:0;border-radius:10px;background:#40117d;color:#fff;padding:14px;font-size:13px;font-weight:900;margin-top:15px}
+#updationDrive .ud-submit:disabled{opacity:.55;cursor:wait}
+#updationDrive .ud-result{display:none;margin-top:14px;padding:15px;border-radius:10px;background:#edf8f1;border:1px solid #cce8d5;color:#145d38;font-size:12px;line-height:1.6}
+#updationDrive .ud-result.error{background:#fff1f1;border-color:#f0cccc;color:#8e2630}
+#updationDrive .ud-smallprint{text-align:center;color:#81778e;font-size:9px;line-height:1.6;padding:0 18px 18px}
+@media(max-width:650px){#updationDrive .ud-grid{grid-template-columns:1fr}#updationDrive .ud-field.full,#updationDrive .ud-subhead{grid-column:1}#updationDrive .ud-head{padding:19px}#updationDrive form{padding:14px}#updationDrive .ud-notice{margin:13px 13px 0}}
+</style>
+<script>
+/* OYMS MEMBER UPDATION DRIVE 2027-28 */
+(() => {
+ const home=document.getElementById('publicHome');
+ const hero=document.getElementById('homeHero');
+ if(!home||!hero)return;
+ const drive=document.createElement('section');
+ drive.id='updationDrive';
+ drive.innerHTML=`
+ <div class="ud-head">
+  <div class="kicker">SANKALP OYMS 2.0 · PM SHRI KV ORDNANCE FACTORY MEDAK</div>
+  <h1>Member Details Updation Drive</h1>
+  <p>Existing Bharat Scouts & Guides members must verify and update their membership details for the 2027–28 session. This is an updation drive only — it is not new membership registration. No student login is required.</p>
+  <div class="ud-deadline">LAST DATE: 29 DECEMBER 2026</div>
+ </div>
+ <div class="ud-notice"><strong>Before you begin</strong>Complete this form carefully using the existing member's correct details. The school/registration team will check the submission and update the OYMS record. Keep your existing BSG UID ready if available. A parent or guardian should review and approve the submission. Do not enter Aadhaar numbers or social-media account IDs here; they are not required for this update.</div>
+ <form id="memberUpdationForm" novalidate>
+  <div class="ud-grid">
+   <div class="ud-subhead">1. Organisation and existing membership</div>
+   <div class="ud-field"><label>BSG State</label><input value="Kendriya Vidyalaya Sangathan State" readonly></div>
+   <div class="ud-field"><label>BSG District</label><input value="BSG Hyderabad Division" readonly></div>
+   <div class="ud-field"><label>KVS Region</label><input value="Hyderabad Region" readonly></div>
+   <div class="ud-field"><label>School / Institution Name *</label><input name="school_name" value="PM SHRI Kendriya Vidyalaya Ordnance Factory Medak" required maxlength="180"></div>
+   <div class="ud-field full"><label>Group / Unit Full Address *</label><textarea name="unit_address" required maxlength="500" placeholder="Enter the full address of your Scout Troop / Guide Company"></textarea></div>
+   <div class="ud-field"><label>Membership Category *</label><select id="udCategory" name="member_category" required><option value="">Select category</option><option>Scout</option><option>Guide</option></select></div>
+   <div class="ud-field"><label>Scout Troop / Guide Company *</label><select id="udUnit" name="unit_name" required><option value="">Select category first</option></select><div class="ud-help">Alluri is for Scouts; Sarojini is for Guides.</div></div>
+   <div class="ud-field full"><label>Recent passport-size photograph (optional)</label><input id="udPhoto" type="file" accept="image/jpeg,image/png,image/webp"><div class="ud-help">JPG, PNG or WebP only; maximum 4 MB. A clear photo in the correct Scout / Guide uniform is encouraged.</div></div>
+
+   <div class="ud-subhead">2. Member's personal details</div>
+   <div class="ud-field"><label>First Name *</label><input name="first_name" required maxlength="80"></div>
+   <div class="ud-field"><label>Middle Name</label><input name="middle_name" maxlength="80"></div>
+   <div class="ud-field"><label>Last Name *</label><input name="last_name" required maxlength="80"></div>
+   <div class="ud-field"><label>Nickname (if any)</label><input name="nickname" maxlength="80"></div>
+   <div class="ud-field"><label>Date of Birth *</label><input name="date_of_birth" type="date" required max="2026-12-27"></div>
+   <div class="ud-field"><label>Blood Group</label><select name="blood_group"><option value="">Select blood group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+   <div class="ud-field"><label>Gender *</label><select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+   <div class="ud-field"><label>Class and Section *</label><input name="class_section" required maxlength="40" placeholder="Example: VIII - A"></div>
+   <div class="ud-field"><label>School Admission Number</label><input name="admission_number" maxlength="40"></div>
+
+   <div class="ud-subhead">3. Parent / Guardian details</div>
+   <div class="ud-field"><label>Father's Full Name *</label><input name="father_name" required maxlength="140"></div>
+   <div class="ud-field"><label>Father's Occupation</label><input name="father_occupation" maxlength="100"></div>
+   <div class="ud-field"><label>Father's Contact Number *</label><input name="father_contact" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required placeholder="10-digit mobile number"></div>
+   <div class="ud-field"><label>Mother's Full Name</label><input name="mother_name" maxlength="140"></div>
+   <div class="ud-field"><label>Mother's Occupation</label><input name="mother_occupation" maxlength="100"></div>
+   <div class="ud-field"><label>Mother's Contact Number</label><input name="mother_contact" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number"></div>
+
+   <div class="ud-subhead">4. Residential address</div>
+   <div class="ud-field full"><label>Complete Residential Address *</label><textarea name="residential_address" required maxlength="600"></textarea></div>
+   <div class="ud-field"><label>State / Union Territory *</label><select name="state" required><option value="">Select state / UT</option><option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Andaman and Nicobar Islands</option><option>Chandigarh</option><option>Dadra and Nagar Haveli and Daman and Diu</option><option>Delhi</option><option>Jammu and Kashmir</option><option>Ladakh</option><option>Lakshadweep</option><option>Puducherry</option></select></div>
+   <div class="ud-field"><label>District *</label><input name="district" required maxlength="100"></div>
+   <div class="ud-field"><label>Town / City / Village *</label><input name="town_village" required maxlength="100"></div>
+   <div class="ud-field"><label>PIN Code *</label><input name="pin_code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code"></div>
+
+   <div class="ud-subhead">5. Contact details</div>
+   <div class="ud-field"><label>Primary Mobile Number *</label><input name="primary_mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+   <div class="ud-field"><label>Alternative Mobile Number</label><input name="alternate_mobile" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10"></div>
+   <div class="ud-field"><label>Emergency Contact Number *</label><input name="emergency_contact" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
+   <div class="ud-field"><label>Emergency Contact Person *</label><input name="emergency_person" required maxlength="120"></div>
+   <div class="ud-field"><label>Relationship to Member *</label><input name="emergency_relationship" required maxlength="60"></div>
+   <div class="ud-field"><label>Primary Email</label><input name="primary_email" type="email" maxlength="160"></div>
+   <div class="ud-field"><label>Secondary Email</label><input name="secondary_email" type="email" maxlength="160"></div>
+   <div class="ud-field"><label>Emergency Email</label><input name="emergency_email" type="email" maxlength="160"></div>
+
+   <div class="ud-subhead">6. Scouting / Guiding membership details</div>
+   <div class="ud-field"><label>Patrol Name</label><input name="patrol_name" maxlength="100"></div>
+   <div class="ud-field"><label>Patrol Leader's Name</label><input name="patrol_leader_name" maxlength="140"></div>
+   <div class="ud-field full"><label>Existing BSG UID (if known)</label><input name="bsg_uid" maxlength="80" placeholder="Enter the existing BSG UID, if available"></div>
+
+   <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
+  </div>
+  <button class="ud-submit" id="udSubmit" type="submit">Submit Member Details</button>
+  <div class="ud-result" id="udResult" role="status" aria-live="polite"></div>
+ </form>
+ <div class="ud-smallprint">Internal school-unit member details updation drive. This is not a new membership registration. Submit only once for each existing member. If you need help, contact your Scout / Guide in-charge through the school.</div>
+ </section>`;
+ hero.insertAdjacentElement('afterend',drive);
+ const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
+ category.addEventListener('change',()=>{unit.replaceChildren();const o=document.createElement('option');o.value=category.value==='Scout'?'Alluri':category.value==='Guide'?'Sarojini':'';o.textContent=category.value==='Scout'?'Alluri (Scout Troop)':category.value==='Guide'?'Sarojini (Guide Company)':'Select category first';unit.append(o);});
+ const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
+ const setResult=(message,isError=false)=>{result.style.display='block';result.classList.toggle('error',isError);result.textContent=message;};
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();result.style.display='none';
+  if(!form.reportValidity())return;
+  const fd=new FormData(form),file=photo.files[0];
+  if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){setResult('Photo must be JPG, PNG or WebP and no larger than 4 MB.',true);return;}
+  btn.disabled=true;btn.textContent='Submitting securely…';
+  let photoPath=null;
+  try{
+   if(file){const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';photoPath=crypto.randomUUID()+'.'+ext;const up=await sb.storage.from('member-updation-photos').upload(photoPath,file,{contentType:file.type,upsert:false});if(up.error)throw up.error;}
+   const reference='UPD-2728-'+crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase();
+   const payload={
+    reference_code:reference,institution_id:'0fe6a8d6-5f68-4af0-a45e-929c8ddc08d3',session:'2027-28',
+    school_name:String(fd.get('school_name')).trim(),unit_address:String(fd.get('unit_address')).trim(),
+    member_category:String(fd.get('member_category')),unit_name:String(fd.get('unit_name')),photo_path:photoPath,
+    first_name:String(fd.get('first_name')).trim(),middle_name:String(fd.get('middle_name')||'').trim()||null,last_name:String(fd.get('last_name')).trim(),nickname:String(fd.get('nickname')||'').trim()||null,
+    date_of_birth:String(fd.get('date_of_birth')),blood_group:String(fd.get('blood_group')||'')||null,gender:String(fd.get('gender')),class_section:String(fd.get('class_section')).trim(),admission_number:String(fd.get('admission_number')||'').trim()||null,
+    father_name:String(fd.get('father_name')).trim(),father_occupation:String(fd.get('father_occupation')||'').trim()||null,father_contact:String(fd.get('father_contact')).trim(),
+    mother_name:String(fd.get('mother_name')||'').trim()||null,mother_occupation:String(fd.get('mother_occupation')||'').trim()||null,mother_contact:String(fd.get('mother_contact')||'').trim()||null,
+    residential_address:String(fd.get('residential_address')).trim(),state:String(fd.get('state')),district:String(fd.get('district')).trim(),town_village:String(fd.get('town_village')).trim(),pin_code:String(fd.get('pin_code')).trim(),
+    primary_mobile:String(fd.get('primary_mobile')).trim(),alternate_mobile:String(fd.get('alternate_mobile')||'').trim()||null,emergency_contact:String(fd.get('emergency_contact')).trim(),emergency_person:String(fd.get('emergency_person')).trim(),emergency_relationship:String(fd.get('emergency_relationship')).trim(),
+    primary_email:String(fd.get('primary_email')||'').trim()||null,secondary_email:String(fd.get('secondary_email')||'').trim()||null,emergency_email:String(fd.get('emergency_email')||'').trim()||null,
+    patrol_name:String(fd.get('patrol_name')||'').trim()||null,patrol_leader_name:String(fd.get('patrol_leader_name')||'').trim()||null,bsg_uid:String(fd.get('bsg_uid')||'').trim()||null,parent_guardian_consent:true,status:'Pending'
+   };
+   const saved=await sb.from('member_updation_submissions').insert(payload);
+   if(saved.error)throw saved.error;
+   form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
+   setResult('Submission successful. Your reference number is '+reference+'. Please keep it for your records. The school / registration team will verify the details and update the existing OYMS record.');
+   result.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){console.error('Member updation submission failed',err);setResult('Your form could not be submitted. Please check your internet connection and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
+  finally{btn.disabled=false;btn.textContent='Submit Member Details';}
+ });
+})();
+</script>
 </body></html>
