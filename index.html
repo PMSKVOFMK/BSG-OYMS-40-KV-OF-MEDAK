@@ -606,7 +606,7 @@ async function requirePatrolLeaderProfile(profile){
 
 async function fetchAllUpdationRows(){
  const rows=[];let start=0;
- while(true){const {data,error}=await sb.from('member_updation_submissions').select('*').order('created_at',{ascending:false}).range(start,start+999);if(error)return {data:null,error};const batch=data||[];rows.push(...batch);if(batch.length<1000)break;start+=1000;}
+ while(true){const {data,error}=await sb.from('member_updation_submissions').select('*').is('deleted_at',null).order('created_at',{ascending:false}).range(start,start+999);if(error)return {data:null,error};const batch=data||[];rows.push(...batch);if(batch.length<1000)break;start+=1000;}
  return {data:rows,error:null};
 }
 let updationDeskCache=[];
@@ -623,6 +623,7 @@ async function loadUpdationDesk(){
   [rec.reference_code,name,rec.member_category+' · '+rec.unit_name,new Date(rec.created_at).toLocaleDateString('en-IN')].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td);});
   const statusCell=document.createElement('td');statusCell.textContent=rec.status||'Pending';tr.append(statusCell);
   const actionCell=document.createElement('td');
+  const remove=document.createElement('button');remove.className='btn light';remove.type='button';remove.style.margin='6px';remove.textContent='Delete duplicate';remove.addEventListener('click',()=>window.deleteUpdationRecord?.(rec,'desk'));actionCell.append(remove);
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='View submitted details';details.append(summary);
   const fields=[['School',rec.school_name],['DOB',rec.date_of_birth],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
   const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.marginTop='8px';pdf.textContent='Download this form (PDF)';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));actionCell.append(pdf);
@@ -669,6 +670,7 @@ function renderAdminUpdationRows(){
   [rec.reference_code,name,(rec.member_category||'—')+' · '+(rec.unit_name||'—'),new Date(rec.created_at).toLocaleDateString('en-IN')].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td);});
   const statusCell=document.createElement('td');statusCell.textContent=rec.status||'Pending';tr.append(statusCell);
   const action=document.createElement('td'),select=document.createElement('select');select.style.maxWidth='180px';
+  const remove=document.createElement('button');remove.className='btn light';remove.type='button';remove.style.margin='6px';remove.textContent='Delete';remove.addEventListener('click',()=>window.deleteUpdationRecord?.(rec,'admin'));action.append(remove);
   const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.margin='6px';pdf.textContent='Individual PDF';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));action.append(pdf);
   const blank=document.createElement('option');blank.value='';blank.textContent='Select registration staff';select.append(blank);
   updationKeepers.forEach(k=>{const o=document.createElement('option');o.value=k.user_id;o.textContent=k.full_name+' · '+k.login_id;select.append(o);});
@@ -1337,7 +1339,7 @@ boot();
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
    setResult('Submission successful. Your temporary Vidyalaya Scout / Guide Registration Number is '+reference+'. Please keep it safely. The school / registration team will manually verify and update the existing OYMS record.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
-  }catch(err){console.error('Member updation submission failed',err);const duplicate=err?.code==='23505';setResult(duplicate?'A submission with this BSG UID or School Admission Number already exists. Please contact the Scout / Guide in-charge instead of submitting again.':'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
+  }catch(err){console.error('Member updation submission failed',err);const duplicate=err?.code==='23505';setResult(duplicate?'A submission with this BSG UID or School Admission Number already exists. Please contact the Scout / Guide in-charge instead of submitting again.':'const msg=String(err?.message||'');const duplicate=/already registered|matching member|unique/i.test(msg);setResult(duplicate?msg:'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
  });
 })();
@@ -1404,7 +1406,29 @@ boot();
   if(!rows?.length){alert('There are no submissions to export.');return;}
   const pages=rows.map((rec,index)=>'<section class="formpage"><header><div class="brand">MEMBER DETAILS UPDATION · 2027–28</div><h1>Member Details – Office Copy</h1><p>Temporary Reference: <b>'+xml(safe(rec.reference_code))+'</b> &nbsp; | &nbsp; Status: '+xml(safe(rec.status))+'</p></header><div class="grid">'+exportFields.map(([key,label])=>'<div class="field"><b>'+xml(label)+'</b><span>'+xml(safe(rec[key]))+'</span></div>').join('')+'</div><footer>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record</footer></section>').join('');
   const w=window.open('','_blank');if(!w){alert('Please allow pop-ups for this site to create the PDF.');return;}
-  w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');
+  w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script>
+<script>
+/* Soft-delete controls: retain an audit trail and protect role boundaries. */
+window.deleteUpdationRecord=async function(rec,source){
+ if(!rec?.id)return;
+ const label=[rec.first_name,rec.middle_name,rec.last_name].filter(Boolean).join(' ')||rec.reference_code||'this submission';
+ if(!confirm('Move the submission for "'+label+'" to Deleted records? It will disappear from active lists and exports. The original record is retained for audit and duplicate submissions can then be entered again if needed.'))return;
+ const buttons=[...document.querySelectorAll('button')].filter(b=>b.textContent==='Delete' || b.textContent==='Delete duplicate');
+ buttons.forEach(b=>b.disabled=true);
+ try{
+  const {error}=await sb.rpc('delete_member_updation_submission',{p_submission_id:rec.id});
+  if(error)throw error;
+  if(Array.isArray(window.adminUpdationCache))window.adminUpdationCache=window.adminUpdationCache.filter(x=>x.id!==rec.id);
+  if(Array.isArray(window.updationDeskCache))window.updationDeskCache=window.updationDeskCache.filter(x=>x.id!==rec.id);
+  if(source==='admin' && typeof loadAdminUpdationDashboard==='function')await loadAdminUpdationDashboard();
+  if(source==='desk' && typeof loadUpdationDesk==='function')await loadUpdationDesk();
+ }catch(err){
+  alert('Could not delete this submission: '+(err?.message||'Please refresh and try again.'));
+  buttons.forEach(b=>b.disabled=false);
+ }
+};
+</script>
+</body></html>');
   w.document.close();
  }
  window.downloadUpdationPdf=downloadUpdationPdf;
