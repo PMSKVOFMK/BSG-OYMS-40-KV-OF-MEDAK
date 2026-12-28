@@ -1041,10 +1041,36 @@ document.getElementById('refreshSessionReport')?.addEventListener('click',loadSe
 document.getElementById('sessionReportSelect')?.addEventListener('change',loadSessionReport);
 document.getElementById('exportSessionCsv')?.addEventListener('click',()=>{const rows=[['Member','Category','BSG UID','Unit ID','Patrol ID','Session Status','Confirmed At'],...sessionReportRows.map(m=>[m.full_name,m.section,m.bsg_uid||'',m.unit_id||'',m.patrol_id||'',m.sessionStatus,m.confirmedAt||''])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='OYMS-Session-Continuation.csv';a.click();URL.revokeObjectURL(url);});
 
+
+async function loadUpdationSubmissionDashboard(msg){
+ const {data:rec,error}=await sb.from('member_updation_submissions').select('*').eq('student_user_id',currentProfile.user_id).is('deleted_at',null).maybeSingle();
+ if(error||!rec){msg.textContent='No linked registration record was found. Please contact your Registration Keeper.';return;}
+ const name=[rec.first_name,rec.middle_name,rec.last_name].filter(Boolean).join(' ');
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value||'—';};
+ put('memberWelcome','Welcome, '+name);put('myName',name);put('myUid',rec.bsg_uid||'Not assigned');put('myUrn',rec.reference_code);put('myCandidateNumber',rec.reference_code);put('myVerification',rec.status||'Submitted');put('myOymsStatus',rec.oyms_updated_at?'✓ OYMS Updation Completed':'OYMS Updation Pending');put('mySection',rec.member_category);put('myRank',rec.unit_name);put('myStatus',rec.status);put('myDob',rec.date_of_birth);put('myEmail',rec.primary_email);put('myPhone',rec.primary_mobile);
+ const root=document.getElementById('memberDashboard');let panel=document.getElementById('myUpdationRecordPanel');
+ if(!panel){panel=document.createElement('div');panel.id='myUpdationRecordPanel';panel.className='panel';panel.style.marginTop='14px';root.insertBefore(panel,root.children[1]);}
+ panel.replaceChildren();
+ const heading=document.createElement('h3');heading.textContent='SANKALP Member Details Updation';panel.append(heading);
+ const status=document.createElement('p');status.className='callout';status.textContent=rec.oyms_updated_at?'OYMS Updation Completed — '+new Date(rec.oyms_updated_at).toLocaleString('en-IN'):'Your form is saved. Official OYMS updation is still pending.';panel.append(status);
+ const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.textContent='Download My Submitted Form (PDF)';pdf.onclick=()=>downloadUpdationPdf([rec],'My-Member-Details-'+rec.reference_code);panel.append(pdf);
+ const req=document.createElement('div');req.style.marginTop='12px';panel.append(req);
+ const {data:requests}=await sb.from('member_updation_correction_requests').select('id,status,reason,requested_at,decided_at').eq('submission_id',rec.id).order('requested_at',{ascending:false}).limit(1);
+ const latest=requests?.[0];
+ if(latest){const state=document.createElement('p');state.className='muted';state.textContent='Correction request: '+latest.status.toUpperCase()+(latest.reason?' · '+latest.reason:'');req.append(state);}
+ if(rec.frozen){
+  const ask=document.createElement('button');ask.className='btn';ask.type='button';ask.textContent=latest?.status==='pending'?'Correction Request Pending':'Request Unfreeze for Correction';ask.disabled=latest?.status==='pending'||!!rec.oyms_updated_at;
+  ask.onclick=async()=>{const reason=prompt('Please describe the correction required:');if(!reason||reason.trim().length<5)return;ask.disabled=true;const {error:e}=await sb.rpc('request_member_updation_unfreeze',{p_submission_id:rec.id,p_reason:reason.trim()});if(e){alert(e.message);ask.disabled=false;return;}ask.textContent='Correction Request Submitted';};
+  req.append(ask);
+ }else{
+  const note=document.createElement('p');note.className='callout';note.textContent='Your correction request was approved. Please contact your Registration Keeper to submit the corrected details.';req.append(note);
+ }
+ msg.textContent='Your SANKALP registration record and updation status are loaded.';
+}
 async function loadMemberDashboard(){
  const msg=document.getElementById('memberLoadMessage');msg.textContent='Loading your membership record…';
  const {data,error}=await sb.from('bsg_members').select('id,institution_id,full_name,bsg_uid,section,rank,status,date_of_birth,email,contact_no,urn,candidate_number,is_verified,is_frozen,oyms_updated,unfreeze_request').eq('user_id',currentProfile.user_id).single();
- if(error||!data){msg.textContent='No member record is linked to this login yet. Please contact your Unit Leader or Admin.';return;}
+ if(error||!data){await loadUpdationSubmissionDashboard(msg);return;}
  currentMemberRecord=data;const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value||'—';};
  put('memberWelcome','Welcome, '+(data.full_name||'Member'));put('myName',data.full_name);put('myUid',data.bsg_uid||'Not assigned');put('myUrn',data.urn||'Pending');put('myCandidateNumber',data.candidate_number||'—');put('myVerification',data.is_verified?'✓ Verified':'Awaiting verification');put('myOymsStatus',data.oyms_updated?'✓ OYMS Updated':'OYMS Pending');put('mySection',data.section);put('myRank',data.rank);put('myStatus',data.status);put('myDob',data.date_of_birth);put('myEmail',data.email);put('myPhone',data.contact_no);
  const unfreezeBtn=document.getElementById('memberRequestUnfreeze');if(unfreezeBtn){unfreezeBtn.hidden=!data.is_frozen||data.unfreeze_request?.status==='pending';unfreezeBtn.onclick=async()=>{const reason=prompt('Describe the correction required (5–500 characters):');if(!reason)return;unfreezeBtn.disabled=true;const {error:e}=await sb.rpc('request_bsg_member_unfreeze',{p_member_id:data.id,p_reason:reason});if(e){alert('Request not submitted: '+e.message);unfreezeBtn.disabled=false;return;}unfreezeBtn.textContent='Unfreeze Request Submitted';unfreezeBtn.hidden=false;}}msg.textContent='Your personal membership record is loaded securely.';await loadMemberContinuation(data);await loadMemberActivities(data);
@@ -1308,7 +1334,7 @@ boot();
   <p>Existing Bharat Scouts & Guides members must verify and update their membership details for the 2027–28 session. This is an updation drive only — it is not new membership registration. No student login is required.</p>
   <div class="ud-deadline">LAST DATE: 29 DECEMBER 2026</div>
  </div>
- <div class="ud-notice"><strong>Before you begin</strong>Complete this form carefully using the existing member's correct details. The school/registration team will check the submission and update the existing OYMS record. After submission, you will receive a temporary Vidyalaya Scout / Guide Registration Number (S-0001 or G-0001). Keep it safely for future reference. Keep your existing BSG UID ready if available. A parent or guardian should review and approve the submission. Do not enter Aadhaar numbers or social-media account IDs here; they are not required for this update.</div>
+ <div class="ud-notice"><strong>Before you begin</strong>Complete this form carefully using the existing member's correct details. The school/registration team will check the submission and update the existing OYMS record. After submission, you will receive a temporary Vidyalaya Scout / Guide Registration Number (S-0001 or G-0001). Keep it safely for future reference. Keep your existing BSG UID ready if available. A parent or guardian should review and approve the submission. Use an active Primary Email address so the school can contact you.</div>
  <form id="memberUpdationForm" novalidate>
   <div class="ud-grid">
    <div class="ud-subhead">1. Organisation and existing membership</div>
@@ -1353,7 +1379,7 @@ boot();
    <div class="ud-field"><label>Emergency Contact Number *</label><input name="emergency_contact" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
    <div class="ud-field"><label>Emergency Contact Person *</label><input name="emergency_person" required maxlength="120"></div>
    <div class="ud-field"><label>Relationship to Member *</label><input name="emergency_relationship" required maxlength="60"></div>
-   <div class="ud-field"><label>Primary Email</label><input name="primary_email" type="email" maxlength="160"></div>
+   <div class="ud-field"><label>Primary Email</label><input name="primary_email" type="email" required maxlength="160"></div>
    <div class="ud-field"><label>Secondary Email</label><input name="secondary_email" type="email" maxlength="160"></div>
    <div class="ud-field"><label>Emergency Email</label><input name="emergency_email" type="email" maxlength="160"></div>
 
