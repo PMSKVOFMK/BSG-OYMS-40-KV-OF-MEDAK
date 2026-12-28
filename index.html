@@ -164,7 +164,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
   <div class="home-section-head"><h2>Photo Gallery</h2><p>Featured photographs are displayed in the homepage slideshow. More gallery features can be managed by the Super Admin.</p></div>
   <div class="home-section-grid" id="homeGalleryGrid"><div class="home-gallery-note">Published photographs will appear here when the Super Admin adds image slides.</div></div>
  </section>
- <section class="home-section" aria-label="Super Admin access" style="padding-top:0;padding-bottom:22px"><div style="max-width:1050px;margin:0 auto;padding:0 18px"><a href="./?updationAdmin=1" style="display:flex;align-items:center;justify-content:center;gap:12px;max-width:360px;margin:0 auto;padding:15px 20px;border-radius:12px;background:linear-gradient(120deg,#35106f,#5a2a91);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.5px;box-shadow:0 5px 16px #35106f24"><span style="font-size:22px" aria-hidden="true">⚙</span><span>SUPER ADMIN LOGIN ↗</span></a></div></section>
+ <section class="home-section" aria-label="Super Admin access" style="padding-top:0;padding-bottom:22px"><div style="max-width:1050px;margin:0 auto;padding:0 18px"><a href="./?portalLogin=1" style="display:flex;align-items:center;justify-content:center;gap:12px;max-width:360px;margin:0 auto;padding:15px 20px;border-radius:12px;background:linear-gradient(120deg,#35106f,#5a2a91);color:#fff;text-decoration:none;font-weight:800;letter-spacing:.5px;box-shadow:0 5px 16px #35106f24"><span style="font-size:22px" aria-hidden="true">⚙</span><span>SUPER ADMIN LOGIN ↗</span></a></div></section>
 <section class="home-section" id="aboutBsg">
   <div class="home-section-head"><h2>About The Bharat Scouts and Guides</h2><p>Learning by doing, service to the community, teamwork and responsible citizenship.</p></div>
   <div class="home-section-grid">
@@ -838,7 +838,7 @@ document.getElementById('keeperAccountForm')?.addEventListener('submit',async e=
  finally{btn.disabled=false;btn.textContent='Create Registration Keeper';}
 });
 
-function showHome(){const params=new URLSearchParams(location.search),specialRoute=params.get('updationLogin')==='1'||params.get('updationAdmin')==='1'||params.get('studentLogin')==='1';publicHome.hidden=specialRoute;loginScreen.hidden=!specialRoute;portalShell.hidden=true;}
+function showHome(){const params=new URLSearchParams(location.search),specialRoute=params.get('updationLogin')==='1'||params.get('updationAdmin')==='1'||params.get('studentLogin')==='1'||params.get('portalLogin')==='1';publicHome.hidden=specialRoute;loginScreen.hidden=!specialRoute;portalShell.hidden=true;}
 function showLogin(){publicHome.hidden=true;loginScreen.hidden=false;portalShell.hidden=true;document.getElementById('loginError').textContent='';}
 function showPortal(profile){
  currentProfile=profile;publicHome.hidden=true;loginScreen.hidden=true;portalShell.hidden=false;
@@ -1316,7 +1316,7 @@ if(slideForm)slideForm.addEventListener('submit',async e=>{
  if(error){await sb.storage.from('oyms-homepage-slides').remove([path]);alert('Could not save slide: '+error.message);return;}
  slideForm.reset();await loadSlides();await loadPublicSlides();alert('Slide uploaded and saved. Publish it to show it on the public homepage.');
 });
-async function boot(){await loadPublicSlides();await loadPublicTickerNotices();await loadOymUpdationNotices();const params=new URLSearchParams(location.search),updationRoute=params.get('updationLogin')==='1',updationAdminRoute=params.get('updationAdmin')==='1',studentRoute=params.get('studentLogin')==='1';const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){const routeAllowed=studentRoute?p.role==='member':updationRoute?p.role==='registration_keeper':updationAdminRoute?['super_admin','institution_admin'].includes(p.role):p.role!=='registration_keeper';if(!routeAllowed){await sb.auth.signOut();showHome();return;}if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(!updationRoute&&!updationAdminRoute&&p.role!=='member'&&p.role!=='registration_keeper'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
+async function boot(){await loadPublicSlides();await loadPublicTickerNotices();await loadOymUpdationNotices();const params=new URLSearchParams(location.search),updationRoute=params.get('updationLogin')==='1',updationAdminRoute=params.get('updationAdmin')==='1',studentRoute=params.get('studentLogin')==='1',portalLoginRoute=params.get('portalLogin')==='1';const {data:{session}}=await sb.auth.getSession();if(session){const {data:p}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,assigned_unit_id,assigned_patrol_id,profile_completed').eq('user_id',session.user.id).maybeSingle();if(p){const routeAllowed=studentRoute?p.role==='member':updationRoute?p.role==='registration_keeper':updationAdminRoute?['super_admin','institution_admin'].includes(p.role):p.role!=='registration_keeper';if(!routeAllowed){await sb.auth.signOut();showHome();return;}if(p.role==='patrol_leader'&&p.profile_completed===false){await requirePatrolLeaderProfile(p);}else{showPortal(p);if(!updationRoute&&!updationAdminRoute&&p.role!=='member'&&p.role!=='registration_keeper'){await loadSlides();showPage('dashboard');}}}else{await sb.auth.signOut();showHome();}}else showHome();}
 boot();
 </script><script>
 (() => {
@@ -1558,18 +1558,18 @@ boot();
 <script>
 /* Separate, branded login screens for the temporary member updation drive. */
 (() => {
- const params=new URLSearchParams(location.search),memberRoute=params.get('updationLogin')==='1',adminRoute=params.get('updationAdmin')==='1',studentRoute=params.get('studentLogin')==='1';
- if(!memberRoute&&!adminRoute&&!studentRoute)return;
- document.title=adminRoute?'Member Updation Admin Login · 2027–28':studentRoute?'Student / Member Portal Login · 2027–28':'Registration Updation Member Login · 2027–28';
+ const params=new URLSearchParams(location.search),memberRoute=params.get('updationLogin')==='1',adminRoute=params.get('updationAdmin')==='1',studentRoute=params.get('studentLogin')==='1',portalLoginRoute=params.get('portalLogin')==='1';
+ if(!memberRoute&&!adminRoute&&!studentRoute&&!portalLoginRoute)return;
+ document.title=portalLoginRoute?'SANKALP Portal Login':adminRoute?'Member Updation Admin Login · 2027–28':studentRoute?'Student / Member Portal Login · 2027–28':'Registration Updation Member Login · 2027–28';
  const login=document.getElementById('loginScreen'),role=document.getElementById('loginRole'),card=login?.querySelector('.login-card');
  document.getElementById('publicHome').hidden=true;login.hidden=false;
  if(card){
   const h=card.querySelector('h1'),p=card.querySelector('p'),brand=card.querySelector('.login-brand span');
-  if(h)h.textContent=adminRoute?'Member Updation Admin Login':studentRoute?'Student / Member Portal Login':'Registration Updation Member Login';
-  if(p)p.textContent=adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':studentRoute?'Students and members: sign in with the Login ID shown after submitting Part A and your Date of Birth (YYYY-MM-DD) as the initial temporary password. You can view only your own record, track verification and request corrections.':'Authorised Registration Members: sign in to process assigned member records.';
+  if(h)h.textContent=portalLoginRoute?'SANKALP Portal Login':adminRoute?'Member Updation Admin Login':studentRoute?'Student / Member Portal Login':'Registration Updation Member Login';
+  if(p)p.textContent=portalLoginRoute?'Sign in to the normal SANKALP portal with your authorised portal account.':adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':studentRoute?'Students and members: sign in with the Login ID shown after submitting Part A and your Date of Birth (YYYY-MM-DD) as the initial temporary password. You can view only your own record, track verification and request corrections.':'Authorised Registration Members: sign in to process assigned member records.';
   if(brand)brand.textContent='MEMBER DETAILS UPDATION · 2027–28';const brandImage=card.querySelector('.login-brand img');if(brandImage)brandImage.hidden=true;
   const links=document.createElement('div');links.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px';
-  const other=document.createElement('a');other.href=adminRoute?'./?updationLogin=1':studentRoute?'./?updationAdmin=1':'./?studentLogin=1';other.textContent=adminRoute?'Registration Member Login':studentRoute?'Admin Login':'Student / Member Login';other.style.color='#54218a';
+  const other=document.createElement('a');other.href=portalLoginRoute?'./?studentLogin=1':adminRoute?'./?updationLogin=1':studentRoute?'./?portalLogin=1':'./?studentLogin=1';other.textContent=portalLoginRoute?'Student / Member Login':adminRoute?'Registration Member Login':studentRoute?'Normal Portal Login':'Student / Member Login';other.style.color='#54218a';
   const home=document.createElement('a');home.href='./';home.textContent='Main Website';home.style.color='#54218a';
   links.append(other,home);card.append(links);
  }
