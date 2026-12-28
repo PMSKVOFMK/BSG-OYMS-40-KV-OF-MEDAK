@@ -1,5 +1,5 @@
 const CACHE_NAME = 's2-pwa-shell-v12';
-const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './assets/favicon.svg?v=11'];
+const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './assets/sankalp-logo.webp?v=12'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
