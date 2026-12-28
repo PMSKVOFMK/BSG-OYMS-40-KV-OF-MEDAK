@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg?v=10" type="image/svg+xml"><link rel="apple-touch-icon" href="./assets/icon.svg">
+<html lang="en"><head><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/favicon.svg?v=11" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" href="./assets/favicon.svg?v=11">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#35106f"><title>SANKALP OYMS 2.0 | PM SHRI KV OF Medak</title>
 <style>
@@ -145,7 +145,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section id="publicHome" class="public-home">
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
-  <div class="home-brand"><img class="sankalp-logo" src="https://cdn.bansalacademy.in/uploads/KVS%20logo__w3000.png" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
+  <div class="home-brand"><img class="sankalp-logo" src="./assets/favicon.svg?v=11" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
   <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a></div>
  </header>
  
@@ -1388,6 +1388,23 @@ boot();
 #updationDrive .ud-result.error{background:#fff1f1;border-color:#f0cccc;color:#8e2630}
 #updationDrive .ud-smallprint{text-align:center;color:#81778e;font-size:9px;line-height:1.6;padding:0 18px 18px}
 @media(max-width:650px){#updationDrive .ud-grid{grid-template-columns:1fr}#updationDrive .ud-field.full,#updationDrive .ud-subhead{grid-column:1}#updationDrive .ud-head{padding:19px}#updationDrive form{padding:14px}#updationDrive .ud-notice{margin:13px 13px 0}}
+
+/* Refined public landing page styling */
+.home-head{gap:18px;padding-top:14px;padding-bottom:14px}
+.home-brand{min-width:230px}
+.sankalp-logo{width:68px;height:68px;border:2px solid #e7d39a;padding:2px;box-shadow:0 3px 12px #173c6718}
+.home-login{border-radius:8px;transition:transform .18s ease,box-shadow .18s ease}
+.home-login:hover{transform:translateY(-1px);box-shadow:0 5px 14px #173c6730}
+.public-nav{gap:6px;padding:10px 16px}
+.public-nav a{border-radius:7px;font-size:11px}
+.home-hero{min-height:420px;background:radial-gradient(circle at 80% 20%,#4388b5 0%,transparent 35%),linear-gradient(120deg,#102f54,#245f88 62%,#32155c)}
+.home-hero:after{background:linear-gradient(90deg,#092747d9,#174b7b6b 70%,#25104480)}
+.hero-copy{max-width:850px}
+.hero-copy h1{letter-spacing:.2px}
+.home-section{margin-top:38px;margin-bottom:38px}
+.home-info-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.home-info-card:hover{transform:translateY(-2px);border-color:#d6c5eb;box-shadow:0 8px 22px #35106f12}
+@media(max-width:760px){.home-head{align-items:flex-start;flex-direction:column}.home-head>div:last-child{width:100%;justify-content:flex-start!important}.home-brand{min-width:0}.home-login{padding:10px 12px}.home-hero{min-height:360px}}
 </style>
 <script>
 /* OYMS MEMBER UPDATION DRIVE 2027-28 */
