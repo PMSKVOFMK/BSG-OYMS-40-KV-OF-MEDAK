@@ -88,6 +88,8 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 .upd-status-pill{display:inline-flex;align-items:center;border-radius:99px;padding:4px 8px;background:#f0ebf7;color:#513276;font-size:10px;font-weight:800}
 @media(max-width:760px){.upd-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.upd-hero{padding:19px}.upd-progress-row{grid-template-columns:1fr}.upd-filters{grid-template-columns:1fr}.upd-sectionhead{align-items:flex-start;flex-direction:column}}
 @media(max-width:420px){.upd-stat{padding:12px}.upd-stat strong{font-size:23px}.upd-hero-mark{display:none}}
+
+.ud-review-bar{display:grid;gap:12px;margin:16px 0}.ud-preview-btn{background:#eee7f8!important;color:#40117d!important}.ud-confirm{display:flex;gap:10px;align-items:flex-start;padding:13px;background:#f7f3fc;border:1px solid #dfd2ef;border-radius:10px;font-size:11px;font-weight:700;line-height:1.5}.ud-confirm input{margin-top:2px;width:17px;height:17px;flex:0 0 auto}.ud-submit:disabled{opacity:.45;cursor:not-allowed}.ud-preview-modal,.ud-success-modal{position:fixed;inset:0;z-index:9999;background:#160b29d9;display:grid;place-items:center;padding:12px}.ud-preview-dialog{width:min(900px,100%);height:min(94vh,900px);background:#fff;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}.ud-preview-head{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;background:#40117d;color:#fff}.ud-preview-head button{border:0;background:#ffffff25;color:#fff;border-radius:50%;width:30px;height:30px;font-size:22px}.ud-preview-dialog iframe{border:0;flex:1;min-height:0;width:100%}.ud-preview-actions{display:flex;gap:9px;justify-content:flex-end;flex-wrap:wrap;padding:12px}.ud-preview-actions button,.ud-success-card button{border:0;border-radius:8px;padding:11px 15px;background:#40117d;color:#fff;font-weight:800}.ud-preview-actions button:first-child{background:#eee7f8;color:#40117d}.ud-success-card{width:min(430px,100%);background:#fff;border-radius:17px;padding:28px;text-align:center;box-shadow:0 20px 60px #0005}.ud-success-icon{width:58px;height:58px;border-radius:50%;background:#e5f6ed;color:#138451;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}.ud-success-card h2{color:#35106f;margin:8px 0}.ud-success-card p{color:#61566f;font-size:13px;line-height:1.7;white-space:pre-line}.ud-success-card button{margin-top:12px;min-width:130px}
 </style><style>
 .verification-table select,.verification-table input{min-width:125px;padding:8px;border:1px solid #ddd1e9;border-radius:8px;background:#fff;color:#32115d}.verification-table .save-verification{white-space:nowrap;padding:8px 12px;border:0;border-radius:8px;background:#4b1a7d;color:#fff;cursor:pointer}.verification-table .save-verification:disabled{opacity:.55;cursor:wait}.verification-type-cards{margin-bottom:16px}.verification-queue .sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.verification-queue .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.verification-queue .toolbar input{flex:1;min-width:220px}.verification-queue .toolbar select{min-width:180px}.verification-table td{vertical-align:middle}.verification-table .readonly-status{font-weight:700;color:#563080}.verification-queue .tablewrap{overflow:auto}
 .official-update-ticker{display:flex;align-items:center;gap:12px;overflow:hidden;background:#32115d;color:#fff;padding:10px 16px;border-radius:10px;margin:14px 0}.official-update-ticker strong{flex:0 0 auto;color:#ffd76b}.official-update-track{display:flex;gap:32px;white-space:nowrap;animation:sankalpTicker 38s linear infinite}.official-update-track a{color:#fff;text-decoration:none}.official-update-track a:hover{text-decoration:underline;color:#ffd76b}@keyframes sankalpTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media(prefers-reduced-motion:reduce){.official-update-track{animation:none;overflow-x:auto}}
@@ -1458,8 +1460,11 @@ boot();
 
    <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
   </div>
-  <button class="ud-submit" id="udSubmit" type="submit">Submit Member Details</button>
+  <div class="ud-review-bar"><button class="ud-submit ud-preview-btn" id="udPreview" type="button">Preview Completed Form (PDF)</button><label class="ud-confirm"><input id="udConfirmed" type="checkbox" required><span>I have reviewed the PDF preview and confirm that all entered details are correct.</span></label></div>
+  <button class="ud-submit" id="udSubmit" type="submit" disabled>Confirm & Submit Member Details</button>
   <div class="ud-result" id="udResult" role="status" aria-live="polite"></div>
+  <div class="ud-preview-modal" id="udPreviewModal" hidden><div class="ud-preview-dialog"><div class="ud-preview-head"><b>Review your Member Details Form</b><button type="button" id="udPreviewClose" aria-label="Close preview">×</button></div><iframe id="udPreviewFrame" title="PDF form preview"></iframe><div class="ud-preview-actions"><button type="button" id="udPreviewDownload">Download Preview PDF</button><button type="button" id="udPreviewAccept">I have checked everything — Continue</button></div></div></div>
+  <div class="ud-success-modal" id="udSuccessModal" hidden><div class="ud-success-card"><div class="ud-success-icon">✓</div><h2>Form Submitted Successfully</h2><p id="udSuccessText"></p><button type="button" id="udSuccessClose">Continue</button></div></div>
  </form>
  <div class="ud-smallprint">Internal school-unit member details updation drive. This is not a new membership registration. Submit only once for each existing member. If you need help, contact your Scout / Guide in-charge through the school.</div>
  </section>`;
@@ -1468,10 +1473,31 @@ boot();
  const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
  category.addEventListener('change',()=>{unit.replaceChildren();const o=document.createElement('option');o.value=category.value==='Scout'?'Alluri':category.value==='Guide'?'Sarojini':'';o.textContent=category.value==='Scout'?'Alluri (Scout Troop)':category.value==='Guide'?'Sarojini (Guide Company)':'Select category first';unit.append(o);});
  const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
+ const previewBtn=drive.querySelector('#udPreview'),confirmed=drive.querySelector('#udConfirmed'),previewModal=drive.querySelector('#udPreviewModal'),previewFrame=drive.querySelector('#udPreviewFrame'),successModal=drive.querySelector('#udSuccessModal');
+ let previewBlob=null,previewUrl=null;
+ const makePreviewPdf=()=>{
+  const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('PDF preview engine is loading. Please wait and try again.');
+  const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});const pageW=210,left=15,right=195;let y=16;
+  const heading=(t)=>{doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(64,17,125);doc.text(t,left,y);y+=7;};
+  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(64,17,125);doc.text('SANKALP OYMS 2.0',left,y);y+=7;
+  doc.setFontSize(11);doc.text('MEMBER DETAILS UPDATION FORM · 2027–28',left,y);y+=6;
+  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,80,105);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak',left,y);y+=9;
+  const entries=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(el=>el.type!=='file'&&el.type!=='checkbox').map(el=>{const label=el.closest('.ud-field')?.querySelector('label')?.textContent||el.name;return [label.replace(/\s*\*\s*$/,''),el.value||'Not provided'];});
+  let col=0;const w=87;
+  entries.forEach(([label,value])=>{const lines=doc.splitTextToSize(String(value),w-6);const h=Math.max(13,8+lines.length*4);if(y+h>277){doc.addPage();y=16;col=0;}const x=left+(col?93:0);doc.setDrawColor(218,210,230);doc.setFillColor(250,248,253);doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(105,90,125);doc.text(String(label).slice(0,75),x+3,y+4.5);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(35,25,50);doc.text(lines,x+3,y+9.5);if(col===0)col=1;else{col=0;y+=h+3;}});
+  doc.setFontSize(7);doc.setTextColor(110,100,125);doc.text('PRE-SUBMISSION PREVIEW · Please verify every entry before submitting.',105,288,{align:'center'});return doc.output('blob');
+ };
+ previewBtn.addEventListener('click',()=>{try{if(!form.reportValidity())return;previewBlob=makePreviewPdf();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);previewFrame.src=previewUrl;previewModal.hidden=false;}catch(err){setResult(err.message||'Could not create PDF preview.',true);}});
+ drive.querySelector('#udPreviewClose').addEventListener('click',()=>previewModal.hidden=true);
+ drive.querySelector('#udPreviewAccept').addEventListener('click',()=>{confirmed.checked=true;btn.disabled=false;previewModal.hidden=true;});
+ drive.querySelector('#udPreviewDownload').addEventListener('click',()=>{if(!previewBlob)return;const a=document.createElement('a');a.href=previewUrl;a.download='Member-Form-Preview.pdf';a.click();});
+ confirmed.addEventListener('change',()=>{btn.disabled=!confirmed.checked;});
+ drive.querySelector('#udSuccessClose').addEventListener('click',()=>{successModal.hidden=true;});
  const setResult=(message,isError=false)=>{result.style.display='block';result.classList.toggle('error',isError);result.textContent=message;};
  form.addEventListener('submit',async e=>{
   e.preventDefault();result.style.display='none';
   if(!form.reportValidity())return;
+  if(!confirmed.checked||!previewBlob){setResult('Please preview the PDF and confirm that all details are correct before submitting.',true);return;}
   const fd=new FormData(form),file=photo.files[0];
   if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){setResult('Photo must be JPG, PNG or WebP and no larger than 4 MB.',true);return;}
   btn.disabled=true;btn.textContent='Submitting securely…';
@@ -1497,8 +1523,9 @@ boot();
    const reference=saved.data?.reference_code;
    if(!reference||!saved.data?.login_created)throw new Error('The form was saved, but student login creation could not be confirmed. Contact the Registration Keeper with reference '+(reference||'not available')+'.');
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
-   setResult('Submission successful! Your student login has been created. Login ID: '+reference+'. Temporary password: your Date of Birth in YYYY-MM-DD format. Use MEMBER LOGIN to check your status and download your submitted form. Keep these details private.');
-   result.scrollIntoView({behavior:'smooth',block:'center'});
+   const successText='Your member details have been received.\\nLogin ID: '+reference+'\\nTemporary password: Date of Birth (YYYY-MM-DD)\\nPlease keep these login details private. MEMBER LOGIN will be available when the login facility is opened.';
+   drive.querySelector('#udSuccessText').textContent=successText;successModal.hidden=false;
+   setResult('Submission successful. Reference: '+reference+'.');
   }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
  });
