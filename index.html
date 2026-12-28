@@ -668,6 +668,23 @@ async function loadUpdationDesk(){
   [rec.reference_code,name,rec.member_category+' · '+rec.unit_name,new Date(rec.created_at).toLocaleDateString('en-IN')].forEach(v=>{const td=document.createElement('td');td.textContent=v||'—';tr.append(td);});
   const statusCell=document.createElement('td');statusCell.textContent=rec.status||'Pending';tr.append(statusCell);
   const actionCell=document.createElement('td');
+  if(currentProfile.role==='registration_keeper'){
+   const reqBox=document.createElement('div');reqBox.style.cssText='margin:8px 0;padding:10px;border:1px solid #e4d9ef;border-radius:9px;background:#fff';reqBox.textContent='Checking correction requests…';actionCell.append(reqBox);
+   sb.from('member_updation_correction_requests').select('*').eq('submission_id',rec.id).order('requested_at',{ascending:false}).limit(1).then(({data,error})=>{
+    reqBox.replaceChildren();
+    if(error){reqBox.textContent='Correction request status unavailable.';return;}
+    const rq=data?.[0];if(!rq){reqBox.textContent='No unfreeze request';return;}
+    const state=document.createElement('b');state.textContent='Correction request: '+rq.status.toUpperCase();reqBox.append(state);
+    if(rq.reason){const reason=document.createElement('div');reason.textContent='Reason: '+rq.reason;reqBox.append(reason);}
+    if(rq.status==='pending'){
+     ['YES','NO'].forEach(choice=>{const b=document.createElement('button');b.type='button';b.className='btn '+(choice==='NO'?'light':'');b.style.margin='8px 5px 0 0';b.textContent=choice;b.onclick=async()=>{b.disabled=true;const {error:e}=await sb.rpc('decide_member_updation_unfreeze',{p_request_id:rq.id,p_approve:choice==='YES'});if(e){alert(e.message);b.disabled=false;return;}reqBox.textContent=choice==='YES'?'Approved — student correction access enabled.':'Rejected — record remains frozen.';await loadUpdationDesk();};reqBox.append(b);});
+    }
+    if(rq.old_values||rq.new_values){
+     const compare=document.createElement('div');compare.style.cssText='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px';
+     [['Previous details',rq.old_values],['Corrected details',rq.new_values]].forEach(([label,obj])=>{const pane=document.createElement('pre');pane.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid #d22;border-radius:7px;padding:8px;font:10px/1.5 system-ui';pane.textContent=label+'\\n'+JSON.stringify(obj||{},null,2);compare.append(pane);});reqBox.append(compare);
+    }
+   });
+  }
   const remove=document.createElement('button');remove.className='btn light';remove.type='button';remove.style.margin='6px';remove.textContent='Delete duplicate';remove.addEventListener('click',()=>window.deleteUpdationRecord?.(rec,'desk'));actionCell.append(remove);
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='View submitted details';details.append(summary);
   const fields=[['School',rec.school_name],['DOB',rec.date_of_birth],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
