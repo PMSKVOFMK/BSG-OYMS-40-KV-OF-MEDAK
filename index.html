@@ -1528,15 +1528,13 @@ boot();
 
 
 <script>
-/* Local-only exports for the temporary Member Details Updation drive.
-   PDF uses the browser print-to-PDF dialog; Excel is SpreadsheetML .xls,
-   opened directly by Microsoft Excel. No submission data is sent to a third party. */
+/* Local-only exports for the temporary Member Details Updation drive. */
+<script>
 (() => {
  const exportFields=[
-  ['reference_code','Temporary Registration Number'],['session','Session'],['created_at','Submission Date'],
-  ['status','Status'],['school_name','School / Institution'],['unit_address','Unit Address'],
-  ['member_category','Membership Category'],['unit_name','Troop / Company'],['first_name','First Name'],
-  ['middle_name','Middle Name'],['last_name','Last Name'],['nickname','Nickname'],['date_of_birth','Date of Birth'],
+  ['reference_code','Temporary Registration Number'],['session','Session'],['created_at','Submission Date'],['status','Status'],
+  ['school_name','School / Institution'],['unit_address','Unit Address'],['member_category','Membership Category'],['unit_name','Troop / Company'],
+  ['first_name','First Name'],['middle_name','Middle Name'],['last_name','Last Name'],['nickname','Nickname'],['date_of_birth','Date of Birth'],
   ['blood_group','Blood Group'],['gender','Gender'],['class_section','Class / Section'],['admission_number','Admission Number'],
   ['father_name',"Father's Name"],['father_occupation',"Father's Occupation"],['father_contact',"Father's Contact"],
   ['mother_name',"Mother's Name"],['mother_occupation',"Mother's Occupation"],['mother_contact',"Mother's Contact"],
@@ -1560,9 +1558,19 @@ boot();
  }
  function downloadUpdationPdf(rows,name){
   if(!rows?.length){alert('There are no submissions to export.');return;}
-  const pages=rows.map((rec,index)=>'<section class="formpage"><header><div class="brand">MEMBER DETAILS UPDATION · 2027–28</div><h1>Member Details – Office Copy</h1><p>Temporary Reference: <b>'+xml(safe(rec.reference_code))+'</b> &nbsp; | &nbsp; Status: '+xml(safe(rec.status))+'</p></header><div class="grid">'+exportFields.map(([key,label])=>'<div class="field"><b>'+xml(label)+'</b><span>'+xml(safe(rec[key]))+'</span></div>').join('')+'</div><footer>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record</footer></section>').join('');
+  const pages=rows.map(rec=>'<section class="formpage"><header><div class="brand">MEMBER DETAILS UPDATION · 2027–28</div><h1>Member Details – Office Copy</h1><p>Temporary Reference: <b>'+xml(safe(rec.reference_code))+'</b> &nbsp; | &nbsp; Status: '+xml(safe(rec.status))+'</p></header><div class="grid">'+exportFields.map(([key,label])=>'<div class="field"><b>'+xml(label)+'</b><span>'+xml(safe(rec[key]))+'</span></div>').join('')+'</div><footer>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record</footer></section>').join('');
   const w=window.open('','_blank');if(!w){alert('Please allow pop-ups for this site to create the PDF.');return;}
-  w.document.open();w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script>
+  w.document.open();
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');
+  w.document.close();
+ }
+ window.downloadUpdationPdf=downloadUpdationPdf;
+ document.getElementById('adminExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
+ document.getElementById('adminExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
+ document.getElementById('deskExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
+ document.getElementById('deskExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
+})();
+</script>
 <script>
 /* Soft-delete controls: retain an audit trail and protect role boundaries. */
 window.deleteUpdationRecord=async function(rec,source){
