@@ -144,7 +144,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><img class="sankalp-logo" src="https://cdn.bansalacademy.in/uploads/KVS%20logo__w3000.png" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
-  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a><a class="home-login" href="./?updationLogin=1" style="background:#4b1a7d;text-decoration:none">REGISTRATION MEMBER LOGIN ↗</a><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a><button class="home-login" id="goLogin">PORTAL LOGIN ↗</button></div>
  </header>
  
 
@@ -425,10 +425,11 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <section class="page" id="updationAdmin">
 <div class="upd-hero"><div><span class="upd-eyebrow">SANKALP · ADMIN CONTROL CENTRE</span><h2>Member Details Updation</h2><p>Monitor the complete drive, distribute submissions to Registration Members and track the verified official OYMS update status.</p></div><button class="btn" id="adminOpenStaffDesk" type="button">Manage Registration Staff ↗</button></div>
 <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">
-<div class="stat"><div><small>Total submissions</small><b id="adminUpdTotal">0</b></div><div class="bubble">▤</div></div>
+<div class="stat"><div><small>Total forms submitted</small><b id="adminUpdTotal">0</b></div><div class="bubble">▤</div></div>
 <div class="stat"><div><small>Pending</small><b id="adminUpdPending">0</b></div><div class="bubble">◷</div></div>
 <div class="stat"><div><small>Under verification</small><b id="adminUpdReview">0</b></div><div class="bubble">✓</div></div>
-<div class="stat"><div><small>Completed</small><b id="adminUpdCompleted">0</b></div><div class="bubble">★</div></div>
+<div class="stat"><div><small>Official OYMS updated</small><b id="adminUpdCompleted">0</b></div><div class="bubble">★</div></div>
+<div class="stat"><div><small>Official OYMS not updated</small><b id="adminUpdOfficialPending">0</b></div><div class="bubble">!</div></div>
 </div>
 <div class="panel" style="margin-top:14px"><div class="sectionhead"><div><h3>Registration staff performance</h3><p>Assignment load and verified completion by Registration Member.</p></div></div><div id="adminUpdStaffProgress" class="muted">Loading staff progress…</div></div>
 <div class="panel" style="margin:14px 0">
@@ -446,11 +447,12 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <div class="panel" id="keeperCreatePanel" style="margin-bottom:14px" hidden><h3>Create Registration Keeper Account</h3><p class="muted">Admin / Super Admin only. A unique seven-digit Login ID is generated. Share the initial password privately.</p>
 <form id="keeperAccountForm" class="formgrid"><div class="field"><label>Registration Keeper full name *</label><input name="full_name" required maxlength="120"></div><div class="field" id="keeperInstitutionWrap"><label>Institution *</label><select name="institution_id" id="keeperInstitution" required><option value="">Loading institutions…</option></select></div><div class="field"><label>Registration Keeper photograph *</label><input name="keeper_photo" id="keeperPhoto" type="file" accept="image/jpeg,image/png,image/webp" required><div class="help">Photo is automatically resized and compressed to 500 KB maximum. It will display in a neat, fixed-size profile frame.</div><img id="keeperPhotoPreview" alt="Registration Keeper photo preview" hidden style="width:76px;height:76px;object-fit:cover;border-radius:12px;border:1px solid #ddd4e9;margin-top:8px"></div><div class="field"><label>Initial password *</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field full"><button class="btn" id="createKeeperAccount" type="submit">Create Registration Keeper</button><div class="help" id="keeperAccountResult" role="status"></div></div></form></div>
 <div class="upd-hero"><div><span class="upd-eyebrow">SANKALP · REGISTRATION WORKSPACE</span><h2>Registration Member Dashboard</h2><p>Review assigned member submissions, handle correction requests and confirm official OYMS updates with a clear audit trail.</p></div><div class="upd-hero-mark">✦</div></div>
+<div class="panel" style="margin:14px 0"><h3>Registration Member Profile</h3><div class="formgrid"><div class="field"><label>Name</label><b id="keeperProfileName">—</b></div><div class="field"><label>Login ID</label><b id="keeperProfileLogin">—</b></div><div class="field"><label>Role</label><b>Registration Member</b></div><div class="field"><label>Institution</label><b id="keeperProfileInstitution">PM SHRI KV OF Medak</b></div></div></div>
 <div class="upd-stat-grid">
- <article class="upd-stat"><span>Assigned records</span><strong id="keeperUpdTotal">0</strong><small>Visible in your work queue</small></article>
- <article class="upd-stat"><span>Awaiting action</span><strong id="keeperUpdPending">0</strong><small>Pending / correction review</small></article>
+ <article class="upd-stat"><span>Forms submitted / assigned</span><strong id="keeperUpdTotal">0</strong><small>Member forms in your work queue</small></article>
+ <article class="upd-stat"><span>Awaiting OYMS update</span><strong id="keeperUpdPending">0</strong><small>Official update not yet confirmed</small></article>
  <article class="upd-stat"><span>Correction requests</span><strong id="keeperUpdCorrections">0</strong><small>Requests requiring a decision</small></article>
- <article class="upd-stat"><span>Completed</span><strong id="keeperUpdCompleted">0</strong><small>Official OYMS update confirmed</small></article>
+ <article class="upd-stat"><span>OYMS updated</span><strong id="keeperUpdCompleted">0</strong><small>Official update confirmed</small></article>
 </div>
 <div class="sectionhead upd-sectionhead"><div><h2>Assigned member work queue</h2><p>Open a record to review its details, download the office copy and process any correction request.</p></div><div class="toolbar"><button class="btn light" id="deskExportExcel" type="button">Download Excel</button><button class="btn light" id="deskExportPdf" type="button">Download All PDF</button><button class="btn" id="reloadUpdationDesk" type="button">↻ Refresh</button></div></div>
 <div class="upd-filters"><div class="field"><label for="keeperUpdSearch">Search records</label><input id="keeperUpdSearch" type="search" placeholder="Name, registration reference or BSG UID"></div><div class="field"><label for="keeperUpdStatus">Work status</label><select id="keeperUpdStatus"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Under Verification">Under Verification</option><option value="Correction Submitted">Correction Submitted</option><option value="Completed">Completed</option></select></div><div class="field"><label for="keeperUpdCategory">Category</label><select id="keeperUpdCategory"><option value="all">All categories</option><option>Scout</option><option>Guide</option></select></div></div>
@@ -461,6 +463,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
 <footer><b>Future Management System — stay with us — BSG Tech</b><br>Internal school-unit / COH Department workspace.<br><b>© 2026 BSG Tech. All rights reserved.</b><br>Unofficial portal — not affiliated with or endorsed by Kendriya Vidyalaya Sangathan (KVS) or The Bharat Scouts and Guides.</footer>
 </div></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://ohfbxmiwioqlxhqdaxgb.supabase.co";
@@ -698,9 +701,9 @@ async function loadUpdationDesk(){
  const wrap=document.getElementById('keeperInstitutionWrap'),institutionSelect=document.getElementById('keeperInstitution');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';if(institutionSelect){institutionSelect.disabled=currentProfile.role!=='super_admin';institutionSelect.required=currentProfile.role==='super_admin';}
  const {data,error}=await fetchAllUpdationRows();
  updationDeskCache=data||[];window.updationDeskCache=updationDeskCache;
- const total=updationDeskCache.length,completed=updationDeskCache.filter(x=>x.status==='Completed').length,pending=updationDeskCache.filter(x=>x.status==='Pending'||x.status==='Under Verification').length;
+ const total=updationDeskCache.length,completed=updationDeskCache.filter(x=>!!x.oyms_updated_at).length,pending=updationDeskCache.filter(x=>!x.oyms_updated_at).length;
  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
- put('keeperUpdTotal',total);put('keeperUpdPending',pending);put('keeperUpdCompleted',completed);
+ put('keeperProfileName',currentProfile.full_name||'—');put('keeperProfileLogin',currentProfile.login_id||'—');put('keeperProfileInstitution','PM SHRI KV OF Medak');put('keeperUpdTotal',total);put('keeperUpdPending',pending);put('keeperUpdCompleted',completed);
  const reqResult=total?await sb.from('member_updation_correction_requests').select('id,status,submission_id').in('submission_id',updationDeskCache.map(x=>x.id)): {data:[],error:null};
  put('keeperUpdCorrections',(reqResult.data||[]).filter(x=>x.status==='pending').length);
  const search=(document.getElementById('keeperUpdSearch')?.value||'').trim().toLowerCase(),statusFilter=document.getElementById('keeperUpdStatus')?.value||'all',categoryFilter=document.getElementById('keeperUpdCategory')?.value||'all';
@@ -763,7 +766,8 @@ async function loadAdminUpdationDashboard(){
  document.getElementById('adminUpdTotal').textContent=adminUpdationCache.length;
  document.getElementById('adminUpdPending').textContent=count('Pending');
  document.getElementById('adminUpdReview').textContent=count('Under Verification');
- document.getElementById('adminUpdCompleted').textContent=count('Completed');
+ document.getElementById('adminUpdCompleted').textContent=adminUpdationCache.filter(x=>!!x.oyms_updated_at).length;
+ document.getElementById('adminUpdOfficialPending').textContent=adminUpdationCache.filter(x=>!x.oyms_updated_at).length;
  const progress=document.getElementById('adminUpdStaffProgress');
  if(progress){progress.replaceChildren();if(!updationKeepers.length){progress.textContent='No active Registration Updation Member accounts yet. Create an account in the Member Updation Desk first.';}else{updationKeepers.forEach(k=>{const assigned=adminUpdationCache.filter(x=>x.assigned_to===k.user_id),done=assigned.filter(x=>x.status==='Completed').length;const line=document.createElement('div');line.className='upd-progress-row';const name=document.createElement('b');name.textContent=k.full_name+' · '+k.login_id;const track=document.createElement('div');track.className='upd-progress-track';const fill=document.createElement('span');fill.style.width=(assigned.length?Math.round(done/assigned.length*100):0)+'%';track.append(fill);const count=document.createElement('small');count.textContent=done+' / '+assigned.length+' completed';line.append(name,track,count);progress.append(line);});}}
  renderAdminUpdationRows();
@@ -878,11 +882,11 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
   if(data?.error||!data?.session)throw new Error(data?.error||'Login service did not return a session.');
   const {error:se}=await sb.auth.setSession({access_token:data.session.access_token,refresh_token:data.session.refresh_token});
   if(se)throw se;
-  const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();
+  const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,login_id,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();
   if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
-  if(isUpdationLogin&&profile.role!=='member'){
+  if(isUpdationLogin&&!['member','registration_keeper'].includes(profile.role)){
    await sb.auth.signOut();
-   throw new Error('This login is only for registered members.');
+   throw new Error('This login is only for an authorised Registration Member or registered student.');
   }
   if(isUpdationAdminLogin&&!['super_admin','institution_admin'].includes(profile.role)){
    await sb.auth.signOut();
@@ -1557,13 +1561,14 @@ boot();
  }
  function downloadUpdationPdf(rows,name){
   if(!rows?.length){alert('There are no submissions to export.');return;}
-  const pages=rows.map(rec=>'<section class="formpage"><header><div class="brand">MEMBER DETAILS UPDATION · 2027–28</div><h1>Member Details – Office Copy</h1><p>Temporary Reference: <b>'+xml(safe(rec.reference_code))+'</b> &nbsp; | &nbsp; Status: '+xml(safe(rec.status))+'</p></header><div class="grid">'+exportFields.map(([key,label])=>'<div class="field"><b>'+xml(label)+'</b><span>'+xml(safe(rec[key]))+'</span></div>').join('')+'</div><footer>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record</footer></section>').join('');
-  const w=window.open('','_blank');if(!w){alert('Please allow pop-ups for this site to create the PDF.');return;}
-  w.document.open();
-  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+xml(name)+'</title><style>@page{size:A4;margin:13mm}*{box-sizing:border-box}body{font:10px Arial,sans-serif;color:#211832;margin:0}.formpage{page-break-after:always;break-after:page}.formpage:last-child{page-break-after:auto;break-after:auto}header{border-bottom:2px solid #40117d;padding-bottom:10px;margin-bottom:12px}.brand{font-size:9px;font-weight:bold;letter-spacing:1.3px;color:#5d2a91}h1{font-size:19px;margin:6px 0;color:#35106f}header p{margin:4px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.field{border:1px solid #ddd5e8;border-radius:5px;padding:6px;min-height:37px;break-inside:avoid}.field b{display:block;font-size:8px;color:#6c5c7e;margin-bottom:4px}.field span{font-size:10px;white-space:pre-wrap;overflow-wrap:anywhere}footer{margin-top:15px;border-top:1px solid #ddd;padding-top:7px;text-align:center;font-size:8px;color:#766c83}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>'+pages+'<script>window.onload=()=>setTimeout(()=>window.print(),350)<\/script></body></html>');
-  w.document.close();
- }
- window.downloadUpdationPdf=downloadUpdationPdf;
+  const JsPDF=window.jspdf?.jsPDF;
+  if(!JsPDF){alert('PDF engine is still loading. Please wait a moment and try again.');return;}
+  const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});
+  const left=14,right=196,lineHeight=6;let y=16;
+  const addHeader=(rec)=>{doc.setTextColor(64,17,125);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('SANKALP · MEMBER DETAILS UPDATION · 2027–28',left,y);y+=8;doc.setFontSize(17);doc.text('Member Details – Office Copy',left,y);y+=7;doc.setTextColor(70,60,82);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Reference: '+String(rec.reference_code||'—')+'   |   Status: '+String(rec.status||'Submitted'),left,y);y+=8;doc.setDrawColor(90,45,145);doc.line(left,y,right,y);y+=7;};
+  rows.forEach((rec,index)=>{if(index)doc.addPage();y=16;addHeader(rec);let col=0;exportFields.forEach(([key,label])=>{const value=String(rec[key]??'—')||'—';const x=left+(col?92:0),w=86;doc.setDrawColor(220,213,232);doc.setFillColor(250,248,253);const lines=doc.splitTextToSize(value,w-6);const h=Math.max(14,8+lines.length*4.2);if(y+h>280){doc.addPage();y=16;col=0;}doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setTextColor(105,90,125);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(String(label),x+3,y+4.5);doc.setTextColor(35,25,50);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(lines,x+3,y+9.5);if(col===0){col=1;}else{col=0;y+=h+3;}});doc.setFontSize(7);doc.setTextColor(120,110,130);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record',105,287,{align:'center'});});
+  doc.save((String(name||'Member-Form').replace(/[^a-z0-9_-]+/gi,'-'))+'.pdf');
+ } window.downloadUpdationPdf=downloadUpdationPdf;
  document.getElementById('adminExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
  document.getElementById('adminExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
  document.getElementById('deskExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
