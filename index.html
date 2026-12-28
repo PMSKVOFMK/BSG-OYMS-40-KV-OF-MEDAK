@@ -1128,7 +1128,7 @@ async function loadUpdationSubmissionDashboard(msg){
    ['primary_email','Primary Email','email'],['secondary_email','Secondary Email','email'],['emergency_email','Emergency Email','email'],
    ['patrol_name','Patrol Name','text'],['patrol_leader_name','Patrol Leader','text'],['bsg_uid','BSG UID','text']
   ];
-  fields.forEach(([key,label,type])=>{const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');const l=document.createElement('label');l.textContent=label+(key==='primary_email'?' *':'');let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=2;}else{input=document.createElement('input');input.type=type;}input.name=key;input.value=rec[key]??'';if(key==='primary_email')input.required=true;wrap.append(l,input);edit.append(wrap);});
+  fields.forEach(([key,label,type])=>{const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');const l=document.createElement('label');l.textContent=label+(['primary_email','secondary_email'].includes(key)?' *':'');let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=2;}else{input=document.createElement('input');input.type=type;}input.name=key;input.value=rec[key]??'';if(['primary_email','secondary_email'].includes(key))input.required=true;wrap.append(l,input);edit.append(wrap);});
   const save=document.createElement('button');save.type='submit';save.className='btn';save.textContent='Resubmit Corrected Details';save.style.gridColumn='1/-1';edit.append(save);
   edit.addEventListener('submit',async ev=>{ev.preventDefault();if(!edit.reportValidity())return;save.disabled=true;save.textContent='Saving corrections…';const payload={};new FormData(edit).forEach((v,k)=>payload[k]=String(v).trim()||null);const {error:e}=await sb.rpc('resubmit_member_updation_correction',{p_submission_id:rec.id,p_payload:payload});if(e){alert('Could not resubmit: '+e.message);save.disabled=false;save.textContent='Resubmit Corrected Details';return;}alert('Corrected details submitted. Your record is frozen again for Keeper review.');await loadUpdationSubmissionDashboard(msg);});
   req.append(edit);
@@ -1448,12 +1448,12 @@ boot();
    <div class="ud-field"><label>Emergency Contact Person *</label><input name="emergency_person" required maxlength="120"></div>
    <div class="ud-field"><label>Relationship to Member *</label><input name="emergency_relationship" required maxlength="60"></div>
    <div class="ud-field"><label>Primary Email</label><input name="primary_email" type="email" required maxlength="160"></div>
-   <div class="ud-field"><label>Secondary Email</label><input name="secondary_email" type="email" maxlength="160"></div>
+   <div class="ud-field"><label>Secondary Email *</label><input name="secondary_email" type="email" required maxlength="160" autocomplete="email"><div class="help">Required as an alternate email contact. Use a different working email address.</div></div>
    <div class="ud-field"><label>Emergency Email</label><input name="emergency_email" type="email" maxlength="160"></div>
 
    <div class="ud-subhead">6. Scouting / Guiding membership details</div>
-   <div class="ud-field"><label>Patrol Name</label><input name="patrol_name" maxlength="100"></div>
-   <div class="ud-field"><label>Patrol Leader's Name</label><input name="patrol_leader_name" maxlength="140"></div>
+   <div class="ud-field"><label>Patrol Name / COH *</label><input name="patrol_name" required maxlength="100" placeholder="Enter patrol name; COH members enter COH"></div>
+   <div class="ud-field"><label>Patrol Leader's Name (if known)</label><input name="patrol_leader_name" maxlength="140" placeholder="Leave blank if not known"></div>
    <div class="ud-field full"><label>Existing BSG UID (if known)</label><input name="bsg_uid" maxlength="80" placeholder="Enter the existing BSG UID, if available"></div>
 
    <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
@@ -1497,7 +1497,7 @@ boot();
    const reference=saved.data?.reference_code;
    if(!reference||!saved.data?.login_created)throw new Error('The form was saved, but student login creation could not be confirmed. Contact the Registration Keeper with reference '+(reference||'not available')+'.');
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
-   setResult('Submission successful! Your student login has been created. Login ID: '+reference+'. Temporary password: your Date of Birth in YYYY-MM-DD format. Use the Registration Member Login to check your status and download your submitted form. Keep these details private.');
+   setResult('Submission successful! Your student login has been created. Login ID: '+reference+'. Temporary password: your Date of Birth in YYYY-MM-DD format. Use MEMBER LOGIN to check your status and download your submitted form. Keep these details private.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
