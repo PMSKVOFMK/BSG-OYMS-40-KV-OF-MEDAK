@@ -1492,6 +1492,8 @@ boot();
  drive.querySelector('#udPreviewAccept').addEventListener('click',()=>{confirmed.checked=true;btn.disabled=false;previewModal.hidden=true;});
  drive.querySelector('#udPreviewDownload').addEventListener('click',()=>{if(!previewBlob)return;const a=document.createElement('a');a.href=previewUrl;a.download='Member-Form-Preview.pdf';a.click();});
  confirmed.addEventListener('change',()=>{btn.disabled=!confirmed.checked;});
+ form.addEventListener('input',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=true;setResult('Form changed. Please create a fresh PDF preview and confirm again.');}});
+ form.addEventListener('change',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=true;setResult('Form changed. Please create a fresh PDF preview and confirm again.');}});
  drive.querySelector('#udSuccessClose').addEventListener('click',()=>{successModal.hidden=true;});
  const setResult=(message,isError=false)=>{result.style.display='block';result.classList.toggle('error',isError);result.textContent=message;};
  form.addEventListener('submit',async e=>{
