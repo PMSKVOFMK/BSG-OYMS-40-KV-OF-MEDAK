@@ -1649,3 +1649,73 @@ window.deleteUpdationRecord=async function(rec,source){
 </script>
 </body>
 </html>
+
+
+<style id="member-drive-popup-and-dashboard-refresh">
+/* Clearer institutional header */
+.home-head{align-items:center;gap:18px}
+.home-brand{flex:0 0 auto}
+.home-head>div:last-child{gap:8px!important}
+.home-login{font-size:10px;letter-spacing:.25px;padding:10px 13px}
+@media(max-width:850px){.home-head{align-items:flex-start;flex-direction:column}.home-head>div:last-child{justify-content:flex-start!important;width:100%}}
+@media(max-width:560px){.home-head>div:last-child{display:grid!important;grid-template-columns:1fr 1fr}.home-head>div:last-child a,.home-head>div:last-child button{justify-content:center;text-align:center;font-size:9px;padding:10px 7px}}
+/* Member dashboard: first-screen navigation and status overview */
+#memberDashboard .member-quicknav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:15px 0}
+#memberDashboard .member-quicknav a{display:flex;align-items:center;gap:9px;text-decoration:none;color:#40117d;background:#fff;border:1px solid #e8e1f0;border-radius:12px;padding:13px;font-size:11px;font-weight:850;box-shadow:0 4px 16px #35106f08}
+#memberDashboard .member-quicknav a span{font-size:19px}
+#memberDashboard .member-quicknav a:hover{border-color:#a98acb;background:#faf7fe}
+#memberDashboard .member-summary{background:linear-gradient(115deg,#35106f,#6a2bb0);color:#fff;border-radius:15px;padding:19px 20px;margin:12px 0 15px}
+#memberDashboard .member-summary h2{margin:0 0 5px;font-size:21px}
+#memberDashboard .member-summary p{margin:0;color:#eadcf9;font-size:11px;line-height:1.6}
+#memberDashboard .member-summary .member-summary-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+#memberDashboard .member-summary a{display:inline-block;padding:9px 12px;border-radius:8px;background:#fff;color:#40117d;text-decoration:none;font-size:10px;font-weight:900}
+#memberDashboard .member-summary a.secondary{background:#ffffff20;color:#fff;border:1px solid #ffffff66}
+@media(max-width:700px){#memberDashboard .member-quicknav{grid-template-columns:repeat(2,minmax(0,1fr))}#memberDashboard .member-quicknav a{padding:11px 9px}}
+.drive-alert-overlay{position:fixed;inset:0;z-index:9999;background:#170b2bcc;display:grid;place-items:center;padding:16px}
+.drive-alert-card{position:relative;width:min(570px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 25px 90px #0007;border:1px solid #eadcf7}
+.drive-alert-top{background:linear-gradient(120deg,#35106f,#7040ad);color:white;text-align:center;padding:19px 22px 15px}
+.drive-alert-confetti{font-size:25px;letter-spacing:7px;margin-bottom:5px}
+.drive-alert-top small{font-size:10px;font-weight:900;letter-spacing:1.8px;color:#f4dca8}
+.drive-alert-top h2{font-size:clamp(21px,4vw,29px);margin:8px 0 3px}
+.drive-alert-body{padding:20px 22px;text-align:center}
+.drive-alert-body p{font-size:12px;line-height:1.65;color:#655a73;margin:7px 0 14px}
+.drive-alert-deadline{display:inline-block;background:#fff3d6;border:1px solid #efd49a;color:#74510c;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:900;margin:2px 0 15px}
+.drive-alert-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.drive-alert-actions a{display:block;padding:13px 10px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:900}
+.drive-alert-actions .go-form{background:#176b57;color:#fff}
+.drive-alert-actions .already{background:#f0eafa;color:#40117d;border:1px solid #e1d4ef}
+.drive-alert-close{border:0;background:transparent;color:#fff;font-size:24px;line-height:1;position:absolute;right:13px;top:11px}
+.drive-alert-foot{font-size:9px!important;color:#8b8297!important;margin-top:13px!important}
+@media(max-width:440px){.drive-alert-actions{grid-template-columns:1fr}.drive-alert-body{padding:17px}}
+</style>
+<script id="member-drive-popup-and-dashboard-refresh-script">
+(function(){
+ const now=new Date(),deadline=new Date('2026-12-31T23:59:59+05:30');
+ const onPublic=()=>{const home=document.getElementById('publicHome');return home&&!home.hidden;};
+ function showDriveAlert(){
+  if(!onPublic()||now>deadline||document.querySelector('.drive-alert-overlay'))return;
+  const overlay=document.createElement('div');overlay.className='drive-alert-overlay';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','driveAlertTitle');
+  overlay.innerHTML='<div class="drive-alert-card"><div class="drive-alert-top"><button class="drive-alert-close" type="button" aria-label="Close">×</button><div class="drive-alert-confetti" aria-hidden="true">🎉 ✨ 🎊 ✨ 🎉</div><small>IMPORTANT MEMBER NOTICE</small><h2 id="driveAlertTitle">OYMS Member Details Updation Drive</h2><div>All existing Scouts &amp; Guides must complete Part A</div></div><div class="drive-alert-body"><p>Please complete the Member Details Updation Form on or before the final date. Submit the form only once for each existing member.</p><div class="drive-alert-deadline">⏳ LAST DATE: 31 DECEMBER 2026</div><div class="drive-alert-actions"><a class="go-form" href="./#updationDrive">⬇ GO TO FORM IMMEDIATELY</a><a class="already" href="./?studentLogin=1">✓ ALREADY FILLED? LOGIN &amp; CHECK</a></div><p class="drive-alert-foot">If you have already submitted Part A, use Student / Member Login to view your record and verification status. For help, contact your Scout / Guide in-charge.</p></div></div>';
+  const close=()=>overlay.remove();overlay.querySelector('.drive-alert-close').addEventListener('click',close);overlay.addEventListener('click',e=>{if(e.target===overlay)close();});document.body.append(overlay);
+ }
+ function refreshMemberDashboard(){
+  const dash=document.getElementById('memberDashboard');if(!dash||dash.dataset.navRefresh==='yes')return;
+  dash.dataset.navRefresh='yes';
+  const head=dash.querySelector('.pagehead');
+  const summary=document.createElement('div');summary.className='member-summary';
+  summary.innerHTML='<h2 id="memberSummaryGreeting">Welcome to your SANKALP Member Space</h2><p>View your membership record, follow verification, check announcements and access learning and examination links from one place.</p><div class="member-summary-actions"><a href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">Open CBT / Results ↗</a><a class="secondary" href="#memberNotifications">Latest Updates ↓</a></div>';
+  const nav=document.createElement('nav');nav.className='member-quicknav';nav.setAttribute('aria-label','Member dashboard sections');
+  const items=[['👤','My Details','#memberRecordPanel'],['📣','Announcements','#memberNotifications'],['📢','OYMS Updates','#memberOymPanel'],['🏕️','Activities','#memberActivitiesPanel']];
+  items.forEach(([ico,label,target])=>{const a=document.createElement('a');a.href=target;a.innerHTML='<span>'+ico+'</span>'+label;nav.append(a);});
+  const panels=dash.querySelectorAll(':scope > .panel');
+  if(panels[0])panels[0].id='memberRecordPanel';
+  if(panels[2])panels[2].id='memberNotifications';
+  if(panels[3])panels[3].id='memberOymPanel';
+  if(panels[4])panels[4].id='memberActivitiesPanel';
+  if(head){head.insertAdjacentElement('afterend',summary);summary.insertAdjacentElement('afterend',nav);}
+  const welcome=dash.querySelector('#memberWelcome');if(welcome){const observer=new MutationObserver(()=>{const name=welcome.textContent.replace(/^Welcome,\s*/,'').trim();if(name&&name!=='Welcome')dash.querySelector('#memberSummaryGreeting').textContent='Welcome, '+name;});observer.observe(welcome,{childList:true,characterData:true,subtree:true});}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{setTimeout(showDriveAlert,700);refreshMemberDashboard();});else{setTimeout(showDriveAlert,700);refreshMemberDashboard();}
+ const oldShowPortal=window.showPortal;
+})();
+</script>
