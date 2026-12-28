@@ -1062,8 +1062,25 @@ async function loadUpdationSubmissionDashboard(msg){
   const ask=document.createElement('button');ask.className='btn';ask.type='button';ask.textContent=latest?.status==='pending'?'Correction Request Pending':'Request Unfreeze for Correction';ask.disabled=latest?.status==='pending'||!!rec.oyms_updated_at;
   ask.onclick=async()=>{const reason=prompt('Please describe the correction required:');if(!reason||reason.trim().length<5)return;ask.disabled=true;const {error:e}=await sb.rpc('request_member_updation_unfreeze',{p_submission_id:rec.id,p_reason:reason.trim()});if(e){alert(e.message);ask.disabled=false;return;}ask.textContent='Correction Request Submitted';};
   req.append(ask);
- }else{
-  const note=document.createElement('p');note.className='callout';note.textContent='Your correction request was approved. Please contact your Registration Keeper to submit the corrected details.';req.append(note);
+ }else if(!rec.oyms_updated_at){
+  const note=document.createElement('p');note.className='callout';note.textContent='Your correction request is approved. Correct the required fields below and resubmit. Your record will be frozen again after resubmission.';req.append(note);
+  const edit=document.createElement('form');edit.className='formgrid';edit.style.marginTop='12px';
+  const fields=[
+   ['first_name','First Name','text'],['middle_name','Middle Name','text'],['last_name','Last Name','text'],
+   ['date_of_birth','Date of Birth','date'],['gender','Gender','text'],['class_section','Class / Section','text'],
+   ['admission_number','Admission Number','text'],['father_name',"Father's Name",'text'],['father_contact',"Father's Contact",'tel'],
+   ['mother_name',"Mother's Name",'text'],['mother_contact',"Mother's Contact",'tel'],
+   ['residential_address','Residential Address','textarea'],['state','State','text'],['district','District','text'],
+   ['town_village','Town / Village','text'],['pin_code','PIN Code','text'],['primary_mobile','Primary Mobile','tel'],
+   ['alternate_mobile','Alternate Mobile','tel'],['emergency_contact','Emergency Contact','tel'],
+   ['emergency_person','Emergency Contact Person','text'],['emergency_relationship','Emergency Relationship','text'],
+   ['primary_email','Primary Email','email'],['secondary_email','Secondary Email','email'],['emergency_email','Emergency Email','email'],
+   ['patrol_name','Patrol Name','text'],['patrol_leader_name','Patrol Leader','text'],['bsg_uid','BSG UID','text']
+  ];
+  fields.forEach(([key,label,type])=>{const wrap=document.createElement('div');wrap.className='field'+(type==='textarea'?' full':'');const l=document.createElement('label');l.textContent=label+(key==='primary_email'?' *':'');let input;if(type==='textarea'){input=document.createElement('textarea');input.rows=2;}else{input=document.createElement('input');input.type=type;}input.name=key;input.value=rec[key]??'';if(key==='primary_email')input.required=true;wrap.append(l,input);edit.append(wrap);});
+  const save=document.createElement('button');save.type='submit';save.className='btn';save.textContent='Resubmit Corrected Details';save.style.gridColumn='1/-1';edit.append(save);
+  edit.addEventListener('submit',async ev=>{ev.preventDefault();if(!edit.reportValidity())return;save.disabled=true;save.textContent='Saving corrections…';const payload={};new FormData(edit).forEach((v,k)=>payload[k]=String(v).trim()||null);const {error:e}=await sb.rpc('resubmit_member_updation_correction',{p_submission_id:rec.id,p_payload:payload});if(e){alert('Could not resubmit: '+e.message);save.disabled=false;save.textContent='Resubmit Corrected Details';return;}alert('Corrected details submitted. Your record is frozen again for Keeper review.');await loadUpdationSubmissionDashboard(msg);});
+  req.append(edit);
  }
  msg.textContent='Your SANKALP registration record and updation status are loaded.';
 }
