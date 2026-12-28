@@ -737,7 +737,7 @@ async function loadUpdationDesk(){
   }
   if(['super_admin','institution_admin'].includes(currentProfile.role)){const remove=document.createElement('button');remove.className='btn light';remove.type='button';remove.style.margin='6px';remove.textContent='Manage duplicate';remove.addEventListener('click',()=>window.deleteUpdationRecord?.(rec,'desk'));actionCell.append(remove);}
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='View submitted details';details.append(summary);
-  const fields=[['School',rec.school_name],['DOB',formatUpdationDisplayDate(rec.date_of_birth)],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
+  const fields=[['School',rec.school_name],['DOB',window.formatUpdationDisplayDate(rec.date_of_birth)],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
   const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.marginTop='8px';pdf.textContent='Download this form (PDF)';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));actionCell.append(pdf);
   const info=document.createElement('div');info.style.cssText='white-space:normal;min-width:260px;max-width:420px;padding:10px;background:#faf7ff;border-radius:8px;margin-top:8px;font-size:11px;line-height:1.7';
   fields.forEach(([k,v])=>{const line=document.createElement('div');line.textContent=k+': '+(v||'—');info.append(line);});details.append(info);actionCell.append(details);
@@ -1564,7 +1564,7 @@ boot();
 <script>
 /* Local-only exports for the temporary Member Details Updation drive. */
 (() => {
- const formatUpdationDisplayDate=value=>{if(!value)return '—';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(value);};
+ window.formatUpdationDisplayDate=value=>{if(!value)return '—';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(value);};
  const exportFields=[
   ['reference_code','Temporary Registration Number'],['session','Session'],['created_at','Submission Date'],['status','Status'],
   ['school_name','School / Institution'],['unit_address','Unit Address'],['member_category','Membership Category'],['unit_name','Troop / Company'],
@@ -1579,7 +1579,7 @@ boot();
   ['patrol_name','Patrol Name'],['patrol_leader_name','Patrol Leader'],['bsg_uid','Existing BSG UID'],
   ['assigned_to','Assigned Registration Member'],['assigned_at','Assigned At'],['completed_by','Completed By'],['completed_at','Completed At']
  ];
- const safe=(v,key)=>key==='date_of_birth'?formatUpdationDisplayDate(v):(v===null||v===undefined||v===''?'—':String(v));
+ const safe=(v,key)=>key==='date_of_birth'?window.formatUpdationDisplayDate(v):(v===null||v===undefined||v===''?'—':String(v));
  const xml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
  function downloadUpdationExcel(rows,name){
