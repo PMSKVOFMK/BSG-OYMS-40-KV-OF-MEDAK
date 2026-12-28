@@ -880,9 +880,9 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
   if(se)throw se;
   const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();
   if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
-  if(isUpdationLogin&&profile.role!=='registration_keeper'){
+  if(isUpdationLogin&&profile.role!=='member'){
    await sb.auth.signOut();
-   throw new Error('This login is only for Registration Updation Members.');
+   throw new Error('This login is only for registered members.');
   }
   if(isUpdationAdminLogin&&!['super_admin','institution_admin'].includes(profile.role)){
    await sb.auth.signOut();
@@ -1487,11 +1487,13 @@ boot();
     primary_email:String(fd.get('primary_email')||'').trim()||null,secondary_email:String(fd.get('secondary_email')||'').trim()||null,emergency_email:String(fd.get('emergency_email')||'').trim()||null,
     patrol_name:String(fd.get('patrol_name')||'').trim()||null,patrol_leader_name:String(fd.get('patrol_leader_name')||'').trim()||null,bsg_uid:String(fd.get('bsg_uid')||'').trim()||null,parent_guardian_consent:true,status:'Pending'
    };
-   const saved=await sb.rpc('submit_member_updation_submission',{p_submission:payload});
-   if(saved.error)throw saved.error;
-   const reference=saved.data;
+   const saved=await sb.functions.invoke('submit-member-updation',{body:{submission:payload}});
+   if(saved.error)throw new Error(saved.data?.error||saved.error.message);
+   if(saved.data?.error)throw new Error(saved.data.error);
+   const reference=saved.data?.reference_code;
+   if(!reference||!saved.data?.login_created)throw new Error('The form was saved, but student login creation could not be confirmed. Contact the Registration Keeper with reference '+(reference||'not available')+'.');
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
-   setResult('Submission successful. Your temporary Vidyalaya Scout / Guide Registration Number is '+reference+'. Please keep it safely. The school / registration team will manually verify and update the existing OYMS record.');
+   setResult('Submission successful! Your student login has been created. Login ID: '+reference+'. Temporary password: your Date of Birth in YYYY-MM-DD format. Use the Registration Member Login to check your status and download your submitted form. Keep these details private.');
    result.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
   finally{btn.disabled=false;btn.textContent='Submit Member Details';}
