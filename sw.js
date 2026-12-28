@@ -1,4 +1,4 @@
-const CACHE_NAME = 's2-pwa-shell-v14';
+const CACHE_NAME = 's2-pwa-shell-v15';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './assets/sankalp-logo.webp?v=14'];
 
 self.addEventListener('install', event => {
