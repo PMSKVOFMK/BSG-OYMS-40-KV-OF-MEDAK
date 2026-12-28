@@ -886,7 +886,8 @@ document.getElementById('signInBtn').addEventListener('click',async()=>{
   if(se)throw se;
   const {data:profile,error:pe}=await sb.from('user_profiles').select('user_id,full_name,role,institution_id,designation,login_id,profile_completed,assigned_unit_id,assigned_patrol_id,must_change_password,is_active').eq('user_id',data.session.user.id).single();
   if(pe||!profile)throw new Error('Your account profile is not configured. Contact the Super Admin.');
-  if(isStudentLogin&&profile.role!=='member'){await sb.auth.signOut();throw new Error('This is the separate Student / Member Portal. Use the Login ID and temporary password issued after Part A submission.');}\n   if(isUpdationLogin&&profile.role!=='registration_keeper'){
+  if(isStudentLogin&&profile.role!=='member'){await sb.auth.signOut();throw new Error('This is the separate Student / Member Portal. Use the Login ID and temporary password issued after Part A submission.');}
+   if(isUpdationLogin&&profile.role!=='registration_keeper'){
    await sb.auth.signOut();
    throw new Error('This login is only for an authorised Registration Member or registered student.');
   }
