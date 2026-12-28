@@ -1625,14 +1625,5 @@ window.deleteUpdationRecord=async function(rec,source){
  }
 };
 </script>
-</body></html>');
-  w.document.close();
- }
- window.downloadUpdationPdf=downloadUpdationPdf;
- document.getElementById('adminExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
- document.getElementById('adminExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
- document.getElementById('deskExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
- document.getElementById('deskExportPdf')?.addEventListener('click',()=>downloadUpdationPdf(window.updationDeskCache||[], 'Member-Updation-Assigned-Submissions'));
-})();
-</script>
-</body></html>
+</body>
+</html>
