@@ -1,5 +1,5 @@
-const CACHE_NAME = 's2-pwa-shell-v8';
-const SHELL_FILES = ['./', './index.html'];
+const CACHE_NAME = 's2-pwa-shell-v10';
+const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './assets/icon.svg?v=10'];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
