@@ -10,9 +10,9 @@
   "description": "SANKALP OYMS 2.0 Organisation and Youth Management System — PM SHRI KV Ordnance Factory Medak.",
   "icons": [
     {
-      "src": "./assets/sankalp-logo.webp?v=12",
-      "sizes": "512x512",
-      "type": "image/webp",
+      "src": "./assets/favicon.svg?v=13",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
