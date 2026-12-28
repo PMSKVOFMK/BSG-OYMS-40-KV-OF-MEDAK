@@ -1,4 +1,4 @@
-const CACHE_NAME = 's2-pwa-shell-v11';
+const CACHE_NAME = 's2-pwa-shell-v12';
 const SHELL_FILES = ['./', './index.html', './manifest.webmanifest', './assets/favicon.svg?v=11'];
 
 self.addEventListener('install', event => {
