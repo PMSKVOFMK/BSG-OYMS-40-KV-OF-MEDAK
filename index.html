@@ -146,7 +146,7 @@ footer{text-align:center;padding:26px 12px;color:#8b8297;font-size:10px;line-hei
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
   <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp?v=14" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
-  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a></div>
+  <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="./?updationLogin=1" style="background:#40117d;text-decoration:none">STUDENT / MEMBER LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a></div>
  </header>
  
 
@@ -1543,7 +1543,7 @@ boot();
    const reference=saved.data?.reference_code;
    if(!reference||!saved.data?.login_created)throw new Error('The form was saved, but student login creation could not be confirmed. Contact the Registration Keeper with reference '+(reference||'not available')+'.');
    form.reset();unit.replaceChildren();const o=document.createElement('option');o.value='';o.textContent='Select category first';unit.append(o);
-   const successText='Your member details have been received.\\nLogin ID: '+reference+'\\nTemporary password: Date of Birth (YYYY-MM-DD)\\nPlease keep these login details private. MEMBER LOGIN will be available when the login facility is opened.';
+   const successText='Your member details have been received.\\nLogin ID: '+reference+'\\nTemporary password: Date of Birth (YYYY-MM-DD)\\nPlease keep these login details private. Student / Member Login is now available. Open the Student / Member Login button on the main website.';
    drive.querySelector('#udSuccessText').textContent=successText;successModal.hidden=false;
    setResult('Submission successful. Reference: '+reference+'.');
   }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
@@ -1563,11 +1563,11 @@ boot();
  document.getElementById('publicHome').hidden=true;login.hidden=false;
  if(card){
   const h=card.querySelector('h1'),p=card.querySelector('p'),brand=card.querySelector('.login-brand span');
-  if(h)h.textContent=adminRoute?'Member Updation Admin Login':'Registration Updation Member Login';
-  if(p)p.textContent=adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':'Registration staff access only. View and process member records assigned by the Admin.';
+  if(h)h.textContent=adminRoute?'Member Updation Admin Login':'Student / Member Login';
+  if(p)p.textContent=adminRoute?'Authorised Admin / Super Admin access to the 2027–28 Member Details Updation dashboard.':'Students and members: sign in with the Login ID and temporary password provided after submitting Part A. View your own submitted details and verification progress, and request a correction if needed.';
   if(brand)brand.textContent='MEMBER DETAILS UPDATION · 2027–28';const brandImage=card.querySelector('.login-brand img');if(brandImage)brandImage.hidden=true;
   const links=document.createElement('div');links.style.cssText='display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px';
-  const other=document.createElement('a');other.href=adminRoute?'./?updationLogin=1':'./?updationAdmin=1';other.textContent=adminRoute?'Registration Member Login':'Admin Login';other.style.color='#54218a';
+  const other=document.createElement('a');other.href=adminRoute?'./?updationLogin=1':'./?updationAdmin=1';other.textContent=adminRoute?'Student / Member Login':'Admin Login';other.style.color='#54218a';
   const home=document.createElement('a');home.href='./';home.textContent='Main Website';home.style.color='#54218a';
   links.append(other,home);card.append(links);
  }
