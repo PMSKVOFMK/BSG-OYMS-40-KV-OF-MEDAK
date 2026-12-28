@@ -702,7 +702,7 @@ async function loadUpdationDesk(){
  const back=document.getElementById('keeperBackToAdmin');if(back)back.hidden=currentProfile.role==='registration_keeper';
  const wrap=document.getElementById('keeperInstitutionWrap'),institutionSelect=document.getElementById('keeperInstitution');if(wrap)wrap.hidden=currentProfile.role!=='super_admin';if(institutionSelect){institutionSelect.disabled=currentProfile.role!=='super_admin';institutionSelect.required=currentProfile.role==='super_admin';}
  const {data,error}=await fetchAllUpdationRows();
- updationDeskCache=data||[];window.updationDeskCache=updationDeskCache;
+ updationDeskCache=(data||[]).filter(rec=>currentProfile.role!=='registration_keeper'||rec.assigned_to===currentProfile.user_id);window.updationDeskCache=updationDeskCache;
  const total=updationDeskCache.length,completed=updationDeskCache.filter(x=>!!x.oyms_updated_at).length,pending=updationDeskCache.filter(x=>!x.oyms_updated_at).length;
  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value);};
  put('keeperProfileName',currentProfile.full_name||'—');put('keeperProfileLogin',currentProfile.login_id||'—');put('keeperProfileInstitution','PM SHRI KV OF Medak');put('keeperUpdTotal',total);put('keeperUpdPending',pending);put('keeperUpdCompleted',completed);
@@ -737,7 +737,7 @@ async function loadUpdationDesk(){
   }
   if(['super_admin','institution_admin'].includes(currentProfile.role)){const remove=document.createElement('button');remove.className='btn light';remove.type='button';remove.style.margin='6px';remove.textContent='Manage duplicate';remove.addEventListener('click',()=>window.deleteUpdationRecord?.(rec,'desk'));actionCell.append(remove);}
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='View submitted details';details.append(summary);
-  const fields=[['School',rec.school_name],['DOB',rec.date_of_birth],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
+  const fields=[['School',rec.school_name],['DOB',formatUpdationDisplayDate(rec.date_of_birth)],['Gender',rec.gender],['Class / Section',rec.class_section],['Admission No.',rec.admission_number],['Father',rec.father_name],['Father contact',rec.father_contact],['Mother',rec.mother_name],['Mother contact',rec.mother_contact],['Address',[rec.residential_address,rec.town_village,rec.district,rec.state,rec.pin_code].filter(Boolean).join(', ')],['Primary mobile',rec.primary_mobile],['Alternate mobile',rec.alternate_mobile],['Emergency contact',rec.emergency_contact],['Email',rec.primary_email],['BSG UID',rec.bsg_uid],['Patrol',rec.patrol_name],['Patrol Leader',rec.patrol_leader_name]];
   const pdf=document.createElement('button');pdf.className='btn light';pdf.type='button';pdf.style.marginTop='8px';pdf.textContent='Download this form (PDF)';pdf.addEventListener('click',()=>downloadUpdationPdf([rec],'Member-Form-'+(rec.reference_code||'record')));actionCell.append(pdf);
   const info=document.createElement('div');info.style.cssText='white-space:normal;min-width:260px;max-width:420px;padding:10px;background:#faf7ff;border-radius:8px;margin-top:8px;font-size:11px;line-height:1.7';
   fields.forEach(([k,v])=>{const line=document.createElement('div');line.textContent=k+': '+(v||'—');info.append(line);});details.append(info);actionCell.append(details);
@@ -1482,7 +1482,7 @@ boot();
   doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(64,17,125);doc.text('SANKALP OYMS 2.0',left,y);y+=7;
   doc.setFontSize(11);doc.text('MEMBER DETAILS UPDATION FORM · 2027–28',left,y);y+=6;
   doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,80,105);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak',left,y);y+=9;
-  const entries=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(el=>el.type!=='file'&&el.type!=='checkbox').map(el=>{const label=el.closest('.ud-field')?.querySelector('label')?.textContent||el.name;return [label.replace(/\s*\*\s*$/,''),el.value||'Not provided'];});
+  const entries=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(el=>el.type!=='file'&&el.type!=='checkbox').map(el=>{const label=el.closest('.ud-field')?.querySelector('label')?.textContent||el.name;const raw=el.value||'';const value=el.name==='date_of_birth'&&raw?formatUpdationDate(raw):(raw||'Not provided');return [label.replace(/\s*\*\s*$/,''),value];});
   let col=0;const w=87;
   entries.forEach(([label,value])=>{const lines=doc.splitTextToSize(String(value),w-6);const h=Math.max(13,8+lines.length*4);if(y+h>277){doc.addPage();y=16;col=0;}const x=left+(col?93:0);doc.setDrawColor(218,210,230);doc.setFillColor(250,248,253);doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(105,90,125);doc.text(String(label).slice(0,75),x+3,y+4.5);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(35,25,50);doc.text(lines,x+3,y+9.5);if(col===0)col=1;else{col=0;y+=h+3;}});
   doc.setFontSize(7);doc.setTextColor(110,100,125);doc.text('PRE-SUBMISSION PREVIEW · Please verify every entry before submitting.',105,288,{align:'center'});return doc.output('blob');
@@ -1495,6 +1495,7 @@ boot();
  form.addEventListener('input',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=true;setResult('Form changed. Please create a fresh PDF preview and confirm again.');}});
  form.addEventListener('change',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=true;setResult('Form changed. Please create a fresh PDF preview and confirm again.');}});
  drive.querySelector('#udSuccessClose').addEventListener('click',()=>{successModal.hidden=true;});
+ const formatUpdationDate=value=>{if(!value)return '—';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(value);};
  const setResult=(message,isError=false)=>{result.style.display='block';result.classList.toggle('error',isError);result.textContent=message;};
  form.addEventListener('submit',async e=>{
   e.preventDefault();result.style.display='none';
@@ -1563,6 +1564,7 @@ boot();
 <script>
 /* Local-only exports for the temporary Member Details Updation drive. */
 (() => {
+ const formatUpdationDisplayDate=value=>{if(!value)return '—';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(value);};
  const exportFields=[
   ['reference_code','Temporary Registration Number'],['session','Session'],['created_at','Submission Date'],['status','Status'],
   ['school_name','School / Institution'],['unit_address','Unit Address'],['member_category','Membership Category'],['unit_name','Troop / Company'],
@@ -1577,13 +1579,13 @@ boot();
   ['patrol_name','Patrol Name'],['patrol_leader_name','Patrol Leader'],['bsg_uid','Existing BSG UID'],
   ['assigned_to','Assigned Registration Member'],['assigned_at','Assigned At'],['completed_by','Completed By'],['completed_at','Completed At']
  ];
- const safe=v=>v===null||v===undefined||v===''?'—':String(v);
+ const safe=(v,key)=>key==='date_of_birth'?formatUpdationDisplayDate(v):(v===null||v===undefined||v===''?'—':String(v));
  const xml=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
  function saveBlob(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
  function downloadUpdationExcel(rows,name){
   if(!rows?.length){alert('There are no submissions to export.');return;}
   const headers=exportFields.map(x=>x[1]);
-  const rowXml=rows.map(rec=>'<Row>'+exportFields.map(([key])=>'<Cell><Data ss:Type="String">'+xml(safe(rec[key]))+'</Data></Cell>').join('')+'</Row>').join('');
+  const rowXml=rows.map(rec=>'<Row>'+exportFields.map(([key])=>'<Cell><Data ss:Type="String">'+xml(safe(rec[key],key))+'</Data></Cell>').join('')+'</Row>').join('');
   const head='<Row>'+headers.map(h=>'<Cell><Data ss:Type="String">'+xml(h)+'</Data></Cell>').join('')+'</Row>';
   const workbook='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Member Submissions"><Table>'+head+rowXml+'</Table></Worksheet></Workbook>';
   saveBlob(new Blob([workbook],{type:'application/vnd.ms-excel;charset=utf-8'}),name+'.xls');
@@ -1595,7 +1597,7 @@ boot();
   const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});
   const left=14,right=196,lineHeight=6;let y=16;
   const addHeader=(rec)=>{doc.setTextColor(64,17,125);doc.setFont('helvetica','bold');doc.setFontSize(9);doc.text('SANKALP · MEMBER DETAILS UPDATION · 2027–28',left,y);y+=8;doc.setFontSize(17);doc.text('Member Details – Office Copy',left,y);y+=7;doc.setTextColor(70,60,82);doc.setFont('helvetica','normal');doc.setFontSize(9);doc.text('Reference: '+String(rec.reference_code||'—')+'   |   Status: '+String(rec.status||'Submitted'),left,y);y+=8;doc.setDrawColor(90,45,145);doc.line(left,y,right,y);y+=7;};
-  rows.forEach((rec,index)=>{if(index)doc.addPage();y=16;addHeader(rec);let col=0;exportFields.forEach(([key,label])=>{const value=String(rec[key]??'—')||'—';const x=left+(col?92:0),w=86;doc.setDrawColor(220,213,232);doc.setFillColor(250,248,253);const lines=doc.splitTextToSize(value,w-6);const h=Math.max(14,8+lines.length*4.2);if(y+h>280){doc.addPage();y=16;col=0;}doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setTextColor(105,90,125);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(String(label),x+3,y+4.5);doc.setTextColor(35,25,50);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(lines,x+3,y+9.5);if(col===0){col=1;}else{col=0;y+=h+3;}});doc.setFontSize(7);doc.setTextColor(120,110,130);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record',105,287,{align:'center'});});
+  rows.forEach((rec,index)=>{if(index)doc.addPage();y=16;addHeader(rec);let col=0;exportFields.forEach(([key,label])=>{const value=key==='date_of_birth'?formatUpdationDisplayDate(rec[key]):(String(rec[key]??'—')||'—');const x=left+(col?92:0),w=86;doc.setDrawColor(220,213,232);doc.setFillColor(250,248,253);const lines=doc.splitTextToSize(value,w-6);const h=Math.max(14,8+lines.length*4.2);if(y+h>280){doc.addPage();y=16;col=0;}doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setTextColor(105,90,125);doc.setFont('helvetica','bold');doc.setFontSize(7);doc.text(String(label),x+3,y+4.5);doc.setTextColor(35,25,50);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.text(lines,x+3,y+9.5);if(col===0){col=1;}else{col=0;y+=h+3;}});doc.setFontSize(7);doc.setTextColor(120,110,130);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak · Internal school-unit record',105,287,{align:'center'});});
   doc.save((String(name||'Member-Form').replace(/[^a-z0-9_-]+/gi,'-'))+'.pdf');
  } window.downloadUpdationPdf=downloadUpdationPdf;
  document.getElementById('adminExportExcel')?.addEventListener('click',()=>downloadUpdationExcel(window.adminUpdationCache||[], 'Member-Updation-All-Submissions'));
