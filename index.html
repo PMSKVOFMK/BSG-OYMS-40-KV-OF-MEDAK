@@ -1574,6 +1574,7 @@ boot();
  }
  const roleLabel=login?.querySelector('label[for="loginRole"]');if(roleLabel)roleLabel.hidden=true;
  if(role){role.hidden=true;role.disabled=true;role.value=adminRoute?'institution_admin':studentRoute?'member':'registration_keeper';}
+ if(studentRoute){const pw=document.getElementById('loginPassword'),pwLabel=login?.querySelector('label[for="loginPassword"]');if(pw){pw.type='date';pw.autocomplete='bday';pw.removeAttribute('placeholder');pw.max=new Date().toISOString().slice(0,10);pw.setAttribute('aria-label','Date of Birth, used as temporary password');}if(pwLabel)pwLabel.textContent='Date of Birth · Temporary Password';}
  const back=document.getElementById('backHome');if(back){back.textContent='Main Website';back.onclick=()=>location.href='./';}
 })();
 </script>
