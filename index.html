@@ -468,7 +468,7 @@ footer{color:#858b9a}
 /* Temporary public-facing mode: keep only the updation form and login links. */
 #publicHome>.home-head{display:flex!important}
 #publicHome>.home-head #headerInstallApp{display:none!important}
-#publicHome> :not(.home-head):not(#homeHero):not(#updationDrive){display:none!important}
+#publicHome> :not(.home-head):not(#homeHero):not(#publicOymUpdationNotices):not(.official-update-ticker):not(#updationDrive):not(.home-foot){display:none!important}
 #publicHome>#homeHero{display:block!important}
 #publicHome>.home-head>div:last-child{gap:8px!important}
 #publicHome .home-head .home-login{display:inline-flex;align-items:center}
@@ -533,13 +533,13 @@ footer{color:#858b9a}
 <section id="publicHome" class="public-home">
  <a class="skip-to-content" href="#aboutBsg">Skip to main content</a>
  <header class="home-head">
-  <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp?v=14" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>UNIT MANAGEMENT &amp; LEARNING PORTAL</small></div></div>
+  <div class="home-brand"><img class="sankalp-logo" src="./assets/sankalp-logo.webp?v=14" alt="Kendriya Vidyalaya Sangathan official emblem"><div><b>SANKALP OYMS 2.0</b><small>MEMBER DETAILS UPDATION PORTAL</small></div></div>
   <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button class="home-login" id="headerInstallApp" type="button">⬇ INSTALL APP</button><a class="home-login" id="adminLoginBtn" href="./?updationAdmin=1" style="background:#e78a24;color:#173c67;text-decoration:none">UPDATION ADMIN LOGIN ↗</a><a class="home-login" href="./?studentLogin=1" style="background:#40117d;text-decoration:none">STUDENT / MEMBER LOGIN ↗</a><a class="home-login" href="#updationDrive" style="background:#176b57;text-decoration:none">MEMBER DETAILS UPDATE · PART A ↗</a></div>
  </header>
  
 
  <div class="home-hero" id="homeHero">
-  <div class="hero-copy"><small>PM SHRI KENDRIYA VIDYALAYA ORDNANCE FACTORY MEDAK</small><h1>SANKALP</h1><p>Unit Records &amp; Management Portal · A connected digital workspace for Scouts, Guides, members and authorised school-unit administrators.</p></div>
+  <div class="hero-copy"><small>PM SHRI KENDRIYA VIDYALAYA ORDNANCE FACTORY MEDAK</small><h1>SANKALP</h1><p>Member Details Updation Portal · A connected digital workspace for Scouts, Guides, members and authorised school-unit administrators.</p></div>
   <div class="hero-dots" id="heroDots"></div><div class="hero-slide-arrows" aria-label="Slideshow controls"><button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button><button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button></div>
   <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
  </div>
@@ -596,7 +596,7 @@ footer{color:#858b9a}
  <section class="home-services">
   <h2>Portal Services</h2>
   <div class="service-grid">
-   <article class="service-card"><div>🧭</div><b>Organisation Management</b><p>Unit, patrol, member and leader management for authorised users.</p><a href="#" class="service-login">Leader Login ↗</a></article>
+   <article class="service-card"><div>🧭</div><b>Member Details Updation</b><p>Unit, patrol, member and leader management for authorised users.</p><a href="#" class="service-login">Leader Login ↗</a></article>
    
    <article class="service-card"><div>📝</div><b>CBT Examination</b><p>Access computer-based examinations through the combined portal.</p><a href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">Open CBT ↗</a></article>
    <article class="service-card"><div>📢</div><b>Notices & Updates</b><p>View portal announcements, circulars and important updates.</p><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">BSG Circulars ↗</a></article>
@@ -610,7 +610,7 @@ footer{color:#858b9a}
    <article class="service-card"><div>📱</div><b>KVS Samvaad</b><p>Official app information.</p><a href="https://samvaad.kvs.gov.in/get-app.html" target="_blank" rel="noopener">Get Samvaad ↗</a></article>
    
   </div></section>
- <footer class="home-foot"><strong>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak</strong><br>SANKALP · Unit Records &amp; Management Portal · © 2026<br>All rights reserved. This is an independently managed school-unit portal and is not the official KVS or BSG national OYMS.</footer>
+ <footer class="home-foot"><strong>PM SHRI Kendriya Vidyalaya Ordnance Factory Medak</strong><br>SANKALP · Member Details Updation Portal · © 2026<br>All rights reserved. Internal school-unit facility; not the official KVS or BSG national portal.</footer>
 </section>
 <div id="circularPopup" class="notice-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="noticePopupTitle"><div class="notice-modal"><div class="notice-modal-head"><span>📢 IMPORTANT NOTICES &amp; CIRCULARS</span><button type="button" id="closeCircularPopup" aria-label="Close">×</button></div><div class="notice-modal-body"><h2 id="noticePopupTitle">SANKALP 2.0 · Circular Desk</h2><p>Check official circulars and portal announcements before proceeding.</p><article class="notice-item"><b>Official BSG Circulars</b><span>Open the latest circulars published by The Bharat Scouts and Guides.</span><a href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener">View BSG Circulars ↗</a></article><article class="notice-item"><b>Portal Updates</b><span>Important school-unit notices and updates will appear in this section when published by the authorised administrator.</span></article><button type="button" class="notice-dismiss" id="dismissCircularPopup">Close notice</button></div></div></div>
 <section id="loginScreen" class="login-screen" hidden>
@@ -635,7 +635,7 @@ footer{color:#858b9a}
  </div>
 </section>
 <div class="shell" id="portalShell" hidden>
-<aside class="sidebar"><div class="brand"><img class="side-logo" src="./assets/sankalp-logo.webp?v=14" alt="SANKALP 2.0"><div><strong>SANKALP OYMS 2.0</strong><small>Organisation &amp; Youth Management System</small></div></div>
+<aside class="sidebar"><div class="brand"><img class="side-logo" src="./assets/sankalp-logo.webp?v=14" alt="SANKALP 2.0"><div><strong>SANKALP OYMS 2.0</strong><small>Member Details Updation Portal</small></div></div>
 <nav class="nav">
 <div class="navlabel">WORKSPACE</div>
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Dashboard</button>
@@ -664,7 +664,7 @@ footer{color:#858b9a}
 <button data-page="popups"><span class="ico">🔔</span>Popup Manager</button>
 <button data-page="reports"><span class="ico">▥</span>Reports & Analytics</button>
 <button data-page="settings"><span class="ico">⚙</span>Roles & Settings</button>
-</nav><div class="sidefoot">Future Management System<br>Stay with us — BSG Tech</div></aside>
+</nav><div class="sidefoot">SANKALP Member Updation Portal<br>Stay with us — BSG Tech</div></aside>
 <div class="main"><div class="topbar"><div class="crumb" id="crumb">Dashboard</div><div class="topright"><span class="tag" id="signedInRole">BSG OYMS 2.0</span><button class="top-notify" id="notificationBell" type="button" aria-label="Open notifications">🔔 <span id="notificationUnread">0</span></button><button class="btn light" id="signOutBtn" type="button">Sign out</button><a class="cbt" href="https://pmskvofmk.github.io/-BSG-CBT-EXAMINATION-PORTAL./" target="_blank" rel="noopener">OPEN CBT ↗</a></div></div>
 <main class="content">
 <section class="page" id="memberDashboard"><div class="pagehead"><h1>My Member Dashboard</h1><p>Your personal membership information. Only your linked record is shown here.</p></div>
@@ -681,7 +681,7 @@ footer{color:#858b9a}
 <div class="panel" style="margin-top:14px;border-left:4px solid #6a2bb0"><h3>📢 OYMS Member Updation Notices</h3><p class="muted">Notices about your Part A submission and the registration verification drive.</p><div id="memberOymUpdationNotices"><div class="empty">Loading OYMS updation notices…</div></div></div>
 <div class="panel" style="margin-top:14px"><h3>Activities & opportunities</h3><p class="muted">Review published activities, express interest and complete the linked Google Form.</p><div id="memberEvents" class="event-list"><div class="empty">Loading activities…</div></div></div>
 <div class="panel" style="margin-top:14px"><h3>Certificates & progression</h3><p class="muted">Your recorded progression is shown above. Open the CBT portal to view available examination results and certificates.</p></div></section>
-<section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">BSG OYMS 2.0 · ORGANISATION & YOUTH MANAGEMENT</div><h1>Organisation & Youth Management System</h1><p>Unit operations, Sankalp member registration, verification, monthly membership, activities, progression, CBT examinations, learning courses and reports — brought into one management workspace.</p></div><div class="stamp">⚜</div></div>
+<section class="page active" id="dashboard"><div class="welcome"><div><div class="eyebrow">BSG OYMS 2.0 · MEMBER DETAILS UPDATION</div><h1>Member Details Updation Portal</h1><p>Unit operations, Sankalp member registration, verification, monthly membership, activities, progression, CBT examinations, learning courses and reports — brought into one member updation workspace.</p></div><div class="stamp">⚜</div></div>
 <div class="stats"><button class="stat stat-link" type="button" data-open="members"><div><small>Member records</small><b id="statMemberCount">—</b></div><div class="bubble">♙</div></button><button class="stat stat-link" type="button" data-open="leaders"><div><small>Leader records</small><b>—</b></div><div class="bubble">♟</div></button><button class="stat stat-link" type="button" data-open="verification"><div><small>Needs review</small><b id="statReviewCount">—</b></div><div class="bubble">✓</div></button><button class="stat stat-link" type="button" data-open="monthly"><div><small>UID not entered</small><b id="statUidMissing">—</b></div><div class="bubble">◷</div></button></div>
 <div class="sectionhead"><div><h2>Verification workflow</h2><p>Select a stage to open its review queue. Counts are calculated from saved member records.</p></div></div>
 <div class="verification-stage-grid">
@@ -861,7 +861,7 @@ footer{color:#858b9a}
 <div class="callout" style="margin-top:14px">Part A is the submitted Office Copy. This desk records processing status. The internal Part B Record Copy and automatic assignment workflow remain separate future steps.</div></section>
 <section class="page" id="settings"><div class="pagehead"><h1>Roles, Access & Settings</h1><p>Four-tier management access model.</p></div><div class="rolegrid"><div class="role"><b>Super Admin</b><span>Full portal control, role management, circulars/gallery, category edits, final approval and record unlock.</span></div><div class="role"><b>Admin</b><span>Member verification, UID checks, reports and authorised operational management.</span></div><div class="role"><b>Troop / Company / Pack / Flock Leader</b><span>Unit and member oversight, leader-managed submissions and monthly status review.</span></div><div class="role"><b>Patrol Leader / Sixer</b><span>Enter candidate/member details and submit monthly continuation updates.</span></div></div><div class="callout" style="margin-top:14px">Regular members do not receive separate portal logins. Super Admin creates Admin accounts; Admin creates Patrol Leader / Sixer accounts. Each leader receives an initial password and must complete their own profile at first login.</div><div class="panel" style="margin-top:14px"><h2>Create Admin Account</h2><p class="muted">Super Admin only · one Admin account is assigned to one institution.</p><form id="adminAccountForm" class="formgrid"><div class="field"><label>Admin full name *</label><input name="full_name" required></div><div class="field"><label>Institution *</label><select name="institution_id" id="adminInstitution" required><option value="">Loading institutions…</option></select></div><div class="field"><label>Login ID (email format) *</label><input name="login_id" type="email" required autocomplete="off"></div><div class="field"><label>Initial password *</label><input name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="field full"><button class="btn" id="createAdminAccount" type="submit">Create Admin Account</button><div class="help" id="adminAccountResult" role="status"></div></div></form></div></section>
 </main>
-<footer><b>Future Management System — stay with us — BSG Tech</b><br>Internal school-unit / COH Department workspace.<br><b>© 2026 BSG Tech. All rights reserved.</b><br>Unofficial portal — not affiliated with or endorsed by Kendriya Vidyalaya Sangathan (KVS) or The Bharat Scouts and Guides.</footer>
+<footer><b>SANKALP Member Updation Portal — stay with us — BSG Tech</b><br>Internal school-unit / COH Department workspace.<br><b>© 2026 BSG Tech. All rights reserved.</b><br>Unofficial portal — not affiliated with or endorsed by Kendriya Vidyalaya Sangathan (KVS) or The Bharat Scouts and Guides.</footer>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
@@ -1818,8 +1818,8 @@ boot();
  drive.id='updationDrive';
  drive.innerHTML=`
  <div class="ud-head">
-  <div class="kicker">SANKALP OYMS 2.0 · PM SHRI KV ORDNANCE FACTORY MEDAK</div>
-  <h1>OYMS MEMBER DETAILS UPDATION DRIVE – 2027–28</h1>
+  <div class="kicker">SANKALP · PM SHRI KV ORDNANCE FACTORY MEDAK</div>
+  <h1>MEMBER DETAILS UPDATION DRIVE – 2027–28</h1>
   <p>Existing Bharat Scouts & Guides members must verify and update their membership details for the 2027–28 session. This is an updation drive only — it is not new membership registration. No student login is required.</p>
   <div class="ud-deadline">LAST DATE: 29 DECEMBER 2026</div>
  </div>
