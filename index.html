@@ -543,6 +543,8 @@ footer{color:#858b9a}
   <div class="hero-dots" id="heroDots"></div><div class="hero-slide-arrows" aria-label="Slideshow controls"><button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button><button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button></div>
   <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
  
+ 
+</div>
  <section class="home-section public-member-progress" id="publicMemberProgress" aria-live="polite" aria-label="Live member updation drive statistics">
   <div class="home-section-head">
    <h2>📊 SANKALP · PM SHRI KV OF MEDAK</h2>
@@ -566,7 +568,6 @@ footer{color:#858b9a}
   </div>
   <p class="public-progress-updated" data-live-updated>Fetching latest figures…</p>
  </section>
-</div>
  <nav class="public-nav" aria-label="Main navigation">
   <a href="#publicHome">Home</a><a href="#updationDrive">Member Details Update · Part A</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#homeActivities">Activities</a><a href="#homeEvents">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
  </nav>
@@ -2153,6 +2154,11 @@ window.deleteUpdationRecord=async function(rec,source){
 })();
 </script>
 
+
+
+
+
+
 <style id="public-live-member-progress-styles">
 .public-member-progress{width:min(1100px,calc(100% - 32px));margin:18px auto 24px;padding:0}
 .public-member-progress .home-section-head{margin:0 0 13px}
@@ -2170,8 +2176,6 @@ window.deleteUpdationRecord=async function(rec,source){
 .public-progress-updated{text-align:center;margin:9px 0 0;color:#81788c;font-size:9px}
 @media(max-width:650px){.public-progress-grid{grid-template-columns:1fr;gap:9px}.public-progress-card{padding:13px}.public-progress-metrics>div{padding:9px 6px}}
 </style>
-
-
 <script id="public-live-member-progress-script">
 (function(){
  const root=document.getElementById('publicMemberProgress');
@@ -2205,7 +2209,6 @@ window.deleteUpdationRecord=async function(rec,source){
  window.setInterval(refreshPublicMemberDriveCounts,30000);
 })();
 </script>
-
 </body>
 </html>
 
