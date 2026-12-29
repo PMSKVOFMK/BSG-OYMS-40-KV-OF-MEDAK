@@ -468,7 +468,8 @@ footer{color:#858b9a}
 /* Temporary public-facing mode: keep only the updation form and login links. */
 #publicHome>.home-head{display:flex!important}
 #publicHome>.home-head #headerInstallApp{display:none!important}
-#publicHome> :not(.home-head):not(#updationDrive){display:none!important}
+#publicHome> :not(.home-head):not(#homeHero):not(#updationDrive){display:none!important}
+#publicHome>#homeHero{display:block!important}
 #publicHome>.home-head>div:last-child{gap:8px!important}
 #publicHome .home-head .home-login{display:inline-flex;align-items:center}
 #updationDrive{display:block!important;margin:18px auto 34px}
@@ -1831,7 +1832,7 @@ boot();
    <div class="ud-field"><label>KVS Region</label><input value="Hyderabad Region" readonly></div>
    <div class="ud-field"><label>School / Institution Name *</label><input name="school_name" value="PM SHRI Kendriya Vidyalaya Ordnance Factory Medak" required maxlength="180"></div>
    <div class="ud-field full"><label>Group / Unit Full Address *</label><textarea name="unit_address" required maxlength="500">PM SHRI Kendriya Vidyalaya Ordnance Factory Medak, Eddumailaram, Sangareddy District, Telangana - 502205, India</textarea><div class="ud-help">Institutional address is pre-filled. Edit only if your registered unit address is different.</div></div>
-   <div class="ud-field"><label>Membership Category *</label><select id="udCategory" name="member_category" required><option value="">Select category</option><option>Scout</option><option>Guide</option></select></div>
+   <div class="ud-field"><label>Membership Category *</label><select id="udCategory" name="member_category" required><option value="" selected disabled>Choose Scout or Guide</option><option value="Scout">Scout</option><option value="Guide">Guide</option></select><div class="ud-help">Select the member’s correct BSG section. The matching Troop / Company will appear below.</div></div>
    <div class="ud-field"><label>Scout Troop / Guide Company *</label><select id="udUnit" name="unit_name" required><option value="">Select category first</option></select><div class="ud-help">Alluri is for Scouts; Sarojini is for Guides.</div></div>
    <div class="ud-field full"><label>Recent passport-size photograph (optional)</label><input id="udPhoto" type="file" accept="image/jpeg,image/png,image/webp"><div class="ud-help">JPG, PNG or WebP only; maximum 4 MB. A clear photo in the correct Scout / Guide uniform is encouraged.</div></div>
 
@@ -1889,7 +1890,7 @@ boot();
  hero.insertAdjacentElement('afterend',drive);
  if(location.hash==='#updationDrive'||new URLSearchParams(location.search).get('form')==='1'){setTimeout(()=>drive.scrollIntoView({behavior:'smooth',block:'start'}),250);}
  const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
- category.addEventListener('change',()=>{unit.replaceChildren();const o=document.createElement('option');o.value=category.value==='Scout'?'Alluri':category.value==='Guide'?'Sarojini':'';o.textContent=category.value==='Scout'?'Alluri (Scout Troop)':category.value==='Guide'?'Sarojini (Guide Company)':'Select category first';unit.append(o);});
+ const updateUnitOptions=()=>{unit.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=category.value?'Select matching unit':'Select category first';placeholder.disabled=true;placeholder.selected=true;unit.append(placeholder);const mapping={Scout:{value:'Alluri',label:'Alluri Scout Troop'},Guide:{value:'Sarojini',label:'Sarojini Guide Company'}};const match=mapping[category.value];if(match){const option=document.createElement('option');option.value=match.value;option.textContent=match.label;option.selected=true;unit.append(option);}};category.addEventListener('change',updateUnitOptions);updateUnitOptions();
  const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
  const previewBtn=drive.querySelector('#udPreview'),confirmed=drive.querySelector('#udConfirmed'),previewModal=drive.querySelector('#udPreviewModal'),previewFrame=drive.querySelector('#udPreviewFrame'),successModal=drive.querySelector('#udSuccessModal');
  let previewBlob=null,previewUrl=null;
