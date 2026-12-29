@@ -1940,7 +1940,7 @@ boot();
     patrol_name:String(fd.get('patrol_name')||'').trim()||null,patrol_leader_name:String(fd.get('patrol_leader_name')||'').trim()||null,bsg_uid:String(fd.get('bsg_uid')||'').trim()||null,parent_guardian_consent:true,status:'Pending'
    };
    const saved=await sb.functions.invoke('submit-member-updation',{body:{submission:payload}});
-   if(saved.error)throw new Error(saved.data?.error||saved.error.message);
+   if(saved.error){let detail=saved.data?.error||'';try{const response=saved.error.context;if(response&&typeof response.clone==='function'){const body=await response.clone().json();detail=body?.error||detail;}}catch(_){}throw new Error(detail||saved.error.message);}
    if(saved.data?.error)throw new Error(saved.data.error);
    const reference=saved.data?.reference_code;
    if(!reference||!saved.data?.login_created)throw new Error('The form was saved, but student login creation could not be confirmed. Contact the Registration Keeper with reference '+(reference||'not available')+'.');
