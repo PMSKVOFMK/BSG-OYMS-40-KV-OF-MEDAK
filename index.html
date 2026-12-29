@@ -468,7 +468,7 @@ footer{color:#858b9a}
 /* Temporary public-facing mode: keep only the updation form and login links. */
 #publicHome>.home-head{display:flex!important}
 #publicHome>.home-head #headerInstallApp{display:none!important}
-#publicHome> :not(.home-head):not(#homeHero):not(#publicOymUpdationNotices):not(.official-update-ticker):not(#updationDrive):not(.home-foot){display:none!important}
+#publicHome> :not(.home-head):not(#homeHero):not(#publicMemberProgress):not(#publicOymUpdationNotices):not(.official-update-ticker):not(#updationDrive):not(.home-foot){display:none!important}
 #publicHome>#homeHero{display:block!important}
 #publicHome>.home-head>div:last-child{gap:8px!important}
 #publicHome .home-head .home-login{display:inline-flex;align-items:center}
@@ -542,7 +542,31 @@ footer{color:#858b9a}
   <div class="hero-copy"><small>PM SHRI KENDRIYA VIDYALAYA ORDNANCE FACTORY MEDAK</small><h1>SANKALP</h1><p>Member Details Updation Portal · A connected digital workspace for Scouts, Guides, members and authorised school-unit administrators.</p></div>
   <div class="hero-dots" id="heroDots"></div><div class="hero-slide-arrows" aria-label="Slideshow controls"><button type="button" id="heroPrev" aria-label="Previous slide" title="Previous slide">‹</button><button type="button" id="heroNext" aria-label="Next slide" title="Next slide">›</button></div>
   <section class="values-strip" aria-label="Sankalp values"><div class="value-item"><span>📘</span>LEARN TOGETHER<small>Knowledge and skills</small></div><div class="value-item"><span>🤝</span>SERVE BETTER<small>Community and teamwork</small></div><div class="value-item"><span>💡</span>GROW STRONGER<small>Confidence and leadership</small></div><div class="value-item"><span>🌐</span>GO DIGITAL<small>Connected youth network</small></div></section>
- </div>
+ 
+ <section class="home-section public-member-progress" id="publicMemberProgress" aria-live="polite" aria-label="Live member updation drive statistics">
+  <div class="home-section-head">
+   <h2>📊 SANKALP · PM SHRI KV OF MEDAK</h2>
+   <p>Member Details Updation Drive 2027–28 · Live submission and verification status</p>
+  </div>
+  <div class="public-progress-grid">
+   <article class="public-progress-card">
+    <div class="public-progress-heading"><span>📝</span><div><b>Submission Overview</b><small>Forms received so far</small></div></div>
+    <div class="public-progress-metrics">
+     <div><small>SCOUTS SUBMITTED</small><strong data-live-scouts>—</strong></div>
+     <div><small>GUIDES SUBMITTED</small><strong data-live-guides>—</strong></div>
+    </div>
+   </article>
+   <article class="public-progress-card">
+    <div class="public-progress-heading"><span>🔎</span><div><b>Verification Overview</b><small>Current review progress</small></div></div>
+    <div class="public-progress-metrics">
+     <div><small>VERIFIED</small><strong data-live-verified>—</strong></div>
+     <div><small>UNDER REVIEW / PENDING</small><strong data-live-pending>—</strong></div>
+    </div>
+   </article>
+  </div>
+  <p class="public-progress-updated" data-live-updated>Fetching latest figures…</p>
+ </section>
+</div>
  <nav class="public-nav" aria-label="Main navigation">
   <a href="#publicHome">Home</a><a href="#updationDrive">Member Details Update · Part A</a><a href="#aboutBsg">About BSG</a><a href="#scoutSections">Scouts &amp; Guides</a><a href="#homeActivities">Activities</a><a href="#homeEvents">Events</a><a href="#homeGallery">Gallery</a><a href="#homeNotices">Notices</a><a href="#homeContact">Contact</a>
  </nav>
@@ -2128,6 +2152,60 @@ window.deleteUpdationRecord=async function(rec,source){
  document.getElementById('temporaryUpdationContinue').addEventListener('click',()=>{notice.hidden=true;document.getElementById('updationDrive')?.scrollIntoView({behavior:'smooth',block:'start'});});
 })();
 </script>
+
+<style id="public-live-member-progress-styles">
+.public-member-progress{width:min(1100px,calc(100% - 32px));margin:18px auto 24px;padding:0}
+.public-member-progress .home-section-head{margin:0 0 13px}
+.public-member-progress .home-section-head h2{font-size:clamp(17px,2.5vw,22px)}
+.public-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.public-progress-card{min-width:0;background:#fff;border:1px solid #e6deef;border-top:4px solid #d29a37;border-radius:13px;padding:15px 17px;box-shadow:0 6px 18px #2410440b}
+.public-progress-heading{display:flex;align-items:center;gap:10px;color:#3b176b}
+.public-progress-heading>span{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#f1eafa;font-size:19px}
+.public-progress-heading b{display:block;font-size:13px}
+.public-progress-heading small{display:block;color:#7b7188;font-size:10px;margin-top:3px}
+.public-progress-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.public-progress-metrics>div{min-width:0;padding:11px 9px;text-align:center;background:#f8f5fc;border:1px solid #eee7f5;border-radius:9px}
+.public-progress-metrics small{display:block;min-height:24px;color:#70647e;font-size:9px;font-weight:850;letter-spacing:.35px;line-height:1.35}
+.public-progress-metrics strong{display:block;margin-top:3px;color:#40117d;font-size:clamp(23px,3vw,29px);font-weight:950;font-variant-numeric:tabular-nums}
+.public-progress-updated{text-align:center;margin:9px 0 0;color:#81788c;font-size:9px}
+@media(max-width:650px){.public-progress-grid{grid-template-columns:1fr;gap:9px}.public-progress-card{padding:13px}.public-progress-metrics>div{padding:9px 6px}}
+</style>
+
+
+<script id="public-live-member-progress-script">
+(function(){
+ const root=document.getElementById('publicMemberProgress');
+ if(!root)return;
+ let busy=false;
+ async function refreshPublicMemberDriveCounts(){
+  if(busy||!root.isConnected)return;
+  busy=true;
+  try{
+   const {data,error}=await sb.rpc('get_public_member_updation_counts');
+   if(error)throw error;
+   const counts=Array.isArray(data)?data[0]:data;
+   if(!counts)throw new Error('No progress data returned');
+   const put=(selector,value)=>{const el=root.querySelector(selector);if(el)el.textContent=String(Number(value)||0);};
+   put('[data-live-scouts]',counts.scouts_submitted);
+   put('[data-live-guides]',counts.guides_submitted);
+   put('[data-live-verified]',counts.verified);
+   put('[data-live-pending]',counts.under_review);
+   const updated=root.querySelector('[data-live-updated]');
+   if(updated)updated.textContent='Live database count · Last checked: '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  }catch(err){
+   const updated=root.querySelector('[data-live-updated]');
+   if(updated)updated.textContent='Live figures are temporarily unavailable. Please refresh the page.';
+   console.warn('Public member drive count refresh failed:',err);
+  }finally{busy=false;}
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshPublicMemberDriveCounts,{once:true});
+ else refreshPublicMemberDriveCounts();
+ window.addEventListener('focus',refreshPublicMemberDriveCounts);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshPublicMemberDriveCounts();});
+ window.setInterval(refreshPublicMemberDriveCounts,30000);
+})();
+</script>
+
 </body>
 </html>
 
