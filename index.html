@@ -1833,7 +1833,7 @@ boot();
    <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
   </div>
   <div class="ud-review-bar"><p class="ud-confirm-instruction">After completing the form, tap <b>Submit Member Details</b>. Your completed PDF will open automatically for review. Check all pages, then use the button at the end of the preview to submit your form.</p><button class="ud-submit ud-preview-btn" id="udPreview" type="button" hidden>View PDF</button><label class="ud-confirm" hidden><input id="udConfirmed" type="checkbox"><span>I have reviewed the PDF preview and confirm that all entered details are correct.</span></label></div>
-  <button class="ud-submit" id="udSubmit" type="submit" disabled>Confirm & Submit Member Details</button>
+  <button class="ud-submit" id="udSubmit" type="submit">Submit Member Details</button>
   <div class="ud-result" id="udResult" role="status" aria-live="polite"></div>
   <div class="ud-preview-modal" id="udPreviewModal" hidden><div class="ud-preview-dialog"><div class="ud-preview-head"><b>Review your Member Details Form</b><button type="button" id="udPreviewClose" aria-label="Close preview">×</button></div><iframe id="udPreviewFrame" title="PDF form preview"></iframe><div class="ud-preview-actions"><button type="button" id="udPreviewDownload">Download Preview PDF</button><button type="button" id="udPreviewAccept">All details are correct — Submit Form</button></div></div></div>
   <div class="ud-success-modal" id="udSuccessModal" hidden><div class="ud-success-card"><div class="ud-success-icon">✓</div><h2>Form Submitted Successfully</h2><p id="udSuccessText"></p><button type="button" id="udSuccessClose">Continue</button></div></div>
@@ -1872,7 +1872,7 @@ boot();
  form.addEventListener('submit',async e=>{
   e.preventDefault();result.style.display='none';
   if(!form.reportValidity())return;
-  if(!confirmed.checked||!previewBlob){setResult('Please preview the PDF and confirm that all details are correct before submitting.',true);return;}
+  if(!confirmed.checked||!previewBlob){try{previewBlob=makePreviewPdf();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);previewFrame.src=previewUrl;previewModal.hidden=false;setResult('Review the PDF. If all details are correct, tap “All details are correct — Submit Form” at the end of the preview.');}catch(err){setResult(err.message||'Could not create PDF preview.',true);}return;}
   const fd=new FormData(form),file=photo.files[0];
   if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){setResult('Photo must be JPG, PNG or WebP and no larger than 4 MB.',true);return;}
   btn.disabled=true;btn.textContent='Submitting securely…';
