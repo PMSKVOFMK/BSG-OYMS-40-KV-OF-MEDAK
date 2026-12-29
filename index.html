@@ -1879,10 +1879,10 @@ boot();
 
    <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
   </div>
-  <div class="ud-review-bar"><p class="ud-confirm-instruction">After completing the form, tap <b>Submit Member Details</b>. Your completed PDF will open automatically for review. Check all pages, then use the button at the end of the preview to submit your form.</p><button class="ud-submit ud-preview-btn" id="udPreview" type="button" hidden>View PDF</button><label class="ud-confirm" hidden><input id="udConfirmed" type="checkbox"><span>I have reviewed the PDF preview and confirm that all entered details are correct.</span></label></div>
-  <button class="ud-submit" id="udSubmit" type="submit">Review PDF &amp; Continue</button>
+  <div class="ud-review-bar"><p class="ud-confirm-instruction">After completing the form, tap <b>Submit Member Details</b> to review all your entries on screen. Confirm that every detail is correct before submitting.</p><button class="ud-submit ud-preview-btn" id="udPreview" type="button" hidden>View PDF</button><label class="ud-confirm" hidden><input id="udConfirmed" type="checkbox"><span>I have reviewed the PDF preview and confirm that all entered details are correct.</span></label></div>
+  <button class="ud-submit" id="udSubmit" type="submit">Submit Member Details</button>
   <div class="ud-result" id="udResult" role="status" aria-live="polite"></div>
-  <div class="ud-preview-modal" id="udPreviewModal" hidden><div class="ud-preview-dialog"><div class="ud-preview-head"><b>Review your Member Details Form</b><button type="button" id="udPreviewClose" aria-label="Close preview">×</button></div><iframe id="udPreviewFrame" title="PDF form preview"></iframe><div class="ud-preview-actions"><button type="button" id="udPreviewDownload">Download Preview PDF</button><button type="button" id="udPreviewAccept">All details are correct — Submit Form</button></div></div></div>
+  <div class="ud-preview-modal" id="udPreviewModal" hidden><div class="ud-preview-dialog"><div class="ud-preview-head"><b>Review All Member Details</b><button type="button" id="udPreviewClose" aria-label="Close review">×</button></div><div id="udReviewContent" class="ud-review-content"></div><div class="ud-review-confirm"><label><input id="udReviewConfirmed" type="checkbox"> Are you sure all the details shown above are correct?</label><button type="button" id="udPreviewAccept" disabled>Yes, All Details Are Correct — Submit Form</button></div></div></div>
   <div class="ud-success-modal" id="udSuccessModal" hidden><div class="ud-success-card"><div class="ud-success-icon">✓</div><h2>Form Submitted Successfully</h2><p id="udSuccessText"></p><button type="button" id="udSuccessClose">Continue</button></div></div>
  </form>
  <div class="ud-smallprint">Internal school-unit member details updation drive. This is not a new membership registration. Submit only once for each existing member. If you need help, contact your Scout / Guide in-charge through the school.</div>
@@ -1893,33 +1893,41 @@ boot();
  const updateUnitOptions=()=>{unit.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=category.value?'Select matching unit':'Select category first';placeholder.disabled=true;placeholder.selected=true;unit.append(placeholder);const mapping={Scout:{value:'Alluri',label:'Alluri Scout Troop'},Guide:{value:'Sarojini',label:'Sarojini Guide Company'}};const match=mapping[category.value];if(match){const option=document.createElement('option');option.value=match.value;option.textContent=match.label;option.selected=true;unit.append(option);}};category.addEventListener('change',updateUnitOptions);updateUnitOptions();
  const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
  const previewBtn=drive.querySelector('#udPreview'),confirmed=drive.querySelector('#udConfirmed'),previewModal=drive.querySelector('#udPreviewModal'),previewFrame=drive.querySelector('#udPreviewFrame'),successModal=drive.querySelector('#udSuccessModal');
- let previewBlob=null,previewUrl=null;
- const makePreviewPdf=()=>{
-  const JsPDF=window.jspdf?.jsPDF;if(!JsPDF)throw new Error('PDF preview engine is loading. Please wait and try again.');
-  const doc=new JsPDF({orientation:'portrait',unit:'mm',format:'a4'});const pageW=210,left=15,right=195;let y=16;
-  const heading=(t)=>{doc.setFont('helvetica','bold');doc.setFontSize(10);doc.setTextColor(64,17,125);doc.text(t,left,y);y+=7;};
-  doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(64,17,125);doc.text('SANKALP OYMS 2.0',left,y);y+=7;
-  doc.setFontSize(11);doc.text('MEMBER DETAILS UPDATION FORM · 2027–28',left,y);y+=6;
-  doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(90,80,105);doc.text('PM SHRI Kendriya Vidyalaya Ordnance Factory Medak',left,y);y+=9;
-  const entries=[...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(el=>el.type!=='file'&&el.type!=='checkbox').map(el=>{const label=el.closest('.ud-field')?.querySelector('label')?.textContent||el.name;const raw=el.value||'';const value=el.name==='date_of_birth'&&raw?formatUpdationDate(raw):(raw||'Not provided');return [label.replace(/\s*\*\s*$/,''),value];});
-  let col=0;const w=87;
-  entries.forEach(([label,value])=>{const lines=doc.splitTextToSize(String(value),w-6);const h=Math.max(13,8+lines.length*4);if(y+h>277){doc.addPage();y=16;col=0;}const x=left+(col?93:0);doc.setDrawColor(218,210,230);doc.setFillColor(250,248,253);doc.roundedRect(x,y,w,h,1.5,1.5,'FD');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(105,90,125);doc.text(String(label).slice(0,75),x+3,y+4.5);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(35,25,50);doc.text(lines,x+3,y+9.5);if(col===0)col=1;else{col=0;y+=h+3;}});
-  doc.setFontSize(7);doc.setTextColor(110,100,125);doc.text('PRE-SUBMISSION PREVIEW · Please verify every entry before submitting.',105,288,{align:'center'});return doc.output('blob');
+ const reviewContent=drive.querySelector('#udReviewContent'),reviewConfirmed=drive.querySelector('#udReviewConfirmed'),reviewAccept=drive.querySelector('#udPreviewAccept');
+ const makeReview=()=>{
+  reviewContent.replaceChildren();
+  const groups=new Map();
+  [...form.querySelectorAll('input[name],select[name],textarea[name]')].filter(el=>el.type!=='file'&&el.type!=='checkbox').forEach(el=>{
+   const label=(el.closest('.ud-field')?.querySelector('label')?.textContent||el.name).replace(/\\s*\\*\\s*$/,'').trim();
+   let value=el.value?.trim()||'Not provided';
+   if(el.name==='date_of_birth'&&el.value)value=formatUpdationDate(el.value);
+   if(el.tagName==='SELECT'&&el.value){const option=el.options[el.selectedIndex];value=option?.textContent||value;}
+   const section=el.closest('.ud-section')?.querySelector('.ud-section-title')?.textContent||'Member Details';
+   if(!groups.has(section))groups.set(section,[]);
+   groups.get(section).push([label,value]);
+  });
+  groups.forEach((items,section)=>{
+   const block=document.createElement('section');block.className='ud-review-section';
+   const heading=document.createElement('h3');heading.textContent=section;block.append(heading);
+   const grid=document.createElement('div');grid.className='ud-review-grid';
+   items.forEach(([label,value])=>{const item=document.createElement('div');item.className='ud-review-item';const l=document.createElement('b');l.textContent=label;const v=document.createElement('span');v.textContent=value;item.append(l,v);grid.append(item);});
+   block.append(grid);reviewContent.append(block);
+  });
+  const photoFile=photo?.files?.[0];if(photoFile){const item=document.createElement('div');item.className='ud-review-item';const l=document.createElement('b');l.textContent='Member Photograph';const v=document.createElement('span');v.textContent=photoFile.name;item.append(l,v);reviewContent.append(item);}
  };
- previewBtn.addEventListener('click',()=>{try{if(!form.reportValidity())return;previewBlob=makePreviewPdf();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);previewFrame.src=previewUrl;previewModal.hidden=false;}catch(err){setResult(err.message||'Could not create PDF preview.',true);}});
- drive.querySelector('#udPreviewClose').addEventListener('click',()=>previewModal.hidden=true);
- drive.querySelector('#udPreviewAccept').addEventListener('click',()=>{confirmed.checked=true;previewModal.hidden=true;form.requestSubmit();});
- drive.querySelector('#udPreviewDownload').addEventListener('click',()=>{if(!previewBlob)return;const a=document.createElement('a');a.href=previewUrl;a.download='Member-Form-Preview.pdf';a.click();});
- confirmed.addEventListener('change',()=>{btn.disabled=false;});
- form.addEventListener('input',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=false;setResult('Your details changed. Tap Submit Member Details again to review the updated PDF.');}});
- form.addEventListener('change',()=>{if(previewBlob){previewBlob=null;confirmed.checked=false;btn.disabled=false;setResult('Your details changed. Tap Submit Member Details again to review the updated PDF.');}});
+ const openReview=()=>{makeReview();reviewConfirmed.checked=false;reviewAccept.disabled=true;previewModal.hidden=false;};
+ reviewConfirmed.addEventListener('change',()=>{reviewAccept.disabled=!reviewConfirmed.checked;});
+ drive.querySelector('#udPreviewClose').addEventListener('click',()=>{previewModal.hidden=true;});
+ reviewAccept.addEventListener('click',()=>{if(!reviewConfirmed.checked)return;previewModal.hidden=true;form.dataset.reviewConfirmed='yes';form.requestSubmit();});
+ form.addEventListener('input',()=>{if(form.dataset.reviewConfirmed==='yes'){delete form.dataset.reviewConfirmed;}});
+ form.addEventListener('change',()=>{if(form.dataset.reviewConfirmed==='yes'){delete form.dataset.reviewConfirmed;}});
  drive.querySelector('#udSuccessClose').addEventListener('click',()=>{successModal.hidden=true;});
  const formatUpdationDate=value=>{if(!value)return '—';const m=String(value).match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+'/'+m[2]+'/'+m[1]:String(value);};
  const setResult=(message,isError=false)=>{result.style.display='block';result.classList.toggle('error',isError);result.textContent=message;};
  form.addEventListener('submit',async e=>{
   e.preventDefault();result.style.display='none';
   if(!form.reportValidity())return;
-  if(!confirmed.checked||!previewBlob){try{previewBlob=makePreviewPdf();if(previewUrl)URL.revokeObjectURL(previewUrl);previewUrl=URL.createObjectURL(previewBlob);previewFrame.src=previewUrl;previewModal.hidden=false;setResult('Review the PDF. If all details are correct, tap “All details are correct — Submit Form” at the end of the preview.');}catch(err){setResult(err.message||'Could not create PDF preview.',true);}return;}
+  if(form.dataset.reviewConfirmed!=='yes'){openReview();return;}delete form.dataset.reviewConfirmed;
   const fd=new FormData(form),file=photo.files[0];
   if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){setResult('Photo must be JPG, PNG or WebP and no larger than 4 MB.',true);return;}
   btn.disabled=true;btn.textContent='Submitting securely…';
@@ -1949,7 +1957,7 @@ boot();
    drive.querySelector('#udSuccessText').textContent=successText;successModal.hidden=false;
    setResult('Submission successful. Reference: '+reference+'.');
   }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):(msg||'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.'),true);}
-  finally{btn.disabled=false;btn.textContent='Review PDF & Continue';}
+  finally{btn.disabled=false;btn.textContent='Submit Member Details';}
  });
 })();
 </script>
@@ -2145,3 +2153,19 @@ window.deleteUpdationRecord=async function(rec,source){
  const oldShowPortal=window.showPortal;
 })();
 </script>
+
+<style id="member-details-screen-review">
+.ud-review-content{padding:16px;max-height:60vh;overflow:auto;background:#faf8fd}
+.ud-review-section{margin:0 0 17px}
+.ud-review-section h3{margin:0 0 9px;padding:8px 10px;background:#eee6f7;color:#40117d;border-radius:7px;font-size:12px}
+.ud-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ud-review-item{min-width:0;padding:10px;background:#fff;border:1px solid #e8e1f0;border-radius:8px;display:grid;gap:5px}
+.ud-review-item b{font-size:10px;color:#756c83}
+.ud-review-item span{font-size:12px;color:#211832;overflow-wrap:anywhere;white-space:pre-wrap}
+.ud-review-confirm{padding:15px 17px;border-top:1px solid #e8e1f0;background:#fff;display:grid;gap:12px}
+.ud-review-confirm label{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:800;color:#35106f}
+.ud-review-confirm input{width:18px;height:18px;accent-color:#40117d}
+.ud-review-confirm button{border:0;border-radius:9px;padding:12px;background:#40117d;color:#fff;font-weight:900}
+.ud-review-confirm button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.ud-review-grid{grid-template-columns:1fr}}
+</style>
