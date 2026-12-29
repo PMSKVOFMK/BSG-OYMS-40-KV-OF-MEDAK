@@ -2161,6 +2161,10 @@ window.deleteUpdationRecord=async function(rec,source){
 
 <style id="public-live-member-progress-styles">
 .public-member-progress{width:min(1100px,calc(100% - 32px));margin:18px auto 24px;padding:0}
+/* Keep live counters in normal document flow, after the complete slideshow and before the update form. */
+#publicHome>#publicMemberProgress{display:block!important;position:relative!important;inset:auto!important;float:none!important;clear:both!important;transform:none!important;z-index:1!important;width:min(1100px,calc(100% - 32px))!important;margin:22px auto 28px!important;padding:0!important;}
+#publicHome>#homeHero{position:relative!important;margin-bottom:0!important;}
+#publicHome>#publicMemberProgress .public-progress-grid{position:relative!important;}
 .public-member-progress .home-section-head{margin:0 0 13px}
 .public-member-progress .home-section-head h2{font-size:clamp(17px,2.5vw,22px)}
 .public-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
