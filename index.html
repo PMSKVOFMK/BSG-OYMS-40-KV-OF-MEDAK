@@ -1868,7 +1868,7 @@ boot();
    <div class="ud-field"><label>Emergency Contact Number *</label><input name="emergency_contact" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" required></div>
    <div class="ud-field"><label>Emergency Contact Person *</label><input name="emergency_person" required maxlength="120"></div>
    <div class="ud-field"><label>Relationship to Member *</label><input name="emergency_relationship" required maxlength="60"></div>
-   <div class="ud-field"><label>Primary Email</label><input name="primary_email" type="email" required maxlength="160"></div>
+   <div class="ud-field"><label>Primary Email *</label><input name="primary_email" type="email" required maxlength="160"></div>
    <div class="ud-field"><label>Secondary Email *</label><input name="secondary_email" type="email" required maxlength="160" autocomplete="email"><div class="help">Required as an alternate email contact. Use a different working email address.</div></div>
    <div class="ud-field"><label>Emergency Email</label><input name="emergency_email" type="email" maxlength="160"></div>
 
@@ -1880,7 +1880,7 @@ boot();
    <div class="ud-field full"><label class="ud-check"><input name="parent_guardian_consent" type="checkbox" value="yes" required><span>I confirm that the information has been checked by a parent / guardian and may be used by the school-unit team solely to verify and update the existing BSG membership record for the 2027–28 session.</span></label></div>
   </div>
   <div class="ud-review-bar"><p class="ud-confirm-instruction">After completing the form, tap <b>Submit Member Details</b>. Your completed PDF will open automatically for review. Check all pages, then use the button at the end of the preview to submit your form.</p><button class="ud-submit ud-preview-btn" id="udPreview" type="button" hidden>View PDF</button><label class="ud-confirm" hidden><input id="udConfirmed" type="checkbox"><span>I have reviewed the PDF preview and confirm that all entered details are correct.</span></label></div>
-  <button class="ud-submit" id="udSubmit" type="submit">Submit Member Details</button>
+  <button class="ud-submit" id="udSubmit" type="submit">Review PDF &amp; Continue</button>
   <div class="ud-result" id="udResult" role="status" aria-live="polite"></div>
   <div class="ud-preview-modal" id="udPreviewModal" hidden><div class="ud-preview-dialog"><div class="ud-preview-head"><b>Review your Member Details Form</b><button type="button" id="udPreviewClose" aria-label="Close preview">×</button></div><iframe id="udPreviewFrame" title="PDF form preview"></iframe><div class="ud-preview-actions"><button type="button" id="udPreviewDownload">Download Preview PDF</button><button type="button" id="udPreviewAccept">All details are correct — Submit Form</button></div></div></div>
   <div class="ud-success-modal" id="udSuccessModal" hidden><div class="ud-success-card"><div class="ud-success-icon">✓</div><h2>Form Submitted Successfully</h2><p id="udSuccessText"></p><button type="button" id="udSuccessClose">Continue</button></div></div>
@@ -1948,8 +1948,8 @@ boot();
    const successText='Your member details have been received.\\nLogin ID: '+reference+'\\nTemporary password: Date of Birth (YYYY-MM-DD)\\nPlease keep these login details private. Student / Member Login is now available. Open the Student / Member Login button on the main website.';
    drive.querySelector('#udSuccessText').textContent=successText;successModal.hidden=false;
    setResult('Submission successful. Reference: '+reference+'.');
-  }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.',true);}
-  finally{btn.disabled=false;btn.textContent='Submit Member Details';}
+  }catch(err){console.error('Member updation submission failed',err);const msg=String(err?.message||'');const duplicate=err?.code==='23505'||/already registered|matching member|unique/i.test(msg);setResult(duplicate?(msg||'This member appears to have an existing submission. Please contact the Scout / Guide in-charge.'):(msg||'Your form could not be submitted. Please check the required details and try again. If the problem continues, contact the school / Scout-Guide in-charge.'),true);}
+  finally{btn.disabled=false;btn.textContent='Review PDF & Continue';}
  });
 })();
 </script>
