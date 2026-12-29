@@ -803,7 +803,7 @@ footer{color:#858b9a}
 <div class="field full"><label>Message *</label><textarea name="body" required maxlength="2000" rows="4" placeholder="Write the announcement or reminder…"></textarea></div>
 <div class="field full"><label style="display:flex;gap:8px;align-items:center"><input name="important" type="checkbox" style="width:auto"> Important administrative record (retain in history)</label></div>
 <div class="field full"><button class="btn" type="submit" id="publishNotificationBtn">Publish notification</button><span class="help" id="notificationFormStatus" role="status"></span></div>
-</form></div><div class="panel" id="oymsUpdationPublisherPanel" style="margin-top:14px;border:1px solid #ded0ef"><h3>📢 OYMS Member Updation Notice Publisher</h3><p class="muted">Separate from SANKALP announcements. Published notices appear on the public website, member dashboard and installed app's cached notice board.</p><form id="oymsUpdationNoticeForm" class="formgrid"><div class="field full" id="oymsUpdationAudienceWrap"><label>Publish audience</label><select id="oymsUpdationAudience"><option value="global">All OYMS users · Public website</option><option value="school">This school / unit · Public website</option></select></div><div class="field full"><label>Notice title *</label><input name="title" required maxlength="140" placeholder="Example: Part A verification schedule"></div><div class="field full"><label>Notice message *</label><textarea name="body" required maxlength="3000" rows="4" placeholder="Write the OYMS member updation notice…"></textarea></div><div class="field"><label>Expiry (optional)</label><input name="expires_at" type="datetime-local"></div><div class="field"><label style="display:flex;gap:8px;align-items:center"><input name="important" type="checkbox" style="width:auto"> Mark as important</label></div><div class="field full"><button class="btn" type="submit" id="publishOymUpdationNotice">Publish OYMS Notice</button><span class="help" id="oymsUpdationNoticeStatus" role="status"></span></div></form><div class="sectionhead"><div><h3>Published OYMS notices</h3></div><button class="btn light" id="refreshOymUpdationNotices" type="button">Refresh</button></div><div id="oymsUpdationNoticeList"><div class="empty">Loading published notices…</div></div></div></div>
+</form></div><div class="panel" id="oymsUpdationPublisherPanel" style="margin-top:14px;border:1px solid #ded0ef"><h3>📢 OYMS Member Updation Notice Publisher</h3><p class="muted">Separate from SANKALP announcements. Published notices appear on the public website, member dashboard and installed app's cached notice board.</p><form id="oymsUpdationNoticeForm" class="formgrid"><div class="field full" id="oymsUpdationAudienceWrap"><label>Publish audience</label><select id="oymsUpdationAudience"><option value="global">All OYMS users · Public website</option><option value="school">This school / unit · Public website</option></select></div><div class="field full"><label>Notice title *</label><input name="title" required maxlength="140" placeholder="Example: Part A verification schedule"></div><div class="field full"><label>Notice message *</label><textarea name="body" required maxlength="3000" rows="4" placeholder="Write the OYMS member updation notice…"></textarea></div><div class="field"><label>Expiry (optional)</label><input name="expires_at" type="datetime-local"></div><div class="field"><label style="display:flex;gap:8px;align-items:center"><input name="important" type="checkbox" style="width:auto"> Mark as important</label></div><div class="field full"><button class="btn" type="submit" id="publishOymUpdationNotice">Publish OYMS Notice</button><span class="help" id="oymsUpdationNoticeStatus" role="status"></span></div></form><div class="panel" style="margin-top:14px;background:#f8f5fc;border:1px solid #d9c8ec"><h3>📊 Public Member Updation Progress</h3><p class="muted">Publish the number of Scouts and Guides whose Part A updation has been completed. The latest figures will appear below the homepage slides and above the member form.</p><form id="oymsUpdationProgressForm" class="formgrid"><div class="field"><label for="progressScouts">Scouts completed *</label><input id="progressScouts" name="scouts_completed" type="number" min="0" step="1" required value="0"></div><div class="field"><label for="progressGuides">Guides completed *</label><input id="progressGuides" name="guides_completed" type="number" min="0" step="1" required value="0"></div><div class="field full"><button class="btn" id="publishOymProgress" type="submit">Publish Progress Update</button> <span class="help" id="oymsProgressStatus" role="status"></span></div></form></div><div class="sectionhead"><div><h3>Published OYMS notices</h3></div><button class="btn light" id="refreshOymUpdationNotices" type="button">Refresh</button></div><div id="oymsUpdationNoticeList"><div class="empty">Loading published notices…</div></div></div></div>
 </div></section><section class="page" id="circulars"><div class="pagehead"><h1>Circulars & Notices</h1><p>Official circular links, internal notices and announcements.</p></div><div class="callout">Super Admin controls circular creation, editing, publishing and archiving. Admin may upload approved media but does not create, edit, publish or archive circulars.</div><div class="panel"><a class="btn" href="https://www.bsgindia.org/circular.php" target="_blank" rel="noopener" style="text-decoration:none">BSG India Circulars ↗</a></div></section>
 
 <section class="page" id="gallery"><div class="pagehead"><h1>Gallery & Banners</h1><p>Super Admin slide controls for the portal homepage.</p></div>
@@ -966,7 +966,7 @@ document.getElementById('messageForm')?.addEventListener('submit',async e=>{
 
 const OYMS_NOTICE_CACHE_KEY=new Request(new URL('__oyms_updation_notices_cache__',location.href).toString());
 async function getOymUpdationNotices(institutionId=null){
- const query=sb.from('oyms_updation_notifications').select('id,institution_id,title,body,is_important,created_at,published_at,expires_at').eq('is_published',true).order('published_at',{ascending:false}).limit(30);
+ const query=sb.from('oyms_updation_notifications').select('id,institution_id,title,body,is_important,created_at,published_at,expires_at').eq('is_published',true).neq('title','__OYMS_MEMBER_PROGRESS__').order('published_at',{ascending:false}).limit(30);
  const scoped=institutionId?query.or('institution_id.is.null,institution_id.eq.'+institutionId):query.is('institution_id',null);
  const {data,error}=await scoped;
  if(!error&&data){
@@ -989,8 +989,32 @@ async function loadOymUpdationNotices(){
  renderOymUpdationNotices('publicOymUpdationNoticeList',data,result.offline);
  renderOymUpdationNotices('memberOymUpdationNotices',data,result.offline);
  renderOymUpdationNotices('oymsUpdationNoticeList',data,result.offline);
+ loadPublicUpdationProgress();
 }
 document.getElementById('refreshOymUpdationNotices')?.addEventListener('click',loadOymUpdationNotices);
+async function loadPublicUpdationProgress(){
+ const target=document.getElementById('publicUpdationProgress');if(!target)return;
+ const institutionId='0fe6a8d6-5f68-4af0-a45e-929c8ddc08d3';
+ const {data,error}=await sb.from('oyms_updation_notifications').select('body,published_at').eq('title','__OYMS_MEMBER_PROGRESS__').eq('is_published',true).or('institution_id.is.null,institution_id.eq.'+institutionId).order('published_at',{ascending:false}).limit(1);
+ if(error||!data?.length){target.querySelector('[data-progress-scouts]').textContent='—';target.querySelector('[data-progress-guides]').textContent='—';target.querySelector('[data-progress-date]').textContent='Progress figures will appear here when the Admin publishes an update.';return;}
+ let counts={};try{counts=JSON.parse(data[0].body||'{}');}catch(_){}
+ target.querySelector('[data-progress-scouts]').textContent=String(Number.isInteger(Number(counts.scouts_completed))?Number(counts.scouts_completed):0);
+ target.querySelector('[data-progress-guides]').textContent=String(Number.isInteger(Number(counts.guides_completed))?Number(counts.guides_completed):0);
+ target.querySelector('[data-progress-date]').textContent='Last updated: '+(data[0].published_at?new Date(data[0].published_at).toLocaleString('en-IN'):'');
+}
+document.getElementById('oymsUpdationProgressForm')?.addEventListener('submit',async e=>{
+ e.preventDefault();if(!currentProfile||!['super_admin','institution_admin'].includes(currentProfile.role))return;
+ const form=e.currentTarget,scouts=Number(form.elements.scouts_completed.value),guides=Number(form.elements.guides_completed.value),btn=document.getElementById('publishOymProgress'),status=document.getElementById('oymsProgressStatus');
+ if(!Number.isSafeInteger(scouts)||scouts<0||!Number.isSafeInteger(guides)||guides<0){status.textContent='Enter valid whole-number counts.';return;}
+ btn.disabled=true;status.textContent='Publishing progress…';
+ try{
+  const {error}=await sb.from('oyms_updation_notifications').insert({institution_id:currentProfile.institution_id,title:'__OYMS_MEMBER_PROGRESS__',body:JSON.stringify({scouts_completed:scouts,guides_completed:guides}),is_important:false,is_published:true,created_by:currentProfile.user_id});
+  if(error)throw error;
+  status.textContent='Progress published on the public homepage.';
+  await loadPublicUpdationProgress();
+ }catch(err){status.textContent='Could not publish progress: '+(err.message||'Please try again.');}
+ finally{btn.disabled=false;}
+});
 document.getElementById('oymsUpdationNoticeForm')?.addEventListener('submit',async e=>{
  e.preventDefault();if(!currentProfile||!['super_admin','institution_admin'].includes(currentProfile.role))return;
  const form=e.currentTarget,fd=new FormData(form),btn=document.getElementById('publishOymUpdationNotice'),status=document.getElementById('oymsUpdationNoticeStatus');
@@ -1887,11 +1911,19 @@ boot();
  </form>
  <div class="ud-smallprint">Internal school-unit member details updation drive. This is not a new membership registration. If you need help, contact your Scout / Guide in-charge through the school.</div>
  </section>`;
- hero.insertAdjacentElement('afterend',drive);
+ const progress=document.createElement('section');
+ progress.id='publicUpdationProgress';progress.className='home-section';progress.setAttribute('aria-label','Member updation completion progress');
+ progress.innerHTML='<div class="home-section-head"><h2>📊 MEMBER UPDATION PROGRESS</h2><p>Latest completion figures published by the authorised school Admin.</p></div><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><article style="background:linear-gradient(135deg,#12385f,#176b8c);color:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 8px 22px #12385f20"><div style="font-size:12px;font-weight:900;letter-spacing:1px">SCOUTS COMPLETED</div><strong data-progress-scouts style="display:block;font-size:clamp(32px,5vw,46px);margin:7px 0">—</strong><small>Member details updation</small></article><article style="background:linear-gradient(135deg,#4b287c,#7b4db0);color:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 8px 22px #4b287c20"><div style="font-size:12px;font-weight:900;letter-spacing:1px">GUIDES COMPLETED</div><strong data-progress-guides style="display:block;font-size:clamp(32px,5vw,46px);margin:7px 0">—</strong><small>Member details updation</small></article></div><p data-progress-date style="text-align:center;color:#756c83;font-size:10px;margin:10px 0 0">Progress figures will appear here when the Admin publishes an update.</p>';
+ progress.style.cssText='width:min(1100px,calc(100% - 32px));margin:24px auto;padding:0';
+ hero.insertAdjacentElement('afterend',progress);
+ progress.insertAdjacentElement('afterend',drive);
+ loadPublicUpdationProgress();
  if(location.hash==='#updationDrive'||new URLSearchParams(location.search).get('form')==='1'){setTimeout(()=>drive.scrollIntoView({behavior:'smooth',block:'start'}),250);}
  const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
  const updateUnitOptions=()=>{unit.replaceChildren();const placeholder=document.createElement('option');placeholder.value='';placeholder.textContent=category.value?'Select matching unit':'Select category first';placeholder.disabled=true;placeholder.selected=true;unit.append(placeholder);const mapping={Scout:{value:'Alluri',label:'Alluri Scout Troop'},Guide:{value:'Sarojini',label:'Sarojini Guide Company'}};const match=mapping[category.value];if(match){const option=document.createElement('option');option.value=match.value;option.textContent=match.label;option.selected=true;unit.append(option);}};category.addEventListener('change',updateUnitOptions);updateUnitOptions();
  const form=drive.querySelector('#memberUpdationForm'),btn=drive.querySelector('#udSubmit'),result=drive.querySelector('#udResult'),photo=drive.querySelector('#udPhoto');
+ form.querySelectorAll('input:not([type="date"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),textarea').forEach(el=>{if(typeof el.value==='string')el.value=el.value.toLocaleUpperCase('en-IN');el.style.textTransform='uppercase';});
+ form.addEventListener('input',e=>{const el=e.target;if(el.matches('input:not([type="date"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),textarea')){const start=el.selectionStart,end=el.selectionEnd;el.value=el.value.toLocaleUpperCase('en-IN');if(start!==null&&end!==null&&typeof el.setSelectionRange==='function')el.setSelectionRange(start,end);}});
  const previewBtn=drive.querySelector('#udPreview'),confirmed=drive.querySelector('#udConfirmed'),previewModal=drive.querySelector('#udPreviewModal'),previewFrame=drive.querySelector('#udPreviewFrame'),successModal=drive.querySelector('#udSuccessModal');
  const reviewContent=drive.querySelector('#udReviewContent'),reviewConfirmed=drive.querySelector('#udReviewConfirmed'),reviewAccept=drive.querySelector('#udPreviewAccept');
  const makeReview=()=>{
@@ -1928,6 +1960,7 @@ boot();
   e.preventDefault();result.style.display='none';
   if(!form.reportValidity())return;
   if(form.dataset.reviewConfirmed!=='yes'){openReview();return;}delete form.dataset.reviewConfirmed;
+  form.querySelectorAll('input:not([type="date"]):not([type="file"]):not([type="checkbox"]):not([type="radio"]),textarea').forEach(el=>{if(typeof el.value==='string')el.value=el.value.toLocaleUpperCase('en-IN');});
   const fd=new FormData(form),file=photo.files[0];
   if(file&&(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>4*1024*1024)){setResult('Photo must be JPG, PNG or WebP and no larger than 4 MB.',true);return;}
   btn.disabled=true;btn.textContent='Submitting securely…';
