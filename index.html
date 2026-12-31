@@ -1973,7 +1973,7 @@ boot();
  deadlineBox.id='publicDeadlineCountdown';deadlineBox.className='public-deadline-countdown';
  deadlineBox.style.cssText='width:min(1000px,calc(100% - 24px));margin:18px auto 20px;padding:17px 20px;text-align:center;background:linear-gradient(115deg,#35106f,#6a2bb0);color:#fff;border-radius:14px;box-shadow:0 8px 24px #35106f20;position:relative;z-index:2;';
  deadlineBox.setAttribute('aria-label','Member updation deadline countdown');
- deadlineBox.innerHTML='<small>FINAL MEMBER DETAILS UPDATION DEADLINE · 31 DECEMBER 2026 · 5:30 PM IST</small><strong>--:--:--</strong><span>Time remaining to complete and submit the form</span>';
+ deadlineBox.innerHTML='<small style="display:block;color:#f2dca8;font-size:10px;font-weight:900;letter-spacing:1.3px">FINAL MEMBER DETAILS UPDATION DEADLINE · 31 DECEMBER 2026 · 5:30 PM IST</small><strong style="display:block;margin:7px 0 4px;font-size:clamp(28px,5vw,42px);font-variant-numeric:tabular-nums;letter-spacing:1px">--:--:--</strong><span style="font-size:11px;color:#eadcf9">Time remaining to complete and submit the form</span>';
  progress.insertAdjacentElement('afterend',deadlineBox);
  deadlineBox.insertAdjacentElement('afterend',drive);
  const deadlineAt=new Date('2026-12-31T17:30:00+05:30').getTime();
