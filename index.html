@@ -1969,7 +1969,22 @@ boot();
  progress.innerHTML='<div class="home-section-head"><h2>📊 MEMBER UPDATION PROGRESS</h2><p>Latest completion figures published by the authorised school Admin.</p></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px"><article style="background:linear-gradient(135deg,#12385f,#176b8c);color:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 8px 22px #12385f20"><div style="font-size:12px;font-weight:900;letter-spacing:1px">SCOUTS COMPLETED</div><strong data-progress-scouts style="display:block;font-size:clamp(32px,5vw,46px);margin:7px 0">—</strong><small>Member details updation</small></article><article style="background:linear-gradient(135deg,#4b287c,#7b4db0);color:#fff;border-radius:14px;padding:20px;text-align:center;box-shadow:0 8px 22px #4b287c20"><div style="font-size:12px;font-weight:900;letter-spacing:1px">GUIDES COMPLETED</div><strong data-progress-guides style="display:block;font-size:clamp(32px,5vw,46px);margin:7px 0">—</strong><small>Member details updation</small></article></div><p data-progress-date style="text-align:center;color:#756c83;font-size:10px;margin:10px 0 0">Progress figures will appear here when the Admin publishes an update.</p>';
  progress.style.cssText='width:min(1100px,calc(100% - 32px));margin:24px auto;padding:0';
  hero.insertAdjacentElement('afterend',progress);
- progress.insertAdjacentElement('afterend',drive);
+ const deadlineBox=document.createElement('section');
+ deadlineBox.id='publicDeadlineCountdown';deadlineBox.className='public-deadline-countdown';
+ deadlineBox.setAttribute('aria-label','Member updation deadline countdown');
+ deadlineBox.innerHTML='<small>FINAL MEMBER DETAILS UPDATION DEADLINE · 31 DECEMBER 2026 · 5:30 PM IST</small><strong>--:--:--</strong><span>Time remaining to complete and submit the form</span>';
+ progress.insertAdjacentElement('afterend',deadlineBox);
+ deadlineBox.insertAdjacentElement('afterend',drive);
+ const deadlineAt=new Date('2026-12-31T17:30:00+05:30').getTime();
+ const deadlineDisplay=deadlineBox.querySelector('strong');
+ const deadlineNote=deadlineBox.querySelector('span');
+ const updateDeadline=()=>{
+  const remaining=deadlineAt-Date.now();
+  if(remaining<=0){deadlineDisplay.textContent='00:00:00';deadlineNote.textContent='The member updation deadline has passed.';return;}
+  const total=Math.floor(remaining/1000),days=Math.floor(total/86400),hours=Math.floor(total%86400/3600),minutes=Math.floor(total%3600/60),seconds=total%60;
+  deadlineDisplay.textContent=(days?days+'d ':'')+[hours,minutes,seconds].map(v=>String(v).padStart(2,'0')).join(':');
+ };
+ updateDeadline();const deadlineTimer=setInterval(()=>{updateDeadline();if(Date.now()>=deadlineAt)clearInterval(deadlineTimer);},1000);
  loadPublicUpdationProgress();
  if(location.hash==='#updationDrive'||new URLSearchParams(location.search).get('form')==='1'){setTimeout(()=>drive.scrollIntoView({behavior:'smooth',block:'start'}),250);}
  const category=drive.querySelector('#udCategory'),unit=drive.querySelector('#udUnit');
@@ -2214,39 +2229,7 @@ window.deleteUpdationRecord=async function(rec,source){
 })();
 </script>
 
-<style id="public-deadline-countdown-styles">
-.public-deadline-countdown{width:min(1000px,calc(100% - 24px));margin:18px auto 20px;padding:17px 20px;text-align:center;background:linear-gradient(115deg,#35106f,#6a2bb0);color:#fff;border-radius:14px;box-shadow:0 8px 24px #35106f20}
-.public-deadline-countdown small{display:block;color:#f2dca8;font-size:10px;font-weight:900;letter-spacing:1.3px}
-.public-deadline-countdown strong{display:block;margin:7px 0 4px;font-size:clamp(28px,5vw,42px);font-variant-numeric:tabular-nums;letter-spacing:1px}
-.public-deadline-countdown span{font-size:11px;color:#eadcf9}
-</style>
-<script id="public-deadline-countdown-script">
-(function(){
- const deadline=new Date('2026-12-31T17:30:00+05:30');
- function mount(){
-  const drive=document.getElementById('updationDrive');
-  if(!drive||document.getElementById('publicDeadlineCountdown'))return false;
-  const box=document.createElement('section');
-  box.id='publicDeadlineCountdown';box.className='public-deadline-countdown';
-  box.setAttribute('aria-label','Member updation deadline countdown');
-  box.innerHTML='<small>FINAL MEMBER DETAILS UPDATION DEADLINE · 31 DECEMBER 2026 · 5:30 PM IST</small><strong>--:--:--</strong><span>Time remaining to complete and submit the form</span>';
-  drive.parentNode.insertBefore(box,drive);
-  const display=box.querySelector('strong');
-  function tick(){
-   const remaining=deadline.getTime()-Date.now();
-   if(remaining<=0){display.textContent='00:00:00';box.querySelector('span').textContent='The member updation deadline has passed.';return;}
-   const total=Math.floor(remaining/1000),h=Math.floor(total/3600),m=Math.floor(total%3600/60),s=total%60;
-   display.textContent=[h,m,s].map(v=>String(v).padStart(2,'0')).join(':');
-  }
-  tick();const timer=setInterval(()=>{tick();if(Date.now()>=deadline.getTime())clearInterval(timer);},1000);
-  return true;
- }
- if(!mount()){
-  const observer=new MutationObserver(()=>{if(mount())observer.disconnect();});
-  observer.observe(document.body,{childList:true,subtree:true});
- }
-})();
-</script>
+
 </body>
 </html>
 
